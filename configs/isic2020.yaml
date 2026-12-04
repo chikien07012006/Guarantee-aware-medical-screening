@@ -1,0 +1,33 @@
+seed: 42
+deterministic: true
+
+data:
+  metadata: data/isic2020/ISIC_2020_Training_GroundTruth_v2.csv
+  duplicates: data/isic2020/ISIC_2020_Training_Duplicates.csv
+  image_dir: data/isic2020/train
+  manifest_dir: data/isic2020/splits/v1
+  split_seed: 42
+  split_fractions:
+    train: 0.50
+    val: 0.10
+    calibration: 0.20
+    test: 0.20
+
+loader:
+  image_size: 224
+  batch_size: 32
+  num_workers: 2
+  sampler: inverse_frequency
+  augment: true
+
+experiment:
+  model: resnet50
+  pretrained: true
+  loss: bce
+  learning_rate: 0.0001
+  epochs: 10
+
+calibration:
+  alpha: 0.05
+  delta: 0.05
+  sweep_fractions: [0.25, 0.50, 0.75, 1.00]
