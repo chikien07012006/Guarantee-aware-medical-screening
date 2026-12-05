@@ -1,8 +1,8 @@
 # Week-1 baseline results (exploratory)
 
 Seed 0, split v1, **100 re-splits** (debug scale; the final estimate needs 500). One training seed per configuration.
-alpha = delta = 0.05. Calibration positives per re-split: 102–124 (NP rank k = 2, alpha_eff ≈ 1.7%). Source: `outputs/results/` (gitignored); regenerate with
-`python -m src.evaluation.evaluate outputs/runs/*-seed0 --splits 100`.
+alpha = delta = 0.05. Calibration positives per re-split: 102–124 (NP rank k = 2, alpha_eff ≈ 1.7%). Committed copy: [`results/week1/`](../results/week1/) (raw outputs in gitignored `outputs/results/`); regenerate with
+`python -m src.evaluation.evaluate results/week1/run_artifacts/* --splits 100`.
 
 | run | val AUROC | test AUROC | NP spec. (mean ± sd over re-splits) | naive-rank spec. | NP violation (test FNR / pool FNR) | naive-rank violation (test FNR / pool FNR) |
 |---|---|---|---|---|---|---|

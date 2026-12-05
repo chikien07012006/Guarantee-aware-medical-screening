@@ -1,0 +1,28 @@
+{
+  "seed": 0,
+  "counts": {
+    "train": {
+      "patients": 1028,
+      "images": 16470,
+      "positives": 299
+    },
+    "val": {
+      "patients": 206,
+      "images": 3075,
+      "positives": 60
+    },
+    "cal": {
+      "patients": 410,
+      "images": 7097,
+      "positives": 117
+    },
+    "test": {
+      "patients": 412,
+      "images": 6484,
+      "positives": 108
+    }
+  },
+  "alpha": 0.05,
+  "delta": 0.05,
+  "csv": "data/isic2020/train-metadata.csv"
+}

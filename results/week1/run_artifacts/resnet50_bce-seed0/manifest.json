@@ -1,0 +1,135 @@
+{
+  "config": {
+    "backbone": "resnet50",
+    "loss": "bce",
+    "sampler": "balanced",
+    "epochs": 8,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup_steps": 100,
+    "seed": 0,
+    "pretrained": true,
+    "focal_gamma": 2.0,
+    "csv": "data/isic2020/train-metadata.csv",
+    "cache": "data/cache/isic224_u8.npy",
+    "split_dir": "data/splits/v1",
+    "out_root": "outputs/runs",
+    "alpha": 0.05,
+    "delta": 0.05,
+    "max_train_steps": null,
+    "max_eval_images": null,
+    "name": "resnet50_bce"
+  },
+  "seed": 0,
+  "device": "mps",
+  "git": {
+    "commit": "f0e6f3ff6f87a351f9a5d82423ac222bbc7cdb4d",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "timm": "1.0.31",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "split_meta": {
+    "seed": 0,
+    "counts": {
+      "train": {
+        "patients": 1028,
+        "images": 16470,
+        "positives": 299
+      },
+      "val": {
+        "patients": 206,
+        "images": 3075,
+        "positives": 60
+      },
+      "cal": {
+        "patients": 410,
+        "images": 7097,
+        "positives": 117
+      },
+      "test": {
+        "patients": 412,
+        "images": 6484,
+        "positives": 108
+      }
+    },
+    "alpha": 0.05,
+    "delta": 0.05,
+    "csv": "data/isic2020/train-metadata.csv"
+  },
+  "n_cal_pos": 117,
+  "min_positives": 59,
+  "alpha": 0.05,
+  "delta": 0.05,
+  "alpha_eff": 0.017094017094017096,
+  "best": {
+    "val_auroc": 0.87489773355445,
+    "epoch": 3
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.5331291851192597,
+      "val_auroc": 0.8739137645107794,
+      "epoch_seconds": 159.76947021484375,
+      "lr": 9.619397662556435e-05
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.3912151331799503,
+      "val_auroc": 0.8732559425096739,
+      "epoch_seconds": 161.02192211151123,
+      "lr": 8.535533905932738e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3381954510098302,
+      "val_auroc": 0.8682200110558319,
+      "epoch_seconds": 159.9087827205658,
+      "lr": 6.91341716182545e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3102509587974168,
+      "val_auroc": 0.87489773355445,
+      "epoch_seconds": 159.62093901634216,
+      "lr": 5e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2878770898839147,
+      "val_auroc": 0.8619900497512438,
+      "epoch_seconds": 159.23044395446777,
+      "lr": 3.086582838174551e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.273143971505564,
+      "val_auroc": 0.8698231066887784,
+      "epoch_seconds": 160.51352190971375,
+      "lr": 1.4644660940672627e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.25205881715342693,
+      "val_auroc": 0.8691818684355997,
+      "epoch_seconds": 160.1999580860138,
+      "lr": 3.8060233744356633e-06
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2544598162667065,
+      "val_auroc": 0.872587064676617,
+      "epoch_seconds": 159.54074811935425,
+      "lr": 0.0
+    }
+  ],
+  "train_seconds": 1325.9790031909943,
+  "note": "Scores are fp32 logits (flag when logit > t). cal/test were scored only after model selection on val."
+}
