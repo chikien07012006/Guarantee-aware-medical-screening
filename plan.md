@@ -107,6 +107,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
 - **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
 - **5 Dec** — found that `.gitignore`'s unanchored `data/` rule also ignored `src/data/`, so commit `1d9310d` (pushed to `origin/chun`) lacks the data package and a fresh clone cannot import `src.data`. Fixed by anchoring to `/data/*`; checked with a simulated clone (47 passed, 22 data-dependent skipped).
+- **5 Dec** — added `scripts/setup.sh` (one-command setup incl. release weights) and a README Quick start; tested on a fresh clone.
 - **5 Dec** — merged `chun` into `main` (README conflicts resolved by documenting both data pipelines).
 - **5 Dec** — pushed `947afd2` to `chun`; weights released as `week1-baselines`.
 - **5 Dec** — handoff prepared: Week-1 results bundled in `results/week1/` (committed), weights staged with checksums for separate transfer; next steps written below.
@@ -124,12 +125,15 @@ Start here. Do the steps in order: steps 3–5 depend on step 2.
 
 ### Setup for a new machine
 
-1. `python3.12 -m venv ~/.venv && source ~/.venv/bin/activate && pip install -r requirements.txt`
-2. Kaggle token in `~/.kaggle/access_token`, then download the data (command in [docs/DATA.md](docs/DATA.md)).
-3. `python -m src.data.split --csv data/isic2020/train-metadata.csv --seed 0 --out data/splits/v1` — must match `results/week1/split_v1/` (`diff` the CSVs).
-4. Build the image cache once: `python -c "from src.data.dataset import build_cache; build_cache('data/isic2020', 'data/cache/isic224_u8.npy')"` (5 GB, ~15 s).
-5. `python -m pytest --ignore=tests/test_isic_data.py` (69 passed; drop the `--ignore` once part A's modules are pushed), then `python -m src.training.train --config configs/resnet50_bce.yaml --smoke`.
-6. Optional: download the weights from the [`week1-baselines` release](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) into `outputs/runs/<run>/best.pt` (verify with `results/week1/weights_SHA256SUMS`). Only needed for re-scoring or Grad-CAM.
+```bash
+git clone https://github.com/chikien07012006/Guarantee-aware-medical-screening.git
+cd Guarantee-aware-medical-screening
+scripts/setup.sh            # env, Kaggle data, split v1 check, cache, release weights, tests
+source .venv/bin/activate
+python -m src.training.train --config configs/resnet50_bce.yaml --smoke
+```
+
+Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `--skip-data`). Details: README → Quick start.
 
 ### Step 1 — Commit and tag
 

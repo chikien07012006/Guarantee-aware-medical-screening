@@ -23,4 +23,5 @@ grad-cam==1.5.7
 
 # Data access and testing
 kaggle==2.2.5
+six==1.17.0  # kaggle 2.2.5 imports six but does not declare it
 pytest==9.2.0

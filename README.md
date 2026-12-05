@@ -2,6 +2,39 @@
 
 Deep-learning project for melanoma screening with a finite-sample sensitivity guarantee. The project trains an image classifier and calibrates its deployment threshold with the Neyman–Pearson (NP) umbrella algorithm so that the false-negative rate (FNR) is controlled at the required confidence level.
 
+## Quick start (new member / fresh clone)
+
+Prerequisites: Python 3.12 (`python3.12` on PATH), ~10 GB free disk, and a Kaggle API token
+saved to `~/.kaggle/access_token` (Kaggle → Settings → API → *Create New Token*; then `chmod 600 ~/.kaggle/access_token`).
+
+```bash
+git clone https://github.com/chikien07012006/Guarantee-aware-medical-screening.git
+cd Guarantee-aware-medical-screening
+scripts/setup.sh
+source .venv/bin/activate
+```
+
+`scripts/setup.sh` is safe to re-run; every step skips work that is already done and verified:
+
+| Step | What it does | Size / time |
+| --- | --- | --- |
+| 1 | Creates `.venv` (Python 3.12) and installs the pinned `requirements.txt` | ~2 GB, a few minutes |
+| 2 | Downloads ISIC 2020 (224 px) from Kaggle into `data/isic2020/` and checks 33,126 images / 584 melanomas / 2,056 patients | ~0.5 GB |
+| 3 | Builds split v1 (seed 0) and checks it is identical to `results/week1/split_v1/` | seconds |
+| 4 | Builds the image cache `data/cache/isic224_u8.npy` | 5 GB, ~15 s |
+| 5 | Downloads the Week-1 weights from the [`week1-baselines` release](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines), verifies SHA-256, and assembles `outputs/runs/<run>/` | ~370 MB |
+| 6 | Runs the test suite | ~10 s |
+
+Options: `--skip-data` (no Kaggle token needed), `--skip-weights`, `--skip-tests`; `VENV=~/.venv scripts/setup.sh` to use another environment.
+Then read [plan.md → Handoff: next steps](plan.md#handoff-next-steps). Week-1 results: [docs/week1_results.md](docs/week1_results.md).
+
+Download only the weights (public, no login needed):
+
+```bash
+gh release download week1-baselines -R chikien07012006/Guarantee-aware-medical-screening -D outputs/handoff_weights
+cd outputs/handoff_weights && shasum -a 256 -c SHA256SUMS
+```
+
 ## Objective
 
 For a melanoma score `s(x)` and threshold `t`, minimize the false-positive rate (FPR) while targeting a sensitivity of at least 95%:
@@ -30,32 +63,35 @@ Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT
 
 ```text
 .
-├── data/                 # Local datasets; never commit raw data
+├── scripts/setup.sh      # One-command setup for a fresh clone
+├── data/                 # Local datasets and cache (gitignored)
 ├── notebooks/            # Exploration and visual analysis
 ├── src/
-│   ├── data/             # Patient-level split (done); dataset, transforms (planned)
-│   ├── models/           # ResNet-50 and ViT model wrappers
-│   ├── training/         # Baselines and primal-dual training loop
-│   ├── calibration/      # NP umbrella threshold selection (done)
-│   ├── evaluation/       # Metrics (done); repeated-split experiments (planned)
-│   └── visualization/    # Score plots and Grad-CAM
-├── configs/              # Reproducible experiment configurations
-├── tests/                # Unit tests for split, calibration, and metrics (done)
-├── outputs/              # Local runs, checkpoints, figures
-├── docs/                 # Data documentation
-├── plan.md               # Plan and live progress tracker
+│   ├── data/             # Patient-level split, image cache, batching, augmentation
+│   ├── models/           # ResNet-50 and ViT-S/16 (timm)
+│   ├── training/         # Baseline losses and training script (primal-dual: planned)
+│   ├── calibration/      # NP umbrella threshold selection
+│   ├── evaluation/       # Metrics, threshold comparison, repeated re-splits
+│   ├── visualization/    # Score, ROC and training-curve plots (Grad-CAM: planned)
+│   └── reproducibility.py# Run recorder (part A)
+├── configs/              # Experiment configurations
+├── tests/                # Unit tests
+├── results/week1/        # Committed Week-1 results, scores, figures, split ids
+├── outputs/              # Local runs, checkpoints, figures (gitignored)
+├── docs/                 # Data documentation and Week-1 results write-up
+├── plan.md               # Plan, live progress tracker, handoff next steps
 └── requirements.txt
 ```
 
 ## Environment setup
 
-Python 3.12 is pinned (see `.python-version`); `requirements.txt` is pinned to versions verified together on 3.12 (`pip check` clean, MPS available on Apple Silicon). Python 3.15 is not used.
+Python 3.12 is pinned (see `.python-version`); `requirements.txt` is pinned to versions verified together on 3.12 (`pip check` clean, MPS available on Apple Silicon). `scripts/setup.sh` does all of this; the manual equivalent is:
 
 ```bash
-python3.12 -m venv ~/.venv
-source ~/.venv/bin/activate
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest
+python -m pytest --ignore=tests/test_isic_data.py   # drop --ignore once part A's src/data modules are pushed
 ```
 
 Verify the active interpreter before running experiments:
