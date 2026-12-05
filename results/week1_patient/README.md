@@ -45,3 +45,26 @@ Full table (all threshold methods, Wilson CIs): [`results.md`](results.md), [`re
   uses its own random stream), so the `np_umbrella_image` rows are the Week-1 protocol at 500 re-splits.
 - Caveat as in Week 1: re-splits reuse one pool of cal ∪ test patients; Wilson intervals reflect
   resampling noise only.
+
+## Calibration-size sweep (RQ1)
+
+`sweep/`: [`sweep.md`](sweep/sweep.md), [`sweep.json`](sweep/sweep.json), [`calibration_size_sweep.png`](sweep/calibration_size_sweep.png).
+Same 500 re-splits; calibration positives subsampled (nested) to n, NP rank recomputed for each n.
+
+```bash
+python -m src.evaluation.sweep results/week1/run_artifacts/* --splits 500 --out results/week1_patient/sweep
+```
+
+- **Sawtooth cost.** With k fixed at 1 (n = 59–92), more calibration positives lower the threshold
+  (the minimum of more scores) and cut specificity: 59 → 85 patients costs 0.02–0.07. At n = 93, k
+  steps to 2 and specificity jumps by 0.07–0.18 (image-level curve). Split v1's 85 melanoma patients
+  sit near the expensive end of the k = 1 segment.
+- **Safety follows theory.** Per-patient violation rates fall with n like P(Bin(n, α) ≤ k−1)
+  (4.8% at 59 → 1.3% at 85); the test-FNR estimate sits 0–3 points above it (it is noisy and overstates),
+  the pooled estimate below it.
+- **Image-level fails at k = 2.** At n = 93–98 images, test patient-FNR violation is 6.4–12%
+  (bound 4–5%): correlated images make k = 2 too aggressive. Per-patient calibration never reaches k = 2
+  on this dataset.
+- Open question for the team (not decided): n = 85 is more conservative than δ requires (bound 1.3%).
+  Fixing a smaller n before seeing scores would raise specificity at a bound still ≤ δ, at the cost of
+  discarding calibration patients. Do not pick n by looking at test results.
