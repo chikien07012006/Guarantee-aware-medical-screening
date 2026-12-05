@@ -107,6 +107,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
 - **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
 - **5 Dec** — found that `.gitignore`'s unanchored `data/` rule also ignored `src/data/`, so commit `1d9310d` (pushed to `origin/chun`) lacks the data package and a fresh clone cannot import `src.data`. Fixed by anchoring to `/data/*`; checked with a simulated clone (47 passed, 22 data-dependent skipped).
+- **5 Dec** — pushed `947afd2` to `chun`; weights released as `week1-baselines`.
 - **5 Dec** — handoff prepared: Week-1 results bundled in `results/week1/` (committed), weights staged with checksums for separate transfer; next steps written below.
 
 ## Handoff: next steps
@@ -127,13 +128,13 @@ Start here. Do the steps in order: steps 3–5 depend on step 2.
 3. `python -m src.data.split --csv data/isic2020/train-metadata.csv --seed 0 --out data/splits/v1` — must match `results/week1/split_v1/` (`diff` the CSVs).
 4. Build the image cache once: `python -c "from src.data.dataset import build_cache; build_cache('data/isic2020', 'data/cache/isic224_u8.npy')"` (5 GB, ~15 s).
 5. `python -m pytest` (69 passed), then `python -m src.training.train --config configs/resnet50_bce.yaml --smoke`.
-6. Optional: put the shared weights in `outputs/runs/<run>/best.pt` (verify with `results/week1/weights_SHA256SUMS`). Only needed for re-scoring or Grad-CAM.
+6. Optional: download the weights from the [`week1-baselines` release](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) into `outputs/runs/<run>/best.pt` (verify with `results/week1/weights_SHA256SUMS`). Only needed for re-scoring or Grad-CAM.
 
 ### Step 1 — Commit and tag
 
 - [x] Code, configs, tests, docs and both PDFs committed in `1d9310d` (branch `chun`).
-- [ ] **Commit the follow-up**: `.gitignore` fix + `src/data/` (missing from `1d9310d`!), `results/week1/`, `data/.gitkeep`, updated `plan.md` / `docs/week1_results.md`. Without it, `origin/chun` does not run.
-- [ ] Share the weights (`outputs/handoff_weights/`, 353 MB, checksums in `results/week1/weights_SHA256SUMS`) as a GitHub Release asset or drive link, and put the link in `results/week1/README.md`.
+- [x] Follow-up commit `947afd2` on `chun`: `.gitignore` fix + `src/data/` (missing from `1d9310d`), `results/week1/`, handoff plan.
+- [x] Weights published as the public GitHub Release [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) (tag at `947afd2`; download + checksums + loading verified).
 - [ ] Merge `chun` into `main` (`origin/main` is at `cc03d9d`, which is not in this branch — check what it contains first).
 - [ ] Read `2026_DL_Project.pdf` (course brief?) and adjust steps 4–6 to any required deliverables.
 - Done when: `git status` is clean, so new runs record `dirty: false`.

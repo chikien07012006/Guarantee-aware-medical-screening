@@ -23,8 +23,14 @@ Runs: `resnet50_bce-seed0`, `resnet50_wbce-seed0`, `resnet50_focal-seed0`, `vit_
 ## Weights (not in git)
 
 `best.pt` per run, ~83–90 MB each, ~353 MB total — PyTorch `state_dict` for
-`src.models.factory.create_model(backbone)` (backbone in the manifest). Shared separately
-(GitHub Release asset or drive link); verify with `shasum -a 256 -c weights_SHA256SUMS`.
+`src.models.factory.create_model(backbone)` (backbone in the manifest). Published as the GitHub
+Release [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) (public; CC BY-NC 4.0, non-commercial use only, as the ISIC 2020 data):
+
+```bash
+gh release download week1-baselines -R chikien07012006/Guarantee-aware-medical-screening -D outputs/handoff_weights
+cd outputs/handoff_weights && shasum -a 256 -c SHA256SUMS
+```
+
 Place each as `outputs/runs/<run>/best.pt`.
 
 You only need the weights to re-score images or run Grad-CAM. All calibration and evaluation
