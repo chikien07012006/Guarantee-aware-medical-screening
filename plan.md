@@ -52,3 +52,63 @@ Adapt the labels to the actual team members. The split is designed for a three-p
 - **GPU or time constraints:** prioritize ResNet-50, then run ViT-S/16 as a smaller pilot; do not mix protocols when comparing them.
 - **Unstable constrained optimization:** tune temperature, dual learning rate, and slack on training/validation only; retain BCE and nominal-level baselines.
 - **No gain from the regularizer:** report the negative result and ablations honestly.
+
+## Status (live tracker)
+
+The schedule above was not followed; this section records what actually exists and is updated as work lands. The proposal ([Proposal.pdf](Proposal.pdf)) puts analysis, slides, video and code at **4–13 Dec 2026**. Owners and new dates are **not yet assigned** (see table at the bottom).
+
+Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
+
+### Week-1 items (original plan, re-mapped)
+
+- [x] Repository skeleton, pinned Python 3.12 environment, `requirements.txt`, `pytest.ini`
+- [x] ISIC 2020 (224 px) download + audit: 33,126 images, 584 positives, 2,056 patients, 0 corrupt, 433 duplicate groups (all within one patient)
+- [x] Patient-level 50/10/20/20 split, leakage test; split v1 (seed 0): cal 117 positives (103–133 over 200 seeds)
+- [x] Metrics: FNR, FPR, sensitivity, specificity, AUROC, biopsies per 1,000 (tests; AUROC checked against sklearn)
+- [x] NP umbrella rank/threshold API, `alpha_eff`, minimum-positive rule, tie flag (checked against the proposal's numbers and a Monte Carlo guarantee test)
+- [x] Image cache (uint8 memmap, 5 GB, rebuilt in 12 s), class-balanced batching, GPU augmentation, loader tests incl. "train loader never touches other splits"
+- [x] ResNet-50 / ViT-S/16 factory (timm, pretrained, 1-logit head); BCE / weighted-BCE / focal losses
+- [x] Training script: val-only model selection, fp32 scoring of val/cal/test once after training, per-run manifest (seed, git commit, versions, split meta, `alpha`, `delta`, `n_cal_pos`, `alpha_eff`); smoke run passes on MPS
+- [x] Offline evaluation: NP vs naive-rank vs Youden vs logit-0 thresholds, repeated patient-level cal/test re-splits, Wilson CIs, markdown table
+- [x] Plot code (test score distributions with thresholds, ROC with operating points, training curves) and `docs/DATA.md`
+- [x] ResNet-50 BCE / weighted BCE / focal baselines trained (8 epochs, ~22 min each; best val AUROC 0.875 / 0.859 / 0.885)
+- [x] ViT-S/16 BCE trained with the same protocol (19 min; best val AUROC 0.914, test 0.899)
+- [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
+- [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
+- [ ] Fix fast overfitting before the proposed-method runs (lower LR / fewer epochs / regularisation; tune on val only)
+- [ ] Re-run the evaluation at 500 re-splits and add a second training seed for the final table
+- [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
+
+### Week-2 items
+
+- [ ] Remaining baselines: partial AUC, nominal-level Lagrangian, conformal risk training
+- [ ] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model
+- [ ] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations)
+- [ ] 500 re-splits for the final estimate; calibration-size sweep
+- [ ] Grad-CAM for false negatives; results narrative, slides, video
+
+### Decisions adopted (override the original plan)
+
+- Split is **50/10/20/20** (train/val/cal/test) per the proposal, not 60/20/20.
+- Convention: flag a lesion when `score > t`, `t` = k-th lowest calibration-positive score; `alpha_eff = k/n`.
+- Scores are fp32 **logits** (sigmoid saturates and creates ties; ties break the NP continuity argument).
+- Model selection metric: validation AUROC. Training in fp32.
+- MedMNIST smoke test replaced by an ISIC-subset smoke test (`--smoke`).
+- Baseline definitions: `bce` = balanced sampler + BCE; `wbce` = natural sampling + `pos_weight = n_neg/n_pos`; `focal` = balanced sampler + focal (γ=2, no α).
+- Guarantee violations are reported two ways (test-FNR and pooled-population FNR) because a finite test set makes the first noisy and the pooled population makes the second optimistic; see `src/evaluation/evaluate.py`.
+- Runs recorded while the repo has uncommitted changes carry `git.dirty: true` in their manifest; commit before the final runs.
+
+### Progress log
+
+- **5 Dec** — skeleton, pinned env, data download/audit, split, NP calibration, metrics (53 tests).
+- **5 Dec** — data layer, models, losses, training script, evaluation module; ResNet-50 BCE/wBCE/focal baselines launched (epoch 0 of BCE: val AUROC 0.874, 160 s/epoch).
+- **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
+- **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
+
+### Owners
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Data loader + ResNet-50 BCE baseline | _tbd_ | _tbd_ |
+| Primal-dual training | _tbd_ | _tbd_ |
+| Repeated-split evaluation + figures | _tbd_ | _tbd_ |
