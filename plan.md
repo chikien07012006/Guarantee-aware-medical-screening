@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **5 Dec** — Step 2b done (role C): per-patient NP calibration in `evaluate.py` (+ `np_umbrella_image` secondary, patient-weighted FNR as primary violation estimand), manifest and split check count melanoma patients, 9 new tests; Week-1 scores re-evaluated at 500 re-splits into `results/week1_patient/`. Found that `tests/test_isic_data.py` (part A) fails to import `src.data.loaders`, which is not in the repo; not fixed (part A pipeline is unused).
 - **5 Dec** — skeleton, pinned env, data download/audit, split, NP calibration, metrics (53 tests).
 - **5 Dec** — data layer, models, losses, training script, evaluation module; ResNet-50 BCE/wBCE/focal baselines launched (epoch 0 of BCE: val AUROC 0.874, 160 s/epoch).
 - **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
@@ -179,13 +180,15 @@ Image-level calibration reaches or exceeds δ = 5% for three of four models; per
 Counts are stable: every split seed gives exactly 85 melanoma patients in calibration (the split stratifies patients), every evaluation re-split gives 86; always ≥ 59, always k = 1.
 
 Tasks:
-- [ ] `src/evaluation/evaluate.py`: add `one_positive_per_patient(patients, y, rng)` (seeded; for the single split use seed 0, for re-split r use the re-split's rng). `thresholds()` takes the patient array; `np_umbrella` (primary) uses the per-patient subset; add `np_umbrella_image` = current image-level rule (secondary). `naive_rank` uses the same per-patient subset as `np_umbrella` so the comparison is like for like.
-- [ ] Violation estimand: primary = **patient-weighted** test FNR (each test melanoma patient weighs 1, averaged over their melanomas), which matches the guarantee above; also report image-level test FNR and the pooled-population FNR.
-- [ ] `src/training/train.py` manifest: record `n_cal_pos_images` and `n_cal_pos_patients`; compute `alpha_eff` from **patients** (split v1: 85 → 1/85 ≈ 0.0118).
-- [ ] `src/data/split.py` `make_split`: check the ≥ 59 minimum on melanoma **patients** in calibration, not images.
-- [ ] Tests: subset has exactly one image per positive patient and only calibration rows; deterministic given the seed; split v1 gives n = 85, k = 1; `alpha_eff` = 1/85.
-- [ ] Re-evaluate the Week-1 scores with the new protocol (offline, minutes) into `results/week1_patient/` so the report can show image-level vs per-patient side by side. From Step 2 on, all results use the new protocol.
+- [x] `src/evaluation/evaluate.py`: add `one_positive_per_patient(patients, y, rng)` (seeded; for the single split use seed 0, for re-split r use the re-split's rng). `thresholds()` takes the patient array; `np_umbrella` (primary) uses the per-patient subset; add `np_umbrella_image` = current image-level rule (secondary). `naive_rank` uses the same per-patient subset as `np_umbrella` so the comparison is like for like.
+- [x] Violation estimand: primary = **patient-weighted** test FNR (each test melanoma patient weighs 1, averaged over their melanomas), which matches the guarantee above; also report image-level test FNR and the pooled-population FNR.
+- [x] `src/training/train.py` manifest: record `n_cal_pos_images` and `n_cal_pos_patients`; compute `alpha_eff` from **patients** (split v1: 85 → 1/85 ≈ 0.0118).
+- [x] `src/data/split.py` `make_split`: check the ≥ 59 minimum on melanoma **patients** in calibration, not images.
+- [x] Tests: subset has exactly one image per positive patient and only calibration rows; deterministic given the seed; split v1 gives n = 85, k = 1; `alpha_eff` = 1/85.
+- [x] Re-evaluate the Week-1 scores with the new protocol (offline, minutes) into `results/week1_patient/` so the report can show image-level vs per-patient side by side. From Step 2 on, all results use the new protocol.
 - Done when: tests pass and `results/week1_patient/results.md` reproduces the per-patient column above (to within re-split noise).
+- **Done (5 Dec, role C).** 500 re-splits: per-patient violation 1.6–2.6% (test patient FNR), image-level 4.6–7.4% (3 of 4 models > 5%); NP specificity per patient 0.21 / 0.41 / 0.36 / 0.27 (BCE / wBCE / focal / ViT). Table and notes: [`results/week1_patient/README.md`](results/week1_patient/README.md). The table above (200 re-splits) differs from the 500-split numbers by re-split noise only; specificities agree to ±0.01.
+- Implementation notes: the per-patient pick in re-splits uses its own random stream (`default_rng([seed, 1])`), so re-split masks equal the image-level protocol's; `thresholds(..., cal_patients=None)` treats each image as its own patient; `naive_rank` uses the per-patient subset, `youden` all cal images. Manifest field `n_cal_pos` now means melanoma **patients** (also written as `n_cal_pos_patients`, plus `n_cal_pos_images`); Week-1 manifests still hold the old image count (117) and `alpha_eff` 2/117 — `evaluate.py` recomputes both from `scores.npz`. `split.json` counts gain `positive_patients`.
 
 ### Step 3 — Implement the primal-dual loss (proposal slide 7)
 

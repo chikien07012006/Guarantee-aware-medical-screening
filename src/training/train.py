@@ -143,11 +143,15 @@ def train(cfg: dict) -> Path:
         **{f"{s}_{k}": v for s in scores for k, v in
            (("logit", scores[s]), ("y", labels[idx[s]]), ("row", idx[s]),
             ("patient", df["patient_id"].to_numpy()[idx[s]].astype(str)))})   # str, not object: no pickle needed
-    n_cal_pos = int(labels[idx["cal"]].sum())
+    # calibration positives are counted per patient (one melanoma per patient is used by NP calibration)
+    cal_rows = idx["cal"][labels[idx["cal"]] == 1]
+    n_cal_pos_images = int(len(cal_rows))
+    n_cal_pos = int(df["patient_id"].iloc[cal_rows].nunique())
     manifest = {
         "config": cfg, "seed": cfg["seed"], "device": str(device), "git": git_info(), "versions": versions(),
         "split_meta": json.loads((ROOT / cfg["split_dir"] / "split.json").read_text()),
-        "n_cal_pos": n_cal_pos, "min_positives": min_positives(cfg["alpha"], cfg["delta"]),
+        "n_cal_pos": n_cal_pos, "n_cal_pos_patients": n_cal_pos, "n_cal_pos_images": n_cal_pos_images,
+        "min_positives": min_positives(cfg["alpha"], cfg["delta"]),
         "alpha": cfg["alpha"], "delta": cfg["delta"],
         "alpha_eff": alpha_eff(n_cal_pos, cfg["alpha"], cfg["delta"]),
         "best": best, "history": history, "train_seconds": time.time() - t0,

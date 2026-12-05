@@ -14,8 +14,9 @@ from sklearn.metrics import roc_curve
 from src.evaluation.evaluate import thresholds
 from src.evaluation.metrics import auroc, fnr, fpr
 
-COLORS = {"np_umbrella": "#0072B2", "naive_rank": "#D55E00", "youden": "#009E73", "logit0": "#7f7f7f"}
-STYLES = {"np_umbrella": "-", "naive_rank": "--", "youden": "-.", "logit0": ":"}
+COLORS = {"np_umbrella": "#0072B2", "np_umbrella_image": "#56B4E9", "naive_rank": "#D55E00", "youden": "#009E73",
+          "logit0": "#7f7f7f"}
+STYLES = {"np_umbrella": "-", "np_umbrella_image": (0, (1, 1)), "naive_rank": "--", "youden": "-.", "logit0": ":"}
 
 
 def plot_run(run_dir, out_dir, alpha=0.05, delta=0.05) -> list[Path]:
@@ -23,7 +24,7 @@ def plot_run(run_dir, out_dir, alpha=0.05, delta=0.05) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     z = np.load(run_dir / "scores.npz")
     cal_y, cal_s, te_y, te_s = z["cal_y"], z["cal_logit"], z["test_y"], z["test_logit"]
-    th = thresholds(cal_y, cal_s, alpha, delta)
+    th = thresholds(cal_y, cal_s, alpha, delta, z["cal_patient"])   # np_umbrella: one melanoma per cal patient
     name = run_dir.name
     paths = []
 

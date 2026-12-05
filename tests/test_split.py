@@ -61,11 +61,26 @@ def test_too_few_calibration_positives_raises():
         make_split(df, seed=0)
 
 
+def test_minimum_counts_positive_patients_not_images():
+    """Many positive images from few patients must not pass the >= 59 rule."""
+    df = synthetic(n_patients=600)
+    df["target"] = 0
+    pos_patients = sorted(df.patient_id.unique())[:150]           # ~30 land in cal
+    df.loc[df.patient_id.isin(pos_patients), "target"] = 1        # but with many images each
+    split = patient_split(df, 0)
+    c = split_counts(df, split)["cal"]
+    assert c["positives"] >= 59 > c["positive_patients"]
+    with pytest.raises(ValueError, match="calibration patients with a positive"):
+        make_split(df, seed=0)
+
+
 @pytest.mark.skipif(not CSV.exists(), reason="ISIC 2020 data not downloaded")
 @pytest.mark.parametrize("seed", range(20))
 def test_real_isic_split(seed):
     df = pd.read_csv(CSV)
     split, counts = make_split(df, seed)
-    assert counts["cal"]["positives"] >= 59
+    assert counts["cal"]["positive_patients"] >= 59
+    if seed == 0:
+        assert counts["cal"]["positive_patients"] == 85 and counts["cal"]["positives"] == 117   # split v1
     assert sum(c["images"] for c in counts.values()) == len(df) == 33126
     assert sum(c["positives"] for c in counts.values()) == 584

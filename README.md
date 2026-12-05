@@ -59,7 +59,7 @@ The calibration split must have at least 59 independent positives for `alpha = d
 
 ## Repository layout
 
-Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT-S/16), baseline losses (BCE, weighted BCE, focal), the training script, NP calibration, metrics, offline evaluation and plots are implemented and tested. Not yet implemented: partial-AUC / Lagrangian / conformal baselines, the primal-dual loss, Grad-CAM. Live progress: [plan.md](plan.md); data details: [docs/DATA.md](docs/DATA.md).
+Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT-S/16), baseline losses (BCE, weighted BCE, focal), the training script, NP calibration (per-patient, Step 2b; Week-1 re-evaluation in [results/week1_patient/](results/week1_patient/README.md)), metrics, offline evaluation and plots are implemented and tested. Not yet implemented: partial-AUC / Lagrangian / conformal baselines, the primal-dual loss, Grad-CAM. Live progress: [plan.md](plan.md); data details: [docs/DATA.md](docs/DATA.md).
 
 ```text
 .

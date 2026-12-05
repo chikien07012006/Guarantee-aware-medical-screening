@@ -74,12 +74,17 @@ def split_counts(df, split, patient_col="patient_id", label_col="target") -> dic
             "patients": len(ids),
             "images": int(len(sub)),
             "positives": int(sub[label_col].sum()),
+            "positive_patients": int(sub.loc[sub[label_col] == 1, patient_col].nunique()),
         }
     return counts
 
 
 def make_split(df, seed, alpha=0.05, delta=0.05, **kw):
-    """Split, verify, and require enough calibration positives for the guarantee."""
+    """Split, verify, and require enough calibration positives for the guarantee.
+
+    Positives are counted per patient (one melanoma per calibration patient is used by
+    NP calibration), so the minimum applies to calibration patients with a melanoma.
+    """
     split = patient_split(df, seed, **kw)
     check_no_leakage(split)
     all_ids = set(df["patient_id"])
@@ -87,10 +92,10 @@ def make_split(df, seed, alpha=0.05, delta=0.05, **kw):
         raise AssertionError("split does not cover every patient")
     counts = split_counts(df, split)
     need = min_positives(alpha, delta)
-    if counts["cal"]["positives"] < need:
+    if counts["cal"]["positive_patients"] < need:
         raise ValueError(
-            f"seed {seed}: only {counts['cal']['positives']} calibration positives, "
-            f"need >= {need} for alpha={alpha}, delta={delta}"
+            f"seed {seed}: only {counts['cal']['positive_patients']} calibration patients with a positive "
+            f"({counts['cal']['positives']} images), need >= {need} for alpha={alpha}, delta={delta}"
         )
     return split, counts
 
