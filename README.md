@@ -51,11 +51,11 @@ The final threshold is selected on an independent calibration split to target th
 1. Split ISIC 2020 by patient into development (60%), calibration (20%), and test (20%). Development is divided into training (50% of all patients) and validation (10%). See [Proposal.pdf](Proposal.pdf).
 2. Fine-tune ImageNet-pretrained ResNet-50 and ViT-S/16 classifiers using class-balanced sampling and image augmentation.
 3. Compare BCE, weighted BCE/focal loss, partial-AUC, nominal-level Lagrangian, and conformal risk-training baselines.
-4. Train the proposed model with a primal-dual objective at an effective FNR level `alpha_eff = k/n`, where `k` is the NP rank the guarantee will select for `n` calibration positives (about 1.7% for ISIC 2020).
-5. Select the deployment threshold only from calibration positives with NP umbrella calibration: flag a lesion when `score > t`, with `t` the `k`-th lowest calibration-positive score and `k` the largest rank with `P(Bin(n, alpha) <= k-1) <= delta`.
+4. Train the proposed model with a primal-dual objective at an effective FNR level `alpha_eff = k/n`, where `k` is the NP rank the guarantee will select for `n` calibration positives (1/85 ≈ 1.2% for ISIC 2020 split v1, counting one melanoma per calibration patient).
+5. Select the deployment threshold only from calibration positives with NP umbrella calibration: flag a lesion when `score > t`, using **one randomly chosen melanoma image per calibration patient** (images from one patient are correlated, so only patients count as independent positives), with `t` the `k`-th lowest of those scores and `k` the largest rank with `P(Bin(n, alpha) <= k-1) <= delta`.
 6. Evaluate specificity, empirical guarantee violations, AUROC, guarantee cost, and unnecessary biopsies per 1,000 screened patients over repeated splits.
 
-The calibration split must have at least 59 positive examples for `alpha = delta = 0.05`. With the patient-level split on ISIC 2020 the calibration set has about 103–133 positives (200 seeds checked; seed 0 gives 117).
+The calibration split must have at least 59 independent positives for `alpha = delta = 0.05`. Positives are counted per patient: split v1 has 85 calibration patients with melanoma (117 melanoma images), so `k = 1`. Every split seed gives 85, because the split is stratified by patient.
 
 ## Repository layout
 
@@ -122,7 +122,7 @@ including the final results. `scripts/setup.sh` sets it up. Details and audit: [
 - Never use the test split for model selection or threshold selection.
 - Save split patient IDs, random seed, package versions, configuration, and git commit with each run.
 - Treat the statistical guarantee as conditional on a fixed trained model and i.i.d. calibration and deployment examples; distribution shift can invalidate it.
-- Calibration positives in split v1: 117 melanoma images, all distinct (no duplicate copies), from 85 patients. Images from one patient may be correlated; how to count independent positives for the guarantee is still open (see [plan.md](plan.md)).
+- **Calibration positives are counted per patient** (decision 5 Dec 2026): the NP threshold uses one randomly chosen melanoma image per calibration patient. Split v1 has 117 calibration melanoma images (all distinct) from 85 patients, so n = 85, k = 1, `alpha_eff` ≈ 1.2%. Image-level calibration is reported only as a secondary analysis; on the Week-1 models it violated δ = 5% for 3 of 4 models. See [plan.md](plan.md) Step 2b.
 
 ## Alternative: official ISIC pipeline (part A, not used)
 

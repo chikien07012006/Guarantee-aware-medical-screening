@@ -1,5 +1,19 @@
 # Week-1 baseline results (exploratory)
 
+> **Protocol update (5 Dec 2026).** The tables below calibrate on **all calibration melanoma images** (n ≈ 114, k = 2).
+> The project now calibrates on **one randomly chosen melanoma image per calibration patient** (n ≈ 85, k = 1),
+> because images from one patient are correlated. On these same scores (200 re-splits) that changes the NP results to:
+>
+> | Run | Violation (image-level calibration) | Violation (per-patient calibration) | NP specificity: image-level → per-patient |
+> | --- | --- | --- | --- |
+> | ResNet-50 BCE | 4.5% | 0.5% | 0.365 → 0.192 |
+> | ResNet-50 wBCE | 5.5% | 2.0% | 0.441 → 0.405 |
+> | ResNet-50 focal | 6.5% | 2.5% | 0.434 → 0.349 |
+> | ViT-S/16 BCE | 7.5% | 2.0% | 0.415 → 0.275 |
+>
+> Violations here are judged by image-level test FNR. Treat the image-level numbers below as a secondary analysis.
+> The re-evaluation with the new protocol goes into `results/week1_patient/` (plan.md, Step 2b).
+
 Seed 0, split v1, **100 re-splits** (debug scale; the final estimate needs 500). One training seed per configuration.
 alpha = delta = 0.05. Calibration positives per re-split: 102–124 (NP rank k = 2, alpha_eff ≈ 1.7%). Committed copy: [`results/week1/`](../results/week1/) (raw outputs in gitignored `outputs/results/`); regenerate with
 `python -m src.evaluation.evaluate results/week1/run_artifacts/* --splits 100`.

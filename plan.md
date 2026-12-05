@@ -93,6 +93,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 - **Data pipeline: Week-1 pipeline** (Kaggle 224 px ISIC 2020, split v1 seed 0) for all experiments — team decision, 5 Dec. Part A's official-ISIC pipeline is not used.
 - Split is **50/10/20/20** (train/val/cal/test) per the proposal, not 60/20/20.
+- **Calibration positives are counted per patient** (decision 5 Dec): the NP threshold uses **one randomly chosen melanoma image per calibration patient** (seeded). Split v1: n = 85 melanoma patients → k = 1, `α_eff` = 1/85 ≈ 1.2% (it was 117 images → k = 2, 1.7%). Image-level calibration is kept only as a labelled secondary analysis. Rationale and evidence: Step 2b.
 - Convention: flag a lesion when `score > t`, `t` = k-th lowest calibration-positive score; `alpha_eff = k/n`.
 - Scores are fp32 **logits** (sigmoid saturates and creates ties; ties break the NP continuity argument).
 - Model selection metric: validation AUROC. Training in fp32.
@@ -108,6 +109,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
 - **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
 - **5 Dec** — found that `.gitignore`'s unanchored `data/` rule also ignored `src/data/`, so commit `1d9310d` (pushed to `origin/chun`) lacks the data package and a fresh clone cannot import `src.data`. Fixed by anchoring to `/data/*`; checked with a simulated clone (47 passed, 22 data-dependent skipped).
+- **5 Dec** — decided to count calibration positives per patient (one random melanoma per calibration patient; split v1 n = 85, k = 1, α_eff ≈ 1.2%). Evidence: image-level calibration violated δ in 3 of 4 Week-1 models at 200 re-splits. Implementation is Step 2b.
 - **5 Dec** — team chose the Week-1 data pipeline for all experiments; README data section restructured (part A kept as reference, marked not used). Checked split v1: no duplicate copies among calibration melanomas; 117 images from 85 patients.
 - **5 Dec** — added `scripts/setup.sh` (one-command setup incl. release weights) and a README Quick start; tested on a fresh clone.
 - **5 Dec** — merged `chun` into `main` (README conflicts resolved by documenting both data pipelines).
@@ -144,8 +146,7 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 - [x] Weights published as the public GitHub Release [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) (tag at `947afd2`; download + checksums + loading verified).
 - [x] Merged `chun` into `main` (5 Dec). `main` also contains `cc03d9d` "part A": an official-ISIC data pipeline (full resolution, duplicates removed, seed 42, manifest + checksums, `src/reproducibility.py` run recorder, calibration-size sweep).
 - [x] **Data pipeline chosen (team decision, 5 Dec): the Week-1 pipeline** (Kaggle 224 px, `src/data/split.py`, split v1 seed 0, duplicates kept). All experiments, including the final results, use it; the Week-1 baselines need no re-run.
-- [ ] **Part A's code (not used):** its `src/data/{config,isic,manifest,splits,loaders,smoke}.py` and `src/data/__main__.py` were never committed, so `src/reproducibility.py`, `configs/isic2020.yaml` and `tests/test_isic_data.py` cannot run. With the pipeline decided, either its author pushes the modules for the record, or the team removes those three files. Until then `scripts/setup.sh` skips that test.
-- [ ] **Decide how to count calibration positives.** Split v1's calibration set has 117 melanoma images, all distinct (no duplicate copies), from **85 patients**. The NP guarantee assumes independent positives; images from one patient may be correlated. Options: (a) keep image level (current; state the assumption as a limitation), (b) one melanoma image per patient in calibration (n = 85, still ≥ 59, but the NP rank drops from k = 2 to k = 1, so `α_eff` falls from 1.7% to 1.2% — the threshold moves to the lowest calibration melanoma and the guarantee costs more specificity), (c) report both. Decide before Step 5's final evaluation; (b) changes `α_eff` used in Step 3, so decide before the primal-dual runs if possible.
+- [x] **Calibration positives: counted per patient** (decision 5 Dec, see Step 2b and "Decisions adopted").
 - [ ] Read `2026_DL_Project.pdf` (course brief?) and adjust steps 4–6 to any required deliverables.
 - Done when: `git status` is clean, so new runs record `dirty: false`.
 
@@ -158,15 +159,43 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 - Done when: val AUROC no longer peaks at epoch 0 and the new baseline table replaces `results/week1/` (keep week 1 for comparison, write to `results/week2/`).
 - Why first: the primal-dual constraint is evaluated on training data; if training melanomas are memorised, the constraint looks satisfied and λ collapses to 0.
 
+### Step 2b — Patient-level calibration (implements the 5 Dec decision; no GPU, can run in parallel with Step 2)
+
+**Decision.** The NP threshold is computed from **one randomly chosen melanoma image per calibration patient**, not from all calibration melanoma images. Image-level results are reported only as a secondary analysis labelled "assumes independent images".
+
+**Why.** The guarantee `P(FNR > α) ≤ δ` assumes the calibration positives are independent. In split v1 the 117 calibration melanoma images come from 85 patients (22 patients contribute 54 images; up to 5 per patient), and a patient's melanomas score alike (ViT: within-patient variance of melanoma logits 4.3 vs 8.7 between patients). Measured on the Week-1 scores (200 patient-level re-splits, exploratory, violations judged by image-level test FNR):
+
+| Run | Violation, all images (a) | Violation, one per patient (b) | NP specificity (a) → (b) |
+| --- | --- | --- | --- |
+| ResNet-50 BCE | 4.5% | 0.5% | 0.365 → 0.192 |
+| ResNet-50 wBCE | 5.5% | 2.0% | 0.441 → 0.405 |
+| ResNet-50 focal | 6.5% | 2.5% | 0.434 → 0.349 |
+| ViT-S/16 BCE | 7.5% | 2.0% | 0.415 → 0.275 |
+
+Image-level calibration reaches or exceeds δ = 5% for three of four models; per-patient calibration stays well inside it. The cost is lower specificity, because with n ≈ 85 the rank drops to k = 1 (the threshold is the lowest calibration melanoma score; k = 2 would need ≥ 93). That cost is what the proposed method (Step 3) targets.
+
+**What the guarantee then says:** for a new patient from the same population and one of their melanomas chosen at random, the probability it is missed is ≤ 5%, with 95% confidence over the calibration draw.
+
+Counts are stable: every split seed gives exactly 85 melanoma patients in calibration (the split stratifies patients), every evaluation re-split gives 86; always ≥ 59, always k = 1.
+
+Tasks:
+- [ ] `src/evaluation/evaluate.py`: add `one_positive_per_patient(patients, y, rng)` (seeded; for the single split use seed 0, for re-split r use the re-split's rng). `thresholds()` takes the patient array; `np_umbrella` (primary) uses the per-patient subset; add `np_umbrella_image` = current image-level rule (secondary). `naive_rank` uses the same per-patient subset as `np_umbrella` so the comparison is like for like.
+- [ ] Violation estimand: primary = **patient-weighted** test FNR (each test melanoma patient weighs 1, averaged over their melanomas), which matches the guarantee above; also report image-level test FNR and the pooled-population FNR.
+- [ ] `src/training/train.py` manifest: record `n_cal_pos_images` and `n_cal_pos_patients`; compute `alpha_eff` from **patients** (split v1: 85 → 1/85 ≈ 0.0118).
+- [ ] `src/data/split.py` `make_split`: check the ≥ 59 minimum on melanoma **patients** in calibration, not images.
+- [ ] Tests: subset has exactly one image per positive patient and only calibration rows; deterministic given the seed; split v1 gives n = 85, k = 1; `alpha_eff` = 1/85.
+- [ ] Re-evaluate the Week-1 scores with the new protocol (offline, minutes) into `results/week1_patient/` so the report can show image-level vs per-patient side by side. From Step 2 on, all results use the new protocol.
+- Done when: tests pass and `results/week1_patient/results.md` reproduces the per-patient column above (to within re-split noise).
+
 ### Step 3 — Implement the primal-dual loss (proposal slide 7)
 
 `L = FPR_τ(θ,t) + λ·(FNR_τ(θ,t) − α_eff + ξ) + β·R_QG(θ)`
 
 - [ ] `src/training/primal_dual.py`: sigmoid surrogates `σ((t−s)/τ)` for FNR and `σ((s−t)/τ)` for FPR; dual ascent `λ ← max(0, λ + η·(FNR_τ − α_eff + ξ))`.
-- [ ] Positive-score memory bank (recent melanoma logits across batches, e.g. last 512): a batch has only ~16 melanomas, too few for the `α_eff` ≈ 1.7% quantile.
+- [ ] Positive-score memory bank (recent melanoma logits across batches, e.g. last 512): a batch has only ~16 melanomas, too few for the `α_eff` ≈ 1.2% quantile.
 - [ ] Threshold during training: set `t` each step to the `α_eff`-quantile of the memory bank (mirrors how NP will pick it); document the choice.
 - [ ] `R_QG`: penalise the gap between a central quantile and the `α_eff`-quantile of melanoma scores (pin down the exact form; the proposal gives only the intent). Add CVaR and "none" variants for the ablation.
-- [ ] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n_cal_pos, α, δ)` — known before training (117 → 2/117).
+- [ ] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (Step 2b) — known before training (split v1: 85 → k = 1, `α_eff` = 1/85 ≈ 1.2%). Requires Step 2b.
 - [ ] Toy test in `tests/test_primal_dual.py`: on synthetic scores, batch FNR converges to `α_eff` and λ settles (does not diverge or oscillate).
 - [ ] Wire into `train.py` as `loss: primal_dual`; log λ, `FNR_τ`, `FPR_τ`, and `t` per step (needed for the Lagrange-multiplier figure).
 - [ ] Pilot on ResNet-50; tune τ, η, ξ, β on train/val only.
@@ -184,7 +213,7 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 ### Step 5 — Final evaluation and figures
 
 - [ ] `--splits 500` for every run (the final estimate; label 100-split results as exploratory).
-- [ ] Calibration-size sweep: subsample calibration melanomas (e.g. n ∈ {59, 80, 117, 150, 200}) to show how the guarantee cost falls with n (RQ1).
+- [ ] Calibration-size sweep: subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
 - [ ] Figures: score distributions, guaranteed specificity vs n, λ trajectory, Grad-CAM on false negatives (needs weights; `grad-cam` is installed).
 - [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
 - Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).
@@ -196,4 +225,4 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 
 ### Decisions already made (do not revisit without reason)
 
-See "Decisions adopted" above. In particular: 50/10/20/20 patient split; flag if `score > t`; logits not probabilities; model selection on val AUROC; cal/test scored once after training; ChestX-ray14 is optional.
+See "Decisions adopted" above. In particular: Week-1 data pipeline (Kaggle 224 px, split v1 seed 0); 50/10/20/20 patient split; **calibration positives counted per patient (one random melanoma per calibration patient, n = 85, k = 1, α_eff ≈ 1.2%)**; flag if `score > t`; logits not probabilities; model selection on val AUROC; cal/test scored once after training; ChestX-ray14 is optional.
