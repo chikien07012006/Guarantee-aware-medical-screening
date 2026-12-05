@@ -15,43 +15,47 @@ The final threshold is selected on an independent calibration split to target th
 
 ## Method overview
 
-1. Split ISIC 2020 by patient into development (60%), calibration (20%), and test (20%). Development is divided into training (50% of all patients) and validation (10%).
+1. Split ISIC 2020 by patient into development (60%), calibration (20%), and test (20%). Development is divided into training (50% of all patients) and validation (10%). See [Proposal.pdf](Proposal.pdf).
 2. Fine-tune ImageNet-pretrained ResNet-50 and ViT-S/16 classifiers using class-balanced sampling and image augmentation.
 3. Compare BCE, weighted BCE/focal loss, partial-AUC, nominal-level Lagrangian, and conformal risk-training baselines.
-4. Train the proposed model with a primal-dual objective at an effective FNR level `alpha_eff`.
-5. Select the deployment threshold only from calibration positives with NP umbrella calibration.
+4. Train the proposed model with a primal-dual objective at an effective FNR level `alpha_eff = k/n`, where `k` is the NP rank the guarantee will select for `n` calibration positives (about 1.7% for ISIC 2020).
+5. Select the deployment threshold only from calibration positives with NP umbrella calibration: flag a lesion when `score > t`, with `t` the `k`-th lowest calibration-positive score and `k` the largest rank with `P(Bin(n, alpha) <= k-1) <= delta`.
 6. Evaluate specificity, empirical guarantee violations, AUROC, guarantee cost, and unnecessary biopsies per 1,000 screened patients over repeated splits.
 
-The calibration split must have at least 59 positive examples for `alpha = delta = 0.05`.
+The calibration split must have at least 59 positive examples for `alpha = delta = 0.05`. With the patient-level split on ISIC 2020 the calibration set has about 103–133 positives (200 seeds checked; seed 0 gives 117).
 
 ## Repository layout
+
+Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT-S/16), baseline losses (BCE, weighted BCE, focal), the training script, NP calibration, metrics, offline evaluation and plots are implemented and tested. Not yet implemented: partial-AUC / Lagrangian / conformal baselines, the primal-dual loss, Grad-CAM. Live progress: [plan.md](plan.md); data details: [docs/DATA.md](docs/DATA.md).
 
 ```text
 .
 ├── data/                 # Local datasets; never commit raw data
 ├── notebooks/            # Exploration and visual analysis
 ├── src/
-│   ├── data/             # Dataset, patient-level split, transforms
+│   ├── data/             # Patient-level split (done); dataset, transforms (planned)
 │   ├── models/           # ResNet-50 and ViT model wrappers
 │   ├── training/         # Baselines and primal-dual training loop
-│   ├── calibration/      # NP umbrella threshold selection
-│   ├── evaluation/       # Metrics, repeated-split experiments
+│   ├── calibration/      # NP umbrella threshold selection (done)
+│   ├── evaluation/       # Metrics (done); repeated-split experiments (planned)
 │   └── visualization/    # Score plots and Grad-CAM
 ├── configs/              # Reproducible experiment configurations
-├── tests/                # Unit tests for split, calibration, and metrics
+├── tests/                # Unit tests for split, calibration, and metrics (done)
 ├── outputs/              # Local runs, checkpoints, figures
-├── plan.md               # Two-week execution plan
+├── docs/                 # Data documentation
+├── plan.md               # Plan and live progress tracker
 └── requirements.txt
 ```
 
 ## Environment setup
 
-Use Python 3.10 or newer and install the project dependencies in a virtual environment.
+Python 3.12 is pinned (see `.python-version`); `requirements.txt` is pinned to versions verified together on 3.12 (`pip check` clean, MPS available on Apple Silicon). Python 3.15 is not used.
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-python -m pip install -r requirements.txt
+python3.12 -m venv ~/.venv
+source ~/.venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
 ```
 
 Verify the active interpreter before running experiments:
@@ -71,6 +75,10 @@ python -m ipykernel install --user --name=medical-screening --display-name "Pyth
 Select **Python (Medical Screening)** in the notebook UI.
 
 ## ISIC 2020 data
+
+> **Two data pipelines currently exist; reconcile them before the final experiments.**
+> - **Official ISIC pipeline (below, part A):** full-resolution official JPEGs, duplicates removed, seed 42, frozen manifest with checksums, run recorder. Its modules (`src/data/{config,isic,manifest,splits,loaders,smoke}.py`, `src/data/__main__.py`) are **not yet in the repository**: they were excluded by an unanchored `data/` rule in `.gitignore` (fixed in `947afd2`) and must be pushed by their author. Until then `tests/test_isic_data.py` and the commands below fail to import.
+> - **Week-1 pipeline (Kaggle 224 px, further below):** used for all Week-1 baselines and results in `results/week1/`.
 
 Use the labeled challenge training release as the source for all four project splits. Download its JPEG archive, training ground truth v2, and duplicate list. The archive is about 23 GiB and needs additional disk space for extraction. The dataset is licensed under CC BY-NC 4.0. Cite the dataset and descriptor when using it. [Official downloads and attribution](https://challenge.isic-archive.com/data/) · [Dataset DOI](https://doi.org/10.34970/2020-ds01) · [Rotemberg et al.](https://doi.org/10.1038/s41597-021-00815-z)
 
@@ -120,6 +128,16 @@ python -m src.reproducibility verify outputs/isic-loader-smoke
 `configs/isic2020.yaml` provides initial ResNet-50/BCE settings for the training integration. The same run command can wrap a training or evaluation entry point once it is available. Read the frozen YAML from `SCREENING_CONFIG`, initialize `seed_everything` before constructing the model and loaders, and save outputs under `SCREENING_RUN_DIR`. When calibration runs, emit `calibration_result.json` with `calibration_positives`, `alpha_eff`, and `threshold` to record the actual values in the run manifest.
 
 Each local run records the command, saved config, patient lists, split version and checksums, package versions, Git commit and working-tree status, console output, wall time, child CPU time, peak RSS, and output file hashes. Keep the run directory with its frozen dataset manifest to verify the recorded inputs and output artifacts. If the dataset moved, pass `--manifest-dir` to `verify` with the new location. Commit code changes before reporting experimental results so collaborators can check out the recorded version.
+
+### Week-1 pipeline (Kaggle 224 px)
+
+- Use ISIC 2020 as the primary dataset; MedMNIST v2 can be used for rapid debugging. [Proposal.pdf](Proposal.pdf) names NIH ChestX-ray14 (pneumothorax) as an optional secondary dataset; it is not set up yet.
+- ISIC 2020 is the Kaggle dataset [`nischaydnk/isic-2020-jpg-224x224-resized`](https://www.kaggle.com/datasets/nischaydnk/isic-2020-jpg-224x224-resized), a third-party 224×224 resize of the SIIM-ISIC training set (33,126 images, 2,056 patients, 584 melanomas; only `isic_id`, `patient_id`, `target`). The original data is CC BY-NC 4.0; cite ISIC 2020 / SIIM-ISIC, not the upload. Download: save a Kaggle API token to `~/.kaggle/access_token`, then `kaggle datasets download -d nischaydnk/isic-2020-jpg-224x224-resized -p data/isic2020 --unzip`. Verified: all files readable, 433 byte-identical duplicate groups, none across patients.
+- Create the split with `python -m src.data.split --csv data/isic2020/train-metadata.csv --seed 0 --out data/splits/v1`.
+- Preserve patient-level isolation across train, calibration, and test splits.
+- Never use the test split for model selection or threshold selection.
+- Save split patient IDs, random seed, package versions, configuration, and git commit with each run.
+- Treat the statistical guarantee as conditional on a fixed trained model and i.i.d. calibration and deployment examples; distribution shift can invalidate it.
 
 ## Planned experiments
 

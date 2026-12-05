@@ -30,8 +30,9 @@ htmlcov/
 *.key
 
 # Data: raw images, downloads, and generated split manifests can be large/sensitive
-data/
-!data/.gitkeep
+# Anchored to the repo root: an unanchored "data/" also ignored the src/data/ package.
+/data/*
+!/data/.gitkeep
 datasets/
 downloads/
 

@@ -1,0 +1,5 @@
+# ViT-S/16, plain BCE with a class-balanced sampler (the Week-1 reference baseline).
+backbone: vit_s16
+loss: bce
+sampler: balanced
+epochs: 8

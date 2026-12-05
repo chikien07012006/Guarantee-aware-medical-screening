@@ -1,0 +1,5 @@
+# ResNet-50, focal loss (gamma=2, no class alpha) with a class-balanced sampler.
+backbone: resnet50
+loss: focal
+sampler: balanced
+epochs: 8
