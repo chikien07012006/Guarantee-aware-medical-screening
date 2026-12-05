@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **5 Dec** — calibration-size sweep (role C): `src/evaluation/sweep.py` + `plot_sweep`, 7 tests; Week-1 result: specificity falls with n while k = 1 (59 → 85), jumps at n = 93 (k = 2); image-level calibration violates δ at k = 2 (6–12%).
 - **5 Dec** — Step 2b done (role C): per-patient NP calibration in `evaluate.py` (+ `np_umbrella_image` secondary, patient-weighted FNR as primary violation estimand), manifest and split check count melanoma patients, 9 new tests; Week-1 scores re-evaluated at 500 re-splits into `results/week1_patient/`. Found that `tests/test_isic_data.py` (part A) fails to import `src.data.loaders`, which is not in the repo; not fixed (part A pipeline is unused).
 - **5 Dec** — skeleton, pinned env, data download/audit, split, NP calibration, metrics (53 tests).
 - **5 Dec** — data layer, models, losses, training script, evaluation module; ResNet-50 BCE/wBCE/focal baselines launched (epoch 0 of BCE: val AUROC 0.874, 160 s/epoch).
@@ -216,7 +217,7 @@ Tasks:
 ### Step 5 — Final evaluation and figures
 
 - [ ] `--splits 500` for every run (the final estimate; label 100-split results as exploratory).
-- [ ] Calibration-size sweep: subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
+- [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
 - [ ] Figures: score distributions, guaranteed specificity vs n, λ trajectory, Grad-CAM on false negatives (needs weights; `grad-cam` is installed).
 - [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
 - Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).

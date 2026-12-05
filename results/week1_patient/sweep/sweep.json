@@ -1,0 +1,906 @@
+[
+  {
+    "run": "resnet50_bce-seed0",
+    "n_splits": 500,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "seed": 0,
+    "frac_cal": 0.5,
+    "rows": [
+      {
+        "mode": "patient",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.052,
+        "ci_test_pfnr": [
+          0.03573001990962654,
+          0.07510163829406287
+        ],
+        "violation_rate_test_fnr": 0.044,
+        "violation_rate_pool_pfnr": 0.026,
+        "mean_specificity": 0.28421196190008396,
+        "sd_specificity": 0.17807448766577716
+      },
+      {
+        "mode": "patient",
+        "n": 65,
+        "k": 1,
+        "alpha_eff": 0.015384615384615385,
+        "violation_bound": 0.03564793225056034,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.044,
+        "ci_test_pfnr": [
+          0.029233737680341678,
+          0.06571991441984218
+        ],
+        "violation_rate_test_fnr": 0.036,
+        "violation_rate_pool_pfnr": 0.016,
+        "mean_specificity": 0.2670092940733024,
+        "sd_specificity": 0.174103765051413
+      },
+      {
+        "mode": "patient",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.036,
+        "ci_test_pfnr": [
+          0.022890872735181415,
+          0.05618477326149691
+        ],
+        "violation_rate_test_fnr": 0.03,
+        "violation_rate_pool_pfnr": 0.01,
+        "mean_specificity": 0.25300108182484055,
+        "sd_specificity": 0.16896929095969204
+      },
+      {
+        "mode": "patient",
+        "n": 75,
+        "k": 1,
+        "alpha_eff": 0.013333333333333334,
+        "violation_bound": 0.021343733845877597,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.032,
+        "ci_test_pfnr": [
+          0.01979134135128301,
+          0.05134530159364255
+        ],
+        "violation_rate_test_fnr": 0.026,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.23957894898982707,
+        "sd_specificity": 0.16612015877865
+      },
+      {
+        "mode": "patient",
+        "n": 80,
+        "k": 1,
+        "alpha_eff": 0.0125,
+        "violation_bound": 0.01651537438501365,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.028,
+        "ci_test_pfnr": [
+          0.01675081930862122,
+          0.04644682058455155
+        ],
+        "violation_rate_test_fnr": 0.02,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.22266195154908647,
+        "sd_specificity": 0.16225011480301177
+      },
+      {
+        "mode": "patient",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.026,
+        "ci_test_pfnr": [
+          0.0152562373229252,
+          0.04397190104437119
+        ],
+        "violation_rate_test_fnr": 0.016,
+        "violation_rate_pool_pfnr": 0.004,
+        "mean_specificity": 0.2108232965664645,
+        "sd_specificity": 0.15804400509383568
+      },
+      {
+        "mode": "image",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.07,
+        "ci_test_pfnr": [
+          0.05075944317125315,
+          0.09579772876532376
+        ],
+        "violation_rate_test_fnr": 0.06,
+        "violation_rate_pool_pfnr": 0.054,
+        "mean_specificity": 0.30735653321571815,
+        "sd_specificity": 0.17796514914808365
+      },
+      {
+        "mode": "image",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.05,
+        "ci_test_pfnr": [
+          0.03409350665098192,
+          0.07276865002683111
+        ],
+        "violation_rate_test_fnr": 0.04,
+        "violation_rate_pool_pfnr": 0.024,
+        "mean_specificity": 0.2720465675498361,
+        "sd_specificity": 0.16984617885868822
+      },
+      {
+        "mode": "image",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.022,
+        "ci_test_pfnr": [
+          0.01232788016714588,
+          0.03896125514839773
+        ],
+        "violation_rate_test_fnr": 0.016,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.23605024445525802,
+        "sd_specificity": 0.1570362888447442
+      },
+      {
+        "mode": "image",
+        "n": 92,
+        "k": 1,
+        "alpha_eff": 0.010869565217391304,
+        "violation_bound": 0.008924249150467238,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.014,
+        "ci_test_pfnr": [
+          0.006797703071787358,
+          0.02861342614025071
+        ],
+        "violation_rate_test_fnr": 0.014,
+        "violation_rate_pool_pfnr": 0.002,
+        "mean_specificity": 0.22104581767336703,
+        "sd_specificity": 0.15109385217117877
+      },
+      {
+        "mode": "image",
+        "n": 93,
+        "k": 2,
+        "alpha_eff": 0.021505376344086023,
+        "violation_bound": 0.04997579524261633,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.12,
+        "ci_test_pfnr": [
+          0.09437448030757052,
+          0.15142022977591602
+        ],
+        "violation_rate_test_fnr": 0.1,
+        "violation_rate_pool_pfnr": 0.052,
+        "mean_specificity": 0.4037443033573812,
+        "sd_specificity": 0.1167842176428064
+      },
+      {
+        "mode": "image",
+        "n": 98,
+        "k": 2,
+        "alpha_eff": 0.02040816326530612,
+        "violation_bound": 0.040396671163672716,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.106,
+        "ci_test_pfnr": [
+          0.08195666053446124,
+          0.1360515388678906
+        ],
+        "violation_rate_test_fnr": 0.088,
+        "violation_rate_pool_pfnr": 0.038,
+        "mean_specificity": 0.39242411238143393,
+        "sd_specificity": 0.11527959926779105
+      }
+    ]
+  },
+  {
+    "run": "resnet50_focal-seed0",
+    "n_splits": 500,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "seed": 0,
+    "frac_cal": 0.5,
+    "rows": [
+      {
+        "mode": "patient",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.05,
+        "ci_test_pfnr": [
+          0.03409350665098192,
+          0.07276865002683111
+        ],
+        "violation_rate_test_fnr": 0.044,
+        "violation_rate_pool_pfnr": 0.028,
+        "mean_specificity": 0.39165403506814117,
+        "sd_specificity": 0.07691541947086919
+      },
+      {
+        "mode": "patient",
+        "n": 65,
+        "k": 1,
+        "alpha_eff": 0.015384615384615385,
+        "violation_bound": 0.03564793225056034,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.04,
+        "ci_test_pfnr": [
+          0.026040593951356387,
+          0.06097405509707471
+        ],
+        "violation_rate_test_fnr": 0.04,
+        "violation_rate_pool_pfnr": 0.022,
+        "mean_specificity": 0.3845481032349884,
+        "sd_specificity": 0.0747179357602019
+      },
+      {
+        "mode": "patient",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.034,
+        "ci_test_pfnr": [
+          0.02133433944461342,
+          0.053771805026188516
+        ],
+        "violation_rate_test_fnr": 0.034,
+        "violation_rate_pool_pfnr": 0.016,
+        "mean_specificity": 0.3758378551881897,
+        "sd_specificity": 0.07182191890367706
+      },
+      {
+        "mode": "patient",
+        "n": 75,
+        "k": 1,
+        "alpha_eff": 0.013333333333333334,
+        "violation_bound": 0.021343733845877597,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.032,
+        "ci_test_pfnr": [
+          0.01979134135128301,
+          0.05134530159364255
+        ],
+        "violation_rate_test_fnr": 0.032,
+        "violation_rate_pool_pfnr": 0.014,
+        "mean_specificity": 0.3706069739730495,
+        "sd_specificity": 0.06956409582746548
+      },
+      {
+        "mode": "patient",
+        "n": 80,
+        "k": 1,
+        "alpha_eff": 0.0125,
+        "violation_bound": 0.01651537438501365,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.024,
+        "ci_test_pfnr": [
+          0.013781177149521824,
+          0.04147745969189818
+        ],
+        "violation_rate_test_fnr": 0.022,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.3649258256946981,
+        "sd_specificity": 0.0678352176120966
+      },
+      {
+        "mode": "patient",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.018,
+        "ci_test_pfnr": [
+          0.009498085051756854,
+          0.03385204721203399
+        ],
+        "violation_rate_test_fnr": 0.018,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.3608219210802715,
+        "sd_specificity": 0.06524147798656665
+      },
+      {
+        "mode": "image",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.062,
+        "ci_test_pfnr": [
+          0.04401893261361028,
+          0.08666023321946106
+        ],
+        "violation_rate_test_fnr": 0.06,
+        "violation_rate_pool_pfnr": 0.048,
+        "mean_specificity": 0.40787776431570416,
+        "sd_specificity": 0.07919552026848492
+      },
+      {
+        "mode": "image",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.038,
+        "ci_test_pfnr": [
+          0.024459922123289107,
+          0.0585852253992656
+        ],
+        "violation_rate_test_fnr": 0.038,
+        "violation_rate_pool_pfnr": 0.018,
+        "mean_specificity": 0.3950269309981747,
+        "sd_specificity": 0.0740717784732902
+      },
+      {
+        "mode": "image",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.02,
+        "ci_test_pfnr": [
+          0.010899065235569357,
+          0.03642056855409787
+        ],
+        "violation_rate_test_fnr": 0.02,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.38164340847129097,
+        "sd_specificity": 0.0713308970579779
+      },
+      {
+        "mode": "image",
+        "n": 92,
+        "k": 1,
+        "alpha_eff": 0.010869565217391304,
+        "violation_bound": 0.008924249150467238,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.012,
+        "ci_test_pfnr": [
+          0.0055109199671753584,
+          0.025930707718986326
+        ],
+        "violation_rate_test_fnr": 0.01,
+        "violation_rate_pool_pfnr": 0.0,
+        "mean_specificity": 0.3764632421388046,
+        "sd_specificity": 0.06889674160957131
+      },
+      {
+        "mode": "image",
+        "n": 93,
+        "k": 2,
+        "alpha_eff": 0.021505376344086023,
+        "violation_bound": 0.04997579524261633,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.072,
+        "ci_test_pfnr": [
+          0.05245772605354006,
+          0.09806894740891321
+        ],
+        "violation_rate_test_fnr": 0.068,
+        "violation_rate_pool_pfnr": 0.03,
+        "mean_specificity": 0.4526470012280522,
+        "sd_specificity": 0.0471424239301307
+      },
+      {
+        "mode": "image",
+        "n": 98,
+        "k": 2,
+        "alpha_eff": 0.02040816326530612,
+        "violation_bound": 0.040396671163672716,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.064,
+        "ci_test_pfnr": [
+          0.045695733565557124,
+          0.08895293379339062
+        ],
+        "violation_rate_test_fnr": 0.058,
+        "violation_rate_pool_pfnr": 0.02,
+        "mean_specificity": 0.4487296537459553,
+        "sd_specificity": 0.04691617128862608
+      }
+    ]
+  },
+  {
+    "run": "resnet50_wbce-seed0",
+    "n_splits": 500,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "seed": 0,
+    "frac_cal": 0.5,
+    "rows": [
+      {
+        "mode": "patient",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.068,
+        "ci_test_pfnr": [
+          0.04906621332682857,
+          0.09352145708387197
+        ],
+        "violation_rate_test_fnr": 0.054,
+        "violation_rate_pool_pfnr": 0.032,
+        "mean_specificity": 0.4243549972000216,
+        "sd_specificity": 0.055466329766967463
+      },
+      {
+        "mode": "patient",
+        "n": 65,
+        "k": 1,
+        "alpha_eff": 0.015384615384615385,
+        "violation_bound": 0.03564793225056034,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.048,
+        "ci_test_pfnr": [
+          0.03246497509125218,
+          0.07042768006068446
+        ],
+        "violation_rate_test_fnr": 0.038,
+        "violation_rate_pool_pfnr": 0.016,
+        "mean_specificity": 0.41877005202761475,
+        "sd_specificity": 0.05363618745173721
+      },
+      {
+        "mode": "patient",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.044,
+        "ci_test_pfnr": [
+          0.029233737680341678,
+          0.06571991441984218
+        ],
+        "violation_rate_test_fnr": 0.032,
+        "violation_rate_pool_pfnr": 0.01,
+        "mean_specificity": 0.41594058367945014,
+        "sd_specificity": 0.05262102497065372
+      },
+      {
+        "mode": "patient",
+        "n": 75,
+        "k": 1,
+        "alpha_eff": 0.013333333333333334,
+        "violation_bound": 0.021343733845877597,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.038,
+        "ci_test_pfnr": [
+          0.024459922123289107,
+          0.0585852253992656
+        ],
+        "violation_rate_test_fnr": 0.026,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.41178841386765586,
+        "sd_specificity": 0.050919185594259106
+      },
+      {
+        "mode": "patient",
+        "n": 80,
+        "k": 1,
+        "alpha_eff": 0.0125,
+        "violation_bound": 0.01651537438501365,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.034,
+        "ci_test_pfnr": [
+          0.02133433944461342,
+          0.053771805026188516
+        ],
+        "violation_rate_test_fnr": 0.024,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.4090247013046584,
+        "sd_specificity": 0.049403383180874554
+      },
+      {
+        "mode": "patient",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.03,
+        "ci_test_pfnr": [
+          0.018263049234083534,
+          0.04890409218496562
+        ],
+        "violation_rate_test_fnr": 0.022,
+        "violation_rate_pool_pfnr": 0.004,
+        "mean_specificity": 0.4053263306278651,
+        "sd_specificity": 0.04792670763768133
+      },
+      {
+        "mode": "image",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.092,
+        "ci_test_pfnr": [
+          0.0696823665014548,
+          0.12053932221976234
+        ],
+        "violation_rate_test_fnr": 0.08,
+        "violation_rate_pool_pfnr": 0.06,
+        "mean_specificity": 0.42005177606521876,
+        "sd_specificity": 0.06811568544054694
+      },
+      {
+        "mode": "image",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.06,
+        "ci_test_pfnr": [
+          0.042348086000950205,
+          0.08436157830624476
+        ],
+        "violation_rate_test_fnr": 0.05,
+        "violation_rate_pool_pfnr": 0.026,
+        "mean_specificity": 0.40980296186140713,
+        "sd_specificity": 0.06379333236454461
+      },
+      {
+        "mode": "image",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.032,
+        "ci_test_pfnr": [
+          0.01979134135128301,
+          0.05134530159364255
+        ],
+        "violation_rate_test_fnr": 0.026,
+        "violation_rate_pool_pfnr": 0.01,
+        "mean_specificity": 0.39565392368630353,
+        "sd_specificity": 0.05797735139814485
+      },
+      {
+        "mode": "image",
+        "n": 92,
+        "k": 1,
+        "alpha_eff": 0.010869565217391304,
+        "violation_bound": 0.008924249150467238,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.018,
+        "ci_test_pfnr": [
+          0.009498085051756854,
+          0.03385204721203399
+        ],
+        "violation_rate_test_fnr": 0.016,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.38837845655527514,
+        "sd_specificity": 0.05425719143390178
+      },
+      {
+        "mode": "image",
+        "n": 93,
+        "k": 2,
+        "alpha_eff": 0.021505376344086023,
+        "violation_bound": 0.04997579524261633,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.112,
+        "ci_test_pfnr": [
+          0.0872623972834597,
+          0.14265430669652132
+        ],
+        "violation_rate_test_fnr": 0.09,
+        "violation_rate_pool_pfnr": 0.046,
+        "mean_specificity": 0.45425622255899833,
+        "sd_specificity": 0.04913408624416811
+      },
+      {
+        "mode": "image",
+        "n": 98,
+        "k": 2,
+        "alpha_eff": 0.02040816326530612,
+        "violation_bound": 0.040396671163672716,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.094,
+        "ci_test_pfnr": [
+          0.07142604659353205,
+          0.12276514365356148
+        ],
+        "violation_rate_test_fnr": 0.078,
+        "violation_rate_pool_pfnr": 0.036,
+        "mean_specificity": 0.4501898268763182,
+        "sd_specificity": 0.04857433899899311
+      }
+    ]
+  },
+  {
+    "run": "vit_s16_bce-seed0",
+    "n_splits": 500,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "seed": 0,
+    "frac_cal": 0.5,
+    "rows": [
+      {
+        "mode": "patient",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.078,
+        "ci_test_pfnr": [
+          0.057581071819524224,
+          0.10485410622055823
+        ],
+        "violation_rate_test_fnr": 0.058,
+        "violation_rate_pool_pfnr": 0.03,
+        "mean_specificity": 0.3404213258576639,
+        "sd_specificity": 0.1670946522984358
+      },
+      {
+        "mode": "patient",
+        "n": 65,
+        "k": 1,
+        "alpha_eff": 0.015384615384615385,
+        "violation_bound": 0.03564793225056034,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.064,
+        "ci_test_pfnr": [
+          0.045695733565557124,
+          0.08895293379339062
+        ],
+        "violation_rate_test_fnr": 0.05,
+        "violation_rate_pool_pfnr": 0.018,
+        "mean_specificity": 0.3200998086364661,
+        "sd_specificity": 0.16512113996243027
+      },
+      {
+        "mode": "patient",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.054,
+        "ci_test_pfnr": [
+          0.03737409848513375,
+          0.07742706124443205
+        ],
+        "violation_rate_test_fnr": 0.042,
+        "violation_rate_pool_pfnr": 0.012,
+        "mean_specificity": 0.308589782056158,
+        "sd_specificity": 0.15914889569169488
+      },
+      {
+        "mode": "patient",
+        "n": 75,
+        "k": 1,
+        "alpha_eff": 0.013333333333333334,
+        "violation_bound": 0.021343733845877597,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.042,
+        "ci_test_pfnr": [
+          0.027632099334746148,
+          0.06335205123956134
+        ],
+        "violation_rate_test_fnr": 0.032,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.2983111084590352,
+        "sd_specificity": 0.15474162821740733
+      },
+      {
+        "mode": "patient",
+        "n": 80,
+        "k": 1,
+        "alpha_eff": 0.0125,
+        "violation_bound": 0.01651537438501365,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.03,
+        "ci_test_pfnr": [
+          0.018263049234083534,
+          0.04890409218496562
+        ],
+        "violation_rate_test_fnr": 0.024,
+        "violation_rate_pool_pfnr": 0.006,
+        "mean_specificity": 0.2876460119619567,
+        "sd_specificity": 0.15253017677976385
+      },
+      {
+        "mode": "patient",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.024,
+        "ci_test_pfnr": [
+          0.013781177149521824,
+          0.04147745969189818
+        ],
+        "violation_rate_test_fnr": 0.018,
+        "violation_rate_pool_pfnr": 0.004,
+        "mean_specificity": 0.2752946354123783,
+        "sd_specificity": 0.14977483653356521
+      },
+      {
+        "mode": "image",
+        "n": 59,
+        "k": 1,
+        "alpha_eff": 0.01694915254237288,
+        "violation_bound": 0.04849452524942324,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.068,
+        "ci_test_pfnr": [
+          0.04906621332682857,
+          0.09352145708387197
+        ],
+        "violation_rate_test_fnr": 0.066,
+        "violation_rate_pool_pfnr": 0.046,
+        "mean_specificity": 0.34965262609795367,
+        "sd_specificity": 0.16217506462909004
+      },
+      {
+        "mode": "image",
+        "n": 70,
+        "k": 1,
+        "alpha_eff": 0.014285714285714285,
+        "violation_bound": 0.027583690436775065,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.046,
+        "ci_test_pfnr": [
+          0.030844883399787512,
+          0.06807827022627275
+        ],
+        "violation_rate_test_fnr": 0.046,
+        "violation_rate_pool_pfnr": 0.026,
+        "mean_specificity": 0.3238441247243449,
+        "sd_specificity": 0.156544988915559
+      },
+      {
+        "mode": "image",
+        "n": 85,
+        "k": 1,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.028,
+        "ci_test_pfnr": [
+          0.01675081930862122,
+          0.04644682058455155
+        ],
+        "violation_rate_test_fnr": 0.028,
+        "violation_rate_pool_pfnr": 0.012,
+        "mean_specificity": 0.2882446600638313,
+        "sd_specificity": 0.14645086396730217
+      },
+      {
+        "mode": "image",
+        "n": 92,
+        "k": 1,
+        "alpha_eff": 0.010869565217391304,
+        "violation_bound": 0.008924249150467238,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.022,
+        "ci_test_pfnr": [
+          0.01232788016714588,
+          0.03896125514839773
+        ],
+        "violation_rate_test_fnr": 0.022,
+        "violation_rate_pool_pfnr": 0.008,
+        "mean_specificity": 0.2761163185515363,
+        "sd_specificity": 0.14063436382728864
+      },
+      {
+        "mode": "image",
+        "n": 93,
+        "k": 2,
+        "alpha_eff": 0.021505376344086023,
+        "violation_bound": 0.04997579524261633,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.094,
+        "ci_test_pfnr": [
+          0.07142604659353205,
+          0.12276514365356148
+        ],
+        "violation_rate_test_fnr": 0.094,
+        "violation_rate_pool_pfnr": 0.04,
+        "mean_specificity": 0.44170546408508293,
+        "sd_specificity": 0.10637709661119119
+      },
+      {
+        "mode": "image",
+        "n": 98,
+        "k": 2,
+        "alpha_eff": 0.02040816326530612,
+        "violation_bound": 0.040396671163672716,
+        "n_splits_used": 500,
+        "n_splits_skipped": 0,
+        "violation_rate_test_pfnr": 0.078,
+        "ci_test_pfnr": [
+          0.057581071819524224,
+          0.10485410622055823
+        ],
+        "violation_rate_test_fnr": 0.072,
+        "violation_rate_pool_pfnr": 0.028,
+        "mean_specificity": 0.4323227560568954,
+        "sd_specificity": 0.10495278922408949
+      }
+    ]
+  }
+]

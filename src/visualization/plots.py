@@ -66,3 +66,36 @@ def plot_training_curves(run_dir, out_dir) -> Path:
     ax.set_title(run_dir.name)
     fig.tight_layout(); p = out_dir / f"{run_dir.name}_curves.png"; fig.savefig(p, dpi=150); plt.close(fig)
     return p
+
+
+def plot_sweep(results: list[dict], out_dir, delta: float | None = None) -> Path:
+    """Calibration-size sweep (RQ1): specificity and violation rate of the NP threshold vs n.
+
+    ``results`` is the output of ``src.evaluation.sweep`` (one entry per run). Solid lines:
+    one melanoma per calibration patient (primary); dashed: all images (assumes independence).
+    """
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    delta = delta if delta is not None else results[0]["delta"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    for i, r in enumerate(results):
+        c = f"C{i}"
+        for mode, ls, mk in (("patient", "-", "o"), ("image", "--", "s")):
+            rows = [w for w in r["rows"] if w["mode"] == mode and w["n_splits_used"]]
+            if not rows:
+                continue
+            n = [w["n"] for w in rows]
+            a1.plot(n, [w["mean_specificity"] for w in rows], color=c, ls=ls, marker=mk, ms=4, lw=1.3,
+                    label=r["run"] if mode == "patient" else None)
+            a2.plot(n, [w["violation_rate_test_pfnr"] for w in rows], color=c, ls=ls, marker=mk, ms=4, lw=1.3)
+    a1.plot([], [], "k-o", ms=4, label="one melanoma / patient")
+    a1.plot([], [], "k--s", ms=4, label="all images (assumes indep.)")
+    bound = sorted({(w["n"], w["violation_bound"]) for r in results for w in r["rows"]})
+    a2.plot([b[0] for b in bound], [b[1] for b in bound], "k:", lw=1.5, label="theory P(Bin(n, α) ≤ k−1)")
+    a2.axhline(delta, color="gray", lw=0.8, label=f"δ = {delta}")
+    a1.set(xlabel="calibration positives n", ylabel="mean test specificity at NP threshold",
+           title="Cost of the guarantee vs n")
+    a2.set(xlabel="calibration positives n", ylabel="violation rate (test patient FNR > α)",
+           title="Safety vs n")
+    a1.legend(fontsize=6, loc="best"); a2.legend(fontsize=7, loc="upper right")
+    fig.tight_layout(); p = out_dir / "calibration_size_sweep.png"; fig.savefig(p, dpi=150); plt.close(fig)
+    return p
