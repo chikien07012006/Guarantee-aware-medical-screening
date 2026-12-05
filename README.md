@@ -112,9 +112,24 @@ Select **Python (Medical Screening)** in the notebook UI.
 
 ## ISIC 2020 data
 
-> **Two data pipelines currently exist; reconcile them before the final experiments.**
-> - **Official ISIC pipeline (below, part A):** full-resolution official JPEGs, duplicates removed, seed 42, frozen manifest with checksums, run recorder. Its modules (`src/data/{config,isic,manifest,splits,loaders,smoke}.py`, `src/data/__main__.py`) are **not yet in the repository**: they were excluded by an unanchored `data/` rule in `.gitignore` (fixed in `947afd2`) and must be pushed by their author. Until then `tests/test_isic_data.py` and the commands below fail to import.
-> - **Week-1 pipeline (Kaggle 224 px, further below):** used for all Week-1 baselines and results in `results/week1/`.
+**Team decision (5 Dec 2026): the Week-1 pipeline below is the project's data pipeline** for all experiments,
+including the final results. `scripts/setup.sh` sets it up. Details and audit: [docs/DATA.md](docs/DATA.md).
+
+- Use ISIC 2020 as the primary dataset; MedMNIST v2 can be used for rapid debugging. [Proposal.pdf](Proposal.pdf) names NIH ChestX-ray14 (pneumothorax) as an optional secondary dataset; it is not set up yet.
+- ISIC 2020 is the Kaggle dataset [`nischaydnk/isic-2020-jpg-224x224-resized`](https://www.kaggle.com/datasets/nischaydnk/isic-2020-jpg-224x224-resized), a third-party 224×224 resize of the SIIM-ISIC training set (33,126 images, 2,056 patients, 584 melanomas; only `isic_id`, `patient_id`, `target`). The original data is CC BY-NC 4.0; cite ISIC 2020 / SIIM-ISIC, not the upload. Download: save a Kaggle API token to `~/.kaggle/access_token`, then `kaggle datasets download -d nischaydnk/isic-2020-jpg-224x224-resized -p data/isic2020 --unzip`. Verified: all files readable, 433 byte-identical duplicate groups, none across patients.
+- Create the split with `python -m src.data.split --csv data/isic2020/train-metadata.csv --seed 0 --out data/splits/v1`.
+- Preserve patient-level isolation across train, calibration, and test splits.
+- Never use the test split for model selection or threshold selection.
+- Save split patient IDs, random seed, package versions, configuration, and git commit with each run.
+- Treat the statistical guarantee as conditional on a fixed trained model and i.i.d. calibration and deployment examples; distribution shift can invalidate it.
+- Calibration positives in split v1: 117 melanoma images, all distinct (no duplicate copies), from 85 patients. Images from one patient may be correlated; how to count independent positives for the guarantee is still open (see [plan.md](plan.md)).
+
+## Alternative: official ISIC pipeline (part A, not used)
+
+Kept for reference; **not used for project results** (team decision, 5 Dec 2026). It uses the official full-resolution
+JPEGs with duplicates removed and seed 42. Its modules (`src/data/{config,isic,manifest,splits,loaders,smoke}.py`,
+`src/data/__main__.py`) were never committed (an unanchored `data/` rule in `.gitignore` excluded them; fixed in `947afd2`),
+so `src/reproducibility.py`, `tests/test_isic_data.py` and the commands below do not run from this repository.
 
 Use the labeled challenge training release as the source for all four project splits. Download its JPEG archive, training ground truth v2, and duplicate list. The archive is about 23 GiB and needs additional disk space for extraction. The dataset is licensed under CC BY-NC 4.0. Cite the dataset and descriptor when using it. [Official downloads and attribution](https://challenge.isic-archive.com/data/) · [Dataset DOI](https://doi.org/10.34970/2020-ds01) · [Rotemberg et al.](https://doi.org/10.1038/s41597-021-00815-z)
 
@@ -148,7 +163,7 @@ For v1, the audit decoded all 33,126 source JPEGs and excluded 433 duplicate ima
 | Calibration | 412 | 6,161 | 86 | 118 |
 | Test | 410 | 7,056 | 85 | 111 |
 
-## Data loaders and experiment runs
+### Part A: data loaders and experiment runs
 
 `src.data.loaders.make_loaders(config)` returns loaders keyed by `train`, `val`, `calibration`, and `test`. A batch contains `image` (RGB float tensor normalized with ImageNet statistics), `label` (float binary target), `image_id`, and `patient_id`. The loader checks each JPEG against its frozen hash and resizes it to 224 × 224. Training uses seeded flips, rotation and brightness/contrast jitter, and by default samples with replacement with one half of the sampling weight on each class. Set `loader.sampler: shuffle` when the training method needs the original sampling distribution. Validation, calibration and test use deterministic transforms and sequential sampling.
 
@@ -164,16 +179,6 @@ python -m src.reproducibility verify outputs/isic-loader-smoke
 `configs/isic2020.yaml` provides initial ResNet-50/BCE settings for the training integration. The same run command can wrap a training or evaluation entry point once it is available. Read the frozen YAML from `SCREENING_CONFIG`, initialize `seed_everything` before constructing the model and loaders, and save outputs under `SCREENING_RUN_DIR`. When calibration runs, emit `calibration_result.json` with `calibration_positives`, `alpha_eff`, and `threshold` to record the actual values in the run manifest.
 
 Each local run records the command, saved config, patient lists, split version and checksums, package versions, Git commit and working-tree status, console output, wall time, child CPU time, peak RSS, and output file hashes. Keep the run directory with its frozen dataset manifest to verify the recorded inputs and output artifacts. If the dataset moved, pass `--manifest-dir` to `verify` with the new location. Commit code changes before reporting experimental results so collaborators can check out the recorded version.
-
-### Week-1 pipeline (Kaggle 224 px)
-
-- Use ISIC 2020 as the primary dataset; MedMNIST v2 can be used for rapid debugging. [Proposal.pdf](Proposal.pdf) names NIH ChestX-ray14 (pneumothorax) as an optional secondary dataset; it is not set up yet.
-- ISIC 2020 is the Kaggle dataset [`nischaydnk/isic-2020-jpg-224x224-resized`](https://www.kaggle.com/datasets/nischaydnk/isic-2020-jpg-224x224-resized), a third-party 224×224 resize of the SIIM-ISIC training set (33,126 images, 2,056 patients, 584 melanomas; only `isic_id`, `patient_id`, `target`). The original data is CC BY-NC 4.0; cite ISIC 2020 / SIIM-ISIC, not the upload. Download: save a Kaggle API token to `~/.kaggle/access_token`, then `kaggle datasets download -d nischaydnk/isic-2020-jpg-224x224-resized -p data/isic2020 --unzip`. Verified: all files readable, 433 byte-identical duplicate groups, none across patients.
-- Create the split with `python -m src.data.split --csv data/isic2020/train-metadata.csv --seed 0 --out data/splits/v1`.
-- Preserve patient-level isolation across train, calibration, and test splits.
-- Never use the test split for model selection or threshold selection.
-- Save split patient IDs, random seed, package versions, configuration, and git commit with each run.
-- Treat the statistical guarantee as conditional on a fixed trained model and i.i.d. calibration and deployment examples; distribution shift can invalidate it.
 
 ## Planned experiments
 

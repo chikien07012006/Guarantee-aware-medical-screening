@@ -91,6 +91,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Decisions adopted (override the original plan)
 
+- **Data pipeline: Week-1 pipeline** (Kaggle 224 px ISIC 2020, split v1 seed 0) for all experiments — team decision, 5 Dec. Part A's official-ISIC pipeline is not used.
 - Split is **50/10/20/20** (train/val/cal/test) per the proposal, not 60/20/20.
 - Convention: flag a lesion when `score > t`, `t` = k-th lowest calibration-positive score; `alpha_eff = k/n`.
 - Scores are fp32 **logits** (sigmoid saturates and creates ties; ties break the NP continuity argument).
@@ -107,6 +108,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - **5 Dec** — plots, `docs/DATA.md`, ViT-S/16 + evaluation + plots queued behind the ResNet runs (~85 min total queue).
 - **5 Dec** — all four baselines finished and evaluated. Fixed a pickle/object-dtype bug in `scores.npz` (patient ids now saved as str) and vectorised the Youden search. Results in `docs/week1_results.md`.
 - **5 Dec** — found that `.gitignore`'s unanchored `data/` rule also ignored `src/data/`, so commit `1d9310d` (pushed to `origin/chun`) lacks the data package and a fresh clone cannot import `src.data`. Fixed by anchoring to `/data/*`; checked with a simulated clone (47 passed, 22 data-dependent skipped).
+- **5 Dec** — team chose the Week-1 data pipeline for all experiments; README data section restructured (part A kept as reference, marked not used). Checked split v1: no duplicate copies among calibration melanomas; 117 images from 85 patients.
 - **5 Dec** — added `scripts/setup.sh` (one-command setup incl. release weights) and a README Quick start; tested on a fresh clone.
 - **5 Dec** — merged `chun` into `main` (README conflicts resolved by documenting both data pipelines).
 - **5 Dec** — pushed `947afd2` to `chun`; weights released as `week1-baselines`.
@@ -141,9 +143,9 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 - [x] Follow-up commit `947afd2` on `chun`: `.gitignore` fix + `src/data/` (missing from `1d9310d`), `results/week1/`, handoff plan.
 - [x] Weights published as the public GitHub Release [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) (tag at `947afd2`; download + checksums + loading verified).
 - [x] Merged `chun` into `main` (5 Dec). `main` also contains `cc03d9d` "part A": an official-ISIC data pipeline (full resolution, duplicates removed, seed 42, manifest + checksums, `src/reproducibility.py` run recorder, calibration-size sweep).
-- [ ] **Author of part A: push the missing `src/data/{config,isic,manifest,splits,loaders,smoke}.py` and `src/data/__main__.py`.** They were dropped by the old `.gitignore` rule; until then `tests/test_isic_data.py` fails at import.
-- [ ] **Pick one data pipeline for the final experiments.** Week-1 results use the Kaggle 224 px pipeline (`src/data/split.py`, seed 0, duplicates kept). Part A is the better-documented source (official data, duplicates removed, checksums, nested calibration sweep), but needs a resize/cache step to train at the measured speed. If switching, re-run the Week-1 baselines on it so all results share one protocol.
-- [ ] Decide how to count calibration positives: part A reports both images (118) and patients (86). The NP guarantee assumes independent positives; several melanoma images from one patient are correlated. Options: one image per patient in calibration, or report the guarantee per patient.
+- [x] **Data pipeline chosen (team decision, 5 Dec): the Week-1 pipeline** (Kaggle 224 px, `src/data/split.py`, split v1 seed 0, duplicates kept). All experiments, including the final results, use it; the Week-1 baselines need no re-run.
+- [ ] **Part A's code (not used):** its `src/data/{config,isic,manifest,splits,loaders,smoke}.py` and `src/data/__main__.py` were never committed, so `src/reproducibility.py`, `configs/isic2020.yaml` and `tests/test_isic_data.py` cannot run. With the pipeline decided, either its author pushes the modules for the record, or the team removes those three files. Until then `scripts/setup.sh` skips that test.
+- [ ] **Decide how to count calibration positives.** Split v1's calibration set has 117 melanoma images, all distinct (no duplicate copies), from **85 patients**. The NP guarantee assumes independent positives; images from one patient may be correlated. Options: (a) keep image level (current; state the assumption as a limitation), (b) one melanoma image per patient in calibration (n = 85, still ≥ 59, but the NP rank drops from k = 2 to k = 1, so `α_eff` falls from 1.7% to 1.2% — the threshold moves to the lowest calibration melanoma and the guarantee costs more specificity), (c) report both. Decide before Step 5's final evaluation; (b) changes `α_eff` used in Step 3, so decide before the primal-dual runs if possible.
 - [ ] Read `2026_DL_Project.pdf` (course brief?) and adjust steps 4–6 to any required deliverables.
 - Done when: `git status` is clean, so new runs record `dirty: false`.
 

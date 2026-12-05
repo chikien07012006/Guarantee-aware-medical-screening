@@ -36,12 +36,15 @@ kaggle datasets download -d nischaydnk/isic-2020-jpg-224x224-resized -p data/isi
 
 Patient-level, stratified by "patient has ≥1 melanoma". Fractions by patients: train 50 / val 10 / cal 20 / test 20.
 
-| Split | Patients | Images | Melanomas |
-| --- | --- | --- | --- |
-| train | 1,028 | 16,470 | 299 |
-| val | 206 | 3,075 | 60 |
-| cal | 410 | 7,097 | 117 |
-| test | 412 | 6,484 | 108 |
+| Split | Patients | Images | Melanoma images | Patients with melanoma |
+| --- | --- | --- | --- | --- |
+| train | 1,028 | 16,470 | 299 | 214 |
+| val | 206 | 3,075 | 60 | 43 |
+| cal | 410 | 7,097 | 117 | 85 |
+| test | 412 | 6,484 | 108 | 86 |
+
+This is the project's data pipeline (team decision, 5 Dec 2026). The 117 calibration melanoma images are all distinct
+(no byte-identical copies); duplicate copies in the calibration split (96) are all benign.
 
 Across 200 seeds the calibration set has 103–133 melanomas (never close to the 59 required for α = δ = 0.05).
 `make_split` raises if a seed would give fewer than the minimum.
