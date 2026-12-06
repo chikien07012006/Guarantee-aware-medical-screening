@@ -50,7 +50,7 @@ The final threshold is selected on an independent calibration split to target th
 
 1. Split ISIC 2020 by patient into development (60%), calibration (20%), and test (20%). Development is divided into training (50% of all patients) and validation (10%). See [Proposal.pdf](Proposal.pdf).
 2. Fine-tune ImageNet-pretrained ResNet-50 and ViT-S/16 classifiers using class-balanced sampling and image augmentation.
-3. Compare BCE, weighted BCE/focal loss, partial-AUC, nominal-level Lagrangian, and conformal risk-training baselines.
+3. Compare BCE, weighted BCE, focal loss, and the nominal-level Lagrangian baseline. Partial-AUC and conformal risk training are optional extensions.
 4. Train the proposed model with a primal-dual objective at an effective FNR level `alpha_eff = k/n`, where `k` is the NP rank the guarantee will select for `n` calibration positives (1/85 ≈ 1.2% for ISIC 2020 split v1, counting one melanoma per calibration patient).
 5. Select the deployment threshold only from calibration positives with NP umbrella calibration: flag a lesion when `score > t`, using **one randomly chosen melanoma image per calibration patient** (images from one patient are correlated, so only patients count as independent positives), with `t` the `k`-th lowest of those scores and `k` the largest rank with `P(Bin(n, alpha) <= k-1) <= delta`.
 6. Evaluate specificity, empirical guarantee violations, AUROC, guarantee cost, and unnecessary biopsies per 1,000 screened patients over repeated splits.
@@ -59,7 +59,7 @@ The calibration split must have at least 59 independent positives for `alpha = d
 
 ## Repository layout
 
-Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT-S/16), baseline losses (BCE, weighted BCE, focal), the training script, NP calibration (per-patient, Step 2b; Week-1 re-evaluation in [results/week1_patient/](results/week1_patient/README.md)), metrics, offline evaluation and plots are implemented and tested. Not yet implemented: partial-AUC / Lagrangian / conformal baselines, the primal-dual loss, Grad-CAM. Live progress: [plan.md](plan.md); data details: [docs/DATA.md](docs/DATA.md).
+The training pipeline includes BCE, weighted BCE, focal loss and primal-dual training with nominal or effective FNR targets. Evaluation uses per-patient NP calibration and includes the calibration-size sweep, dual trajectories and Grad-CAM. The four completed Week-1 models are summarized in [results/week1_patient/](results/week1_patient/README.md). See [plan.md](plan.md) for the remaining Week-2 runs and [docs/DATA.md](docs/DATA.md) for the data audit.
 
 ```text
 .
@@ -69,10 +69,10 @@ Status: data (split, image cache, loader, augmentation), models (ResNet-50 / ViT
 ├── src/
 │   ├── data/             # Patient-level split, image cache, batching, augmentation
 │   ├── models/           # ResNet-50 and ViT-S/16 (timm)
-│   ├── training/         # Baseline losses and training script (primal-dual: planned)
+│   ├── training/         # Baselines, primal-dual loss and experiment runner
 │   ├── calibration/      # NP umbrella threshold selection
 │   ├── evaluation/       # Metrics, threshold comparison, repeated re-splits
-│   ├── visualization/    # Score, ROC and training-curve plots (Grad-CAM: planned)
+│   ├── visualization/    # Score, ROC, training, dual and Grad-CAM plots
 │   └── reproducibility.py# Run recorder (part A)
 ├── configs/              # Experiment configurations
 ├── tests/                # Unit tests
@@ -91,7 +91,7 @@ Python 3.12 is pinned (see `.python-version`); `requirements.txt` is pinned to v
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest --ignore=tests/test_isic_data.py   # drop --ignore once part A's src/data modules are pushed
+python -m pytest
 ```
 
 Verify the active interpreter before running experiments:
@@ -180,11 +180,16 @@ python -m src.reproducibility verify outputs/isic-loader-smoke
 
 Each local run records the command, saved config, patient lists, split version and checksums, package versions, Git commit and working-tree status, console output, wall time, child CPU time, peak RSS, and output file hashes. Keep the run directory with its frozen dataset manifest to verify the recorded inputs and output artifacts. If the dataset moved, pass `--manifest-dir` to `verify` with the new location. Commit code changes before reporting experimental results so collaborators can check out the recorded version.
 
-## Planned experiments
+## Week-2 experiments
 
-- Backbones: ResNet-50 and ViT-S/16.
-- Main comparison: conventional training versus guarantee-aware primal-dual training.
-- Ablations: `alpha` versus `alpha_eff`, quantile-gap versus CVaR/no regularizer, backbone, and calibration-set size.
-- Qualitative analysis: score distributions, Lagrange-multiplier trajectory, and Grad-CAM for false negatives.
+The queue selects learning rates, epoch budgets and primal-dual settings using validation AUROC. Tuning and pilots score only validation. The main comparison evaluates BCE, weighted BCE, focal loss, the proposed quantile gap, CVaR and the unregularized constraints at `alpha_eff` and `alpha`. It runs each for ResNet-50 and ViT-S/16 with seeds 0 and 1 by default. Use `--stage tune`, `--stage pilot` and `--stage final` to run the stages separately. `--epoch-size` caps training samples per epoch and must match across stages.
 
-See [plan.md](plan.md) for owners, deliverables, and the two-week schedule.
+```bash
+python -m src.training.experiments
+python -m src.evaluation.evaluate outputs/week2/runs/* --splits 500 --out results/week2
+python -m src.evaluation.sweep outputs/week2/runs/* --splits 500 --out results/week2/sweep
+python -m src.visualization.plots outputs/week2/runs/* --out results/week2/figs
+python -m src.visualization.grad_cam outputs/week2/runs/*_primal_dual-seed0 --out results/week2/figs
+```
+
+The rolling training threshold is the `ceil(target × bank_size)`-th smallest score in the current bank of up to 512 melanoma logits. The training cutoff is detached. The quantile-gap penalty uses the difference between the median and the training quantile, with gradients through current samples weighted by their distance to each cutoff. The CVaR ablation penalizes the mean shortfall below the quantile, scaled by the target quantile level. The deployment threshold is fitted separately using one melanoma per calibration patient with the same NP rule for all models.

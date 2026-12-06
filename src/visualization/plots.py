@@ -56,6 +56,7 @@ def plot_run(run_dir, out_dir, alpha=0.05, delta=0.05) -> list[Path]:
 def plot_training_curves(run_dir, out_dir) -> Path:
     import json
     run_dir, out_dir = Path(run_dir), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     h = json.loads((run_dir / "manifest.json").read_text())["history"]
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
     ax.plot([r["epoch"] for r in h], [r["train_loss"] for r in h], "o-", label="train loss")
@@ -66,6 +67,33 @@ def plot_training_curves(run_dir, out_dir) -> Path:
     ax.set_title(run_dir.name)
     fig.tight_layout(); p = out_dir / f"{run_dir.name}_curves.png"; fig.savefig(p, dpi=150); plt.close(fig)
     return p
+
+
+def plot_dual_trajectory(run_dir, out_dir) -> Path:
+    """Show how the multiplier and the smoothed rates evolved during training."""
+    import json
+
+    run_dir, out_dir = Path(run_dir), Path(out_dir)
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    history = np.genfromtxt(run_dir / "primal_dual.csv", delimiter=",", names=True, ndmin=1)
+    fig, (dual, rates, threshold) = plt.subplots(3, 1, figsize=(7, 6), sharex=True)
+    steps = history["step"]
+    dual.plot(steps, history["lambda"], color="C0")
+    dual.set(ylabel="Multiplier λ", title=run_dir.name)
+    rates.plot(steps, history["fnr"], color="C1", alpha=0.7, label="FNR surrogate")
+    rates.plot(steps, history["fpr"], color="C2", alpha=0.7, label="FPR surrogate")
+    margin = manifest["config"]["primal_dual"].get("margin", 0.0)
+    rates.axhline(manifest["constraint_target"] - margin, color="0.3", ls=":", label="FNR budget")
+    rates.set_ylabel("Smoothed rate")
+    rates.legend(fontsize=8)
+    threshold.plot(steps, history["threshold"], color="C3")
+    threshold.set(xlabel="Training step", ylabel="Training threshold\n(logit)")
+    fig.tight_layout()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{run_dir.name}_dual.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
 
 
 def plot_sweep(results: list[dict], out_dir, delta: float | None = None) -> Path:
@@ -99,3 +127,24 @@ def plot_sweep(results: list[dict], out_dir, delta: float | None = None) -> Path
     a1.legend(fontsize=6, loc="best"); a2.legend(fontsize=7, loc="upper right")
     fig.tight_layout(); p = out_dir / "calibration_size_sweep.png"; fig.savefig(p, dpi=150); plt.close(fig)
     return p
+
+
+def main():
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("runs", type=Path, nargs="+")
+    parser.add_argument("--out", type=Path, default=Path("outputs/results/figs"))
+    args = parser.parse_args()
+    for run in args.runs:
+        manifest = json.loads((run / "manifest.json").read_text())
+        if not manifest.get("validation_only", False):
+            plot_run(run, args.out, manifest.get("alpha", 0.05), manifest.get("delta", 0.05))
+        plot_training_curves(run, args.out)
+        if (run / "primal_dual.csv").is_file():
+            plot_dual_trajectory(run, args.out)
+
+
+if __name__ == "__main__":
+    main()

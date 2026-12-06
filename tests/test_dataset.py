@@ -30,9 +30,10 @@ def test_balanced_sampler_is_balanced(toy):
     assert labels[idx].mean() == pytest.approx(0.5, abs=0.02)
 
 
-def test_loader_shapes_and_epoch_size(toy):
+@pytest.mark.parametrize("sampler", ["balanced", "natural", "sequential"])
+def test_loader_shapes_and_epoch_size(toy, sampler):
     images, labels = toy
-    ld = BatchLoader(images, labels, np.arange(400), batch_size=32, sampler="balanced", seed=1, epoch_size=320)
+    ld = BatchLoader(images, labels, np.arange(400), batch_size=32, sampler=sampler, seed=1, epoch_size=320)
     batches = list(ld)
     assert len(batches) == len(ld) == 10
     x, y, r = batches[0]

@@ -75,7 +75,7 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 - [x] ViT-S/16 BCE trained with the same protocol (19 min; best val AUROC 0.914, test 0.899)
 - [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
 - [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
-- [ ] Fix fast overfitting before the proposed-method runs (lower LR / fewer epochs / regularisation; tune on val only)
+- [~] Fix fast overfitting. The validation-only sweep supports lower learning rates, shorter schedules and an optional sampling cap. Full sweep results are pending.
 - [ ] Re-run the evaluation at 500 re-splits and add a second training seed for the final table
 - [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
 
@@ -83,11 +83,11 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 
 Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6).
 
-- [ ] Remaining baselines: nominal-level Lagrangian (step 4), partial AUC and conformal risk training (step 4, optional)
-- [ ] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model (step 3)
-- [ ] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations) (step 3)
+- [~] Nominal-level Lagrangian is implemented. Its multi-seed results are pending. Partial AUC and conformal risk training remain optional (step 4).
+- [x] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model (step 3)
+- [x] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations) (step 3)
 - [ ] 500 re-splits for the final estimate; calibration-size sweep (step 5)
-- [ ] Grad-CAM for false negatives; results narrative, slides, video (steps 5–6)
+- [~] Grad-CAM and dual trajectory plots are implemented. Final results narrative, slides and video depend on the main runs (steps 5–6).
 
 ### Decisions adopted (override the original plan)
 
@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **7 Dec** — implemented the validation-only tuning queue, primal-dual training and ablations, per-step dual logs and false-negative Grad-CAM. Verified the Kaggle cache and committed Week-1 split assignments locally. An abbreviated CPU pilot exercised both BCE and primal-dual training. Drafted the English slides and narration using the confirmed Week-1 results. The full optimization sweep and multi-seed runs still need compute.
 - **5 Dec** — calibration-size sweep (role C): `src/evaluation/sweep.py` + `plot_sweep`, 7 tests; Week-1 result: specificity falls with n while k = 1 (59 → 85), jumps at n = 93 (k = 2); image-level calibration violates δ at k = 2 (6–12%).
 - **5 Dec** — Step 2b done (role C): per-patient NP calibration in `evaluate.py` (+ `np_umbrella_image` secondary, patient-weighted FNR as primary violation estimand), manifest and split check count melanoma patients, 9 new tests; Week-1 scores re-evaluated at 500 re-splits into `results/week1_patient/`. Found that `tests/test_isic_data.py` (part A) fails to import `src.data.loaders`, which is not in the repo; not fixed (part A pipeline is unused).
 - **5 Dec** — skeleton, pinned env, data download/audit, split, NP calibration, metrics (53 tests).
@@ -149,13 +150,13 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 - [x] Merged `chun` into `main` (5 Dec). `main` also contains `cc03d9d` "part A": an official-ISIC data pipeline (full resolution, duplicates removed, seed 42, manifest + checksums, `src/reproducibility.py` run recorder, calibration-size sweep).
 - [x] **Data pipeline chosen (team decision, 5 Dec): the Week-1 pipeline** (Kaggle 224 px, `src/data/split.py`, split v1 seed 0, duplicates kept). All experiments, including the final results, use it; the Week-1 baselines need no re-run.
 - [x] **Calibration positives: counted per patient** (decision 5 Dec, see Step 2b and "Decisions adopted").
-- [ ] Read `2026_DL_Project.pdf` (course brief?) and adjust steps 4–6 to any required deliverables.
+- [x] Read [`2026_DL_Project.pdf`](2026_DL_Project.pdf) and incorporate the final deliverables in Step 6.
 - Done when: `git status` is clean, so new runs record `dirty: false`.
 
 ### Step 2 — Fix overfitting (before anything else)
 
-- [ ] Add a small sweep: `lr` ∈ {1e-4, 3e-5, 1e-5} × `epochs` ∈ {3, 8}; consider capping how often each melanoma is resampled per epoch (`epoch_size` in `BatchLoader`).
-- [ ] Select **on validation AUROC only**. Never look at cal/test while tuning.
+- [x] Add a small sweep: `lr` ∈ {1e-4, 3e-5, 1e-5} × `epochs` ∈ {3, 8}, with an optional `--epoch-size`. Run `python -m src.training.experiments --stage tune`.
+- [~] Select by validation AUROC. The runner prevents calibration and test scoring in tuning mode. Complete the sweep before choosing the final schedule.
 - [ ] Re-train the four baselines with the chosen setting; re-run `src.evaluation.evaluate` (100 re-splits).
 - Files: `configs/*.yaml`, `src/training/train.py` (`DEFAULTS`).
 - Done when: val AUROC no longer peaks at epoch 0 and the new baseline table replaces `results/week1/` (keep week 1 for comparison, write to `results/week2/`).
@@ -195,37 +196,37 @@ Tasks:
 
 `L = FPR_τ(θ,t) + λ·(FNR_τ(θ,t) − α_eff + ξ) + β·R_QG(θ)`
 
-- [ ] `src/training/primal_dual.py`: sigmoid surrogates `σ((t−s)/τ)` for FNR and `σ((s−t)/τ)` for FPR; dual ascent `λ ← max(0, λ + η·(FNR_τ − α_eff + ξ))`.
-- [ ] Positive-score memory bank (recent melanoma logits across batches, e.g. last 512): a batch has only ~16 melanomas, too few for the `α_eff` ≈ 1.2% quantile.
-- [ ] Threshold during training: set `t` each step to the `α_eff`-quantile of the memory bank (mirrors how NP will pick it); document the choice.
-- [ ] `R_QG`: penalise the gap between a central quantile and the `α_eff`-quantile of melanoma scores (pin down the exact form; the proposal gives only the intent). Add CVaR and "none" variants for the ablation.
-- [ ] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (Step 2b) — known before training (split v1: 85 → k = 1, `α_eff` = 1/85 ≈ 1.2%). Requires Step 2b.
-- [ ] Toy test in `tests/test_primal_dual.py`: on synthetic scores, batch FNR converges to `α_eff` and λ settles (does not diverge or oscillate).
-- [ ] Wire into `train.py` as `loss: primal_dual`; log λ, `FNR_τ`, `FPR_τ`, and `t` per step (needed for the Lagrange-multiplier figure).
-- [ ] Pilot on ResNet-50; tune τ, η, ξ, β on train/val only.
+- [x] `src/training/primal_dual.py`: sigmoid surrogates `σ((t−s)/τ)` for FNR and `σ((s−t)/τ)` for FPR; dual ascent `λ ← max(0, λ + η·(FNR_τ − α_eff + ξ))`.
+- [x] The rolling bank keeps up to 512 detached melanoma logits from training batches.
+- [x] The training cutoff is the `ceil(target × current bank size)`-th lowest bank score. See the [README](README.md#week-2-experiments) for the gradient and calibration details.
+- [x] `R_QG` penalizes the gap between the bank median and the training cutoff. CVaR and no-regularizer variants support the ablation.
+- [x] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (split v1 gives 1/85).
+- [x] The toy test trains synthetic scores until the FNR surrogate enters its budget and the multiplier settles.
+- [x] `loss: primal_dual` writes λ, `FNR_τ`, `FPR_τ` and the training cutoff to `primal_dual.csv`.
+- [~] A single-seed ResNet-50 CPU pilot ran 12 optimizer steps per model and selected checkpoints on 384 validation images containing four melanomas. With all melanoma images and 512 randomly sampled benign images per evaluation split, mean NP specificity over 500 re-splits was 0.54% for primal-dual and 0.56% for BCE. Both reached their best validation AUROC at epoch 0 and the multiplier was still increasing. Complete `python -m src.training.experiments --stage pilot` to tune τ, η, ξ and β and assess convergence over full runs.
 - Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE.
 
 ### Step 4 — Main experiments
 
 - [ ] Proposed method vs BCE / weighted BCE / focal, ResNet-50 and ViT-S/16, **≥ 2 training seeds** (`--seed 1`).
-- [ ] Nominal-level Lagrangian baseline (same code, target `α` instead of `α_eff`).
-- [ ] Ablations: `α` vs `α_eff`; with / without `R_QG` (and CVaR).
+- [~] Nominal-level Lagrangian and `α_eff` without a regularizer provide the matched target comparison. The queue also includes the quantile-gap and CVaR ablations. Run `python -m src.training.experiments --stage final` after selection.
 - [ ] Optional if time: partial-AUC and conformal-risk-training baselines.
-- Budget: ~20 min per run; ~40 runs ≈ 12–14 h — run overnight with a queue script like `outputs/run_baselines.sh`.
+- The default queue has 12 schedule trials, 10 constrained pilots and 28 final runs. The Week-1 eight-epoch runs took about 20 minutes each on an M4 Pro; use the selected epoch budgets and target hardware to estimate the total.
 - Done when: every configuration has ≥ 2 seeds with `scores.npz` and a clean (`dirty: false`) manifest.
 
 ### Step 5 — Final evaluation and figures
 
 - [ ] `--splits 500` for every run (the final estimate; label 100-split results as exploratory).
 - [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
-- [ ] Figures: score distributions, guaranteed specificity vs n, λ trajectory, Grad-CAM on false negatives (needs weights; `grad-cam` is installed).
+- [~] Figure commands for score distributions, guaranteed specificity vs n, λ trajectories and false-negative Grad-CAM are in the [README](README.md#week-2-experiments). Re-run on the final models.
 - [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
 - Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).
 
 ### Step 6 — Report, slides, video (deadline 13 Dec)
 
-- [ ] Results narrative incl. negative results if the regulariser does not help.
-- [ ] Limitations: 224 px, no metadata, single dataset (ChestX-ray14 dropped unless time allows), i.i.d. assumption, finite-pool re-splits.
+- [ ] Complete the English results narrative with numerical and qualitative evidence from Steps 4–5. Cover the question, dataset, model design, experiments and conclusions. Report negative results and discuss 224 px resolution, the single dataset, the i.i.d. assumption and reuse of a finite pool.
+- [ ] Export final slides as PDF and prepare the in-class version for up to five minutes on 15 or 17 Dec. The course brief lists fifteen minutes for the recorded final video in Sections 3.2 and 4, and five minutes in the submission bullet of Section 3.2. A recording of up to five minutes satisfies both limits.
+- [ ] Package the English slides, video and source code as `Final_[studentIDs].zip`. The team uploads it to Google Drive and shares the link with the instructor by 13 Dec.
 
 ### Decisions already made (do not revisit without reason)
 

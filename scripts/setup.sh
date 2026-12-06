@@ -119,13 +119,7 @@ if [ "$SKIP_TESTS" = 1 ]; then
   step "6/6 tests: skipped (--skip-tests)"
 else
   step "6/6 tests"
-  IGNORE=()
-  if [ ! -f src/data/loaders.py ]; then
-    # Part A's modules are not in the repository yet (see plan.md, Handoff step 1).
-    IGNORE=(--ignore=tests/test_isic_data.py)
-    echo "    note: skipping tests/test_isic_data.py (src/data/loaders.py etc. not pushed yet)"
-  fi
-  "$PY" -m pytest -q ${IGNORE[@]+"${IGNORE[@]}"} | tail -n 1
+  "$PY" -m pytest -q
 fi
 
 step "Done"

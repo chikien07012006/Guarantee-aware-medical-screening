@@ -86,10 +86,15 @@ class BatchLoader:
         self.images, self.labels = images, np.asarray(labels)
         self.indices = np.asarray(indices)
         self.batch_size, self.sampler = batch_size, sampler
-        self.seed, self.epoch_size, self.drop_last = seed, epoch_size, drop_last
+        self.seed, self.drop_last = seed, drop_last
         self.epoch = 0
         if sampler not in {"balanced", "natural", "sequential"}:
             raise ValueError(sampler)
+        if epoch_size is not None and epoch_size < 1:
+            raise ValueError("epoch_size must be positive")
+        self.epoch_size = len(self.indices) if epoch_size is None else epoch_size
+        if sampler != "balanced":
+            self.epoch_size = min(self.epoch_size, len(self.indices))
 
     def set_epoch(self, epoch: int) -> None:
         self.epoch = epoch
@@ -103,10 +108,10 @@ class BatchLoader:
             local = natural_epoch_indices(lab, rng)
         else:
             local = np.arange(len(lab))
-        return self.indices[local]
+        return self.indices[local[:self.epoch_size]]
 
     def __len__(self) -> int:
-        n = self.epoch_size or len(self.indices)
+        n = self.epoch_size
         return n // self.batch_size if self.drop_last else math.ceil(n / self.batch_size)
 
     def __iter__(self):

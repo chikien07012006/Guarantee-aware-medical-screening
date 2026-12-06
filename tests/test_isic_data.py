@@ -3,12 +3,16 @@ import shutil
 import sys
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 
 import torch
 import yaml
 from PIL import Image
 from torch.utils.data import SequentialSampler, WeightedRandomSampler
+
+if find_spec("src.data.loaders") is None:
+    raise unittest.SkipTest("optional official ISIC pipeline is unavailable in this checkout")
 
 from src.data.loaders import make_loaders, seed_everything
 from src.data.manifest import freeze_manifest, read_json, verify_manifest
