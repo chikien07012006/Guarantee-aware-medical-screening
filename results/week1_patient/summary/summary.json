@@ -1,0 +1,749 @@
+{
+  "runs": [
+    {
+      "run": "resnet50_bce-seed0",
+      "backbone": "resnet50",
+      "method": "bce",
+      "seed": 0,
+      "val_auroc": 0.87489773355445,
+      "test_auroc": 0.8742564710256053,
+      "best_epoch": 3.0,
+      "np_spec_resplit": 0.20654860907487768,
+      "np_viol_test_pfnr": 0.026,
+      "np_viol_test_fnr": 0.016,
+      "np_viol_pool_pfnr": 0.004,
+      "np_spec_single": 0.2906210790464241,
+      "np_sens_single": 0.9907407407407407,
+      "np_biopsies_single": 696.872814274928,
+      "naive_viol_test_pfnr": 0.348,
+      "naive_spec_resplit": 0.5493758929708472
+    },
+    {
+      "run": "resnet50_focal-seed0",
+      "backbone": "resnet50",
+      "method": "focal",
+      "seed": 0,
+      "val_auroc": 0.8853565505804312,
+      "test_auroc": 0.8737554602909057,
+      "best_epoch": 0.0,
+      "np_spec_resplit": 0.36065023156348147,
+      "np_viol_test_pfnr": 0.016,
+      "np_viol_test_fnr": 0.016,
+      "np_viol_pool_pfnr": 0.004,
+      "np_spec_single": 0.47427854454203267,
+      "np_sens_single": 0.9722222222222222,
+      "np_biopsies_single": 516.4531668029093,
+      "naive_viol_test_pfnr": 0.368,
+      "naive_spec_resplit": 0.5190619142896264
+    },
+    {
+      "run": "resnet50_wbce-seed0",
+      "backbone": "resnet50",
+      "method": "wbce",
+      "seed": 0,
+      "val_auroc": 0.8591708126036485,
+      "test_auroc": 0.8614610925228867,
+      "best_epoch": 6.0,
+      "np_spec_resplit": 0.40462820813836403,
+      "np_viol_test_pfnr": 0.026,
+      "np_viol_test_fnr": 0.018,
+      "np_viol_pool_pfnr": 0.002,
+      "np_spec_single": 0.500784190715182,
+      "np_sens_single": 0.9722222222222222,
+      "np_biopsies_single": 490.4148060661278,
+      "naive_viol_test_pfnr": 0.408,
+      "naive_spec_resplit": 0.5136577263685613
+    },
+    {
+      "run": "vit_s16_bce-seed0",
+      "backbone": "vit_s16",
+      "method": "bce",
+      "seed": 0,
+      "val_auroc": 0.9140961857379768,
+      "test_auroc": 0.8986244713973698,
+      "best_epoch": 0.0,
+      "np_spec_resplit": 0.27426740489714085,
+      "np_viol_test_pfnr": 0.022,
+      "np_viol_test_fnr": 0.016,
+      "np_viol_pool_pfnr": 0.002,
+      "np_spec_single": 0.1333124215809285,
+      "np_sens_single": 1.0,
+      "np_biopsies_single": 851.4081741506195,
+      "naive_viol_test_pfnr": 0.386,
+      "naive_spec_resplit": 0.5719441641080626
+    }
+  ],
+  "groups": [
+    {
+      "backbone": "resnet50",
+      "method": "bce",
+      "label": "BCE",
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "val_auroc": {
+        "mean": 0.87489773355445,
+        "sd": 0.0,
+        "max": 0.87489773355445,
+        "values": [
+          0.87489773355445
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.8742564710256053,
+        "sd": 0.0,
+        "max": 0.8742564710256053,
+        "values": [
+          0.8742564710256053
+        ]
+      },
+      "best_epoch": {
+        "mean": 3.0,
+        "sd": 0.0,
+        "max": 3.0,
+        "values": [
+          3.0
+        ]
+      },
+      "np_spec_resplit": {
+        "mean": 0.20654860907487768,
+        "sd": 0.0,
+        "max": 0.20654860907487768,
+        "values": [
+          0.20654860907487768
+        ]
+      },
+      "np_viol_test_pfnr": {
+        "mean": 0.026,
+        "sd": 0.0,
+        "max": 0.026,
+        "values": [
+          0.026
+        ]
+      },
+      "np_viol_test_fnr": {
+        "mean": 0.016,
+        "sd": 0.0,
+        "max": 0.016,
+        "values": [
+          0.016
+        ]
+      },
+      "np_viol_pool_pfnr": {
+        "mean": 0.004,
+        "sd": 0.0,
+        "max": 0.004,
+        "values": [
+          0.004
+        ]
+      },
+      "np_spec_single": {
+        "mean": 0.2906210790464241,
+        "sd": 0.0,
+        "max": 0.2906210790464241,
+        "values": [
+          0.2906210790464241
+        ]
+      },
+      "np_sens_single": {
+        "mean": 0.9907407407407407,
+        "sd": 0.0,
+        "max": 0.9907407407407407,
+        "values": [
+          0.9907407407407407
+        ]
+      },
+      "np_biopsies_single": {
+        "mean": 696.872814274928,
+        "sd": 0.0,
+        "max": 696.872814274928,
+        "values": [
+          696.872814274928
+        ]
+      },
+      "naive_viol_test_pfnr": {
+        "mean": 0.348,
+        "sd": 0.0,
+        "max": 0.348,
+        "values": [
+          0.348
+        ]
+      },
+      "naive_spec_resplit": {
+        "mean": 0.5493758929708472,
+        "sd": 0.0,
+        "max": 0.5493758929708472,
+        "values": [
+          0.5493758929708472
+        ]
+      }
+    },
+    {
+      "backbone": "resnet50",
+      "method": "wbce",
+      "label": "weighted BCE",
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "val_auroc": {
+        "mean": 0.8591708126036485,
+        "sd": 0.0,
+        "max": 0.8591708126036485,
+        "values": [
+          0.8591708126036485
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.8614610925228867,
+        "sd": 0.0,
+        "max": 0.8614610925228867,
+        "values": [
+          0.8614610925228867
+        ]
+      },
+      "best_epoch": {
+        "mean": 6.0,
+        "sd": 0.0,
+        "max": 6.0,
+        "values": [
+          6.0
+        ]
+      },
+      "np_spec_resplit": {
+        "mean": 0.40462820813836403,
+        "sd": 0.0,
+        "max": 0.40462820813836403,
+        "values": [
+          0.40462820813836403
+        ]
+      },
+      "np_viol_test_pfnr": {
+        "mean": 0.026,
+        "sd": 0.0,
+        "max": 0.026,
+        "values": [
+          0.026
+        ]
+      },
+      "np_viol_test_fnr": {
+        "mean": 0.018,
+        "sd": 0.0,
+        "max": 0.018,
+        "values": [
+          0.018
+        ]
+      },
+      "np_viol_pool_pfnr": {
+        "mean": 0.002,
+        "sd": 0.0,
+        "max": 0.002,
+        "values": [
+          0.002
+        ]
+      },
+      "np_spec_single": {
+        "mean": 0.500784190715182,
+        "sd": 0.0,
+        "max": 0.500784190715182,
+        "values": [
+          0.500784190715182
+        ]
+      },
+      "np_sens_single": {
+        "mean": 0.9722222222222222,
+        "sd": 0.0,
+        "max": 0.9722222222222222,
+        "values": [
+          0.9722222222222222
+        ]
+      },
+      "np_biopsies_single": {
+        "mean": 490.4148060661278,
+        "sd": 0.0,
+        "max": 490.4148060661278,
+        "values": [
+          490.4148060661278
+        ]
+      },
+      "naive_viol_test_pfnr": {
+        "mean": 0.408,
+        "sd": 0.0,
+        "max": 0.408,
+        "values": [
+          0.408
+        ]
+      },
+      "naive_spec_resplit": {
+        "mean": 0.5136577263685613,
+        "sd": 0.0,
+        "max": 0.5136577263685613,
+        "values": [
+          0.5136577263685613
+        ]
+      }
+    },
+    {
+      "backbone": "resnet50",
+      "method": "focal",
+      "label": "focal",
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "val_auroc": {
+        "mean": 0.8853565505804312,
+        "sd": 0.0,
+        "max": 0.8853565505804312,
+        "values": [
+          0.8853565505804312
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.8737554602909057,
+        "sd": 0.0,
+        "max": 0.8737554602909057,
+        "values": [
+          0.8737554602909057
+        ]
+      },
+      "best_epoch": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0
+        ]
+      },
+      "np_spec_resplit": {
+        "mean": 0.36065023156348147,
+        "sd": 0.0,
+        "max": 0.36065023156348147,
+        "values": [
+          0.36065023156348147
+        ]
+      },
+      "np_viol_test_pfnr": {
+        "mean": 0.016,
+        "sd": 0.0,
+        "max": 0.016,
+        "values": [
+          0.016
+        ]
+      },
+      "np_viol_test_fnr": {
+        "mean": 0.016,
+        "sd": 0.0,
+        "max": 0.016,
+        "values": [
+          0.016
+        ]
+      },
+      "np_viol_pool_pfnr": {
+        "mean": 0.004,
+        "sd": 0.0,
+        "max": 0.004,
+        "values": [
+          0.004
+        ]
+      },
+      "np_spec_single": {
+        "mean": 0.47427854454203267,
+        "sd": 0.0,
+        "max": 0.47427854454203267,
+        "values": [
+          0.47427854454203267
+        ]
+      },
+      "np_sens_single": {
+        "mean": 0.9722222222222222,
+        "sd": 0.0,
+        "max": 0.9722222222222222,
+        "values": [
+          0.9722222222222222
+        ]
+      },
+      "np_biopsies_single": {
+        "mean": 516.4531668029093,
+        "sd": 0.0,
+        "max": 516.4531668029093,
+        "values": [
+          516.4531668029093
+        ]
+      },
+      "naive_viol_test_pfnr": {
+        "mean": 0.368,
+        "sd": 0.0,
+        "max": 0.368,
+        "values": [
+          0.368
+        ]
+      },
+      "naive_spec_resplit": {
+        "mean": 0.5190619142896264,
+        "sd": 0.0,
+        "max": 0.5190619142896264,
+        "values": [
+          0.5190619142896264
+        ]
+      }
+    },
+    {
+      "backbone": "vit_s16",
+      "method": "bce",
+      "label": "BCE",
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "val_auroc": {
+        "mean": 0.9140961857379768,
+        "sd": 0.0,
+        "max": 0.9140961857379768,
+        "values": [
+          0.9140961857379768
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.8986244713973698,
+        "sd": 0.0,
+        "max": 0.8986244713973698,
+        "values": [
+          0.8986244713973698
+        ]
+      },
+      "best_epoch": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0
+        ]
+      },
+      "np_spec_resplit": {
+        "mean": 0.27426740489714085,
+        "sd": 0.0,
+        "max": 0.27426740489714085,
+        "values": [
+          0.27426740489714085
+        ]
+      },
+      "np_viol_test_pfnr": {
+        "mean": 0.022,
+        "sd": 0.0,
+        "max": 0.022,
+        "values": [
+          0.022
+        ]
+      },
+      "np_viol_test_fnr": {
+        "mean": 0.016,
+        "sd": 0.0,
+        "max": 0.016,
+        "values": [
+          0.016
+        ]
+      },
+      "np_viol_pool_pfnr": {
+        "mean": 0.002,
+        "sd": 0.0,
+        "max": 0.002,
+        "values": [
+          0.002
+        ]
+      },
+      "np_spec_single": {
+        "mean": 0.1333124215809285,
+        "sd": 0.0,
+        "max": 0.1333124215809285,
+        "values": [
+          0.1333124215809285
+        ]
+      },
+      "np_sens_single": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "max": 1.0,
+        "values": [
+          1.0
+        ]
+      },
+      "np_biopsies_single": {
+        "mean": 851.4081741506195,
+        "sd": 0.0,
+        "max": 851.4081741506195,
+        "values": [
+          851.4081741506195
+        ]
+      },
+      "naive_viol_test_pfnr": {
+        "mean": 0.386,
+        "sd": 0.0,
+        "max": 0.386,
+        "values": [
+          0.386
+        ]
+      },
+      "naive_spec_resplit": {
+        "mean": 0.5719441641080626,
+        "sd": 0.0,
+        "max": 0.5719441641080626,
+        "values": [
+          0.5719441641080626
+        ]
+      }
+    }
+  ],
+  "paired": [
+    {
+      "backbone": "resnet50",
+      "method": "wbce",
+      "label": "weighted BCE",
+      "reference": "bce",
+      "key": "np_spec_resplit",
+      "per_seed": {
+        "0": 0.19807959906348635
+      },
+      "mean_diff": 0.19807959906348635,
+      "n_positive": 1,
+      "n_seeds": 1
+    },
+    {
+      "backbone": "resnet50",
+      "method": "focal",
+      "label": "focal",
+      "reference": "bce",
+      "key": "np_spec_resplit",
+      "per_seed": {
+        "0": 0.1541016224886038
+      },
+      "mean_diff": 0.1541016224886038,
+      "n_positive": 1,
+      "n_seeds": 1
+    }
+  ],
+  "sweep": [
+    {
+      "backbone": "resnet50",
+      "method": "bce",
+      "label": "BCE",
+      "mode": "patient",
+      "n": [
+        59,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bound": [
+        0.04849452524942324,
+        0.03564793225056034,
+        0.027583690436775065,
+        0.021343733845877597,
+        0.01651537438501365,
+        0.012779281874799339
+      ],
+      "mean_specificity": [
+        0.28421196190008396,
+        0.2670092940733024,
+        0.25300108182484055,
+        0.23957894898982707,
+        0.22266195154908647,
+        0.2108232965664645
+      ],
+      "violation_rate_test_pfnr": [
+        0.052,
+        0.044,
+        0.036,
+        0.032,
+        0.028,
+        0.026
+      ],
+      "n_seeds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "backbone": "resnet50",
+      "method": "wbce",
+      "label": "weighted BCE",
+      "mode": "patient",
+      "n": [
+        59,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bound": [
+        0.04849452524942324,
+        0.03564793225056034,
+        0.027583690436775065,
+        0.021343733845877597,
+        0.01651537438501365,
+        0.012779281874799339
+      ],
+      "mean_specificity": [
+        0.4243549972000216,
+        0.41877005202761475,
+        0.41594058367945014,
+        0.41178841386765586,
+        0.4090247013046584,
+        0.4053263306278651
+      ],
+      "violation_rate_test_pfnr": [
+        0.068,
+        0.048,
+        0.044,
+        0.038,
+        0.034,
+        0.03
+      ],
+      "n_seeds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "backbone": "resnet50",
+      "method": "focal",
+      "label": "focal",
+      "mode": "patient",
+      "n": [
+        59,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bound": [
+        0.04849452524942324,
+        0.03564793225056034,
+        0.027583690436775065,
+        0.021343733845877597,
+        0.01651537438501365,
+        0.012779281874799339
+      ],
+      "mean_specificity": [
+        0.39165403506814117,
+        0.3845481032349884,
+        0.3758378551881897,
+        0.3706069739730495,
+        0.3649258256946981,
+        0.3608219210802715
+      ],
+      "violation_rate_test_pfnr": [
+        0.05,
+        0.04,
+        0.034,
+        0.032,
+        0.024,
+        0.018
+      ],
+      "n_seeds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "backbone": "vit_s16",
+      "method": "bce",
+      "label": "BCE",
+      "mode": "patient",
+      "n": [
+        59,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bound": [
+        0.04849452524942324,
+        0.03564793225056034,
+        0.027583690436775065,
+        0.021343733845877597,
+        0.01651537438501365,
+        0.012779281874799339
+      ],
+      "mean_specificity": [
+        0.3404213258576639,
+        0.3200998086364661,
+        0.308589782056158,
+        0.2983111084590352,
+        0.2876460119619567,
+        0.2752946354123783
+      ],
+      "violation_rate_test_pfnr": [
+        0.078,
+        0.064,
+        0.054,
+        0.042,
+        0.03,
+        0.024
+      ],
+      "n_seeds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "n_splits": [
+    500
+  ],
+  "alpha": 0.05,
+  "delta": 0.05
+}
