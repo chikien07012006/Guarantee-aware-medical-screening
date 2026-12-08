@@ -190,6 +190,9 @@ python -m src.evaluation.evaluate outputs/week2/runs/* --splits 500 --out result
 python -m src.evaluation.sweep outputs/week2/runs/* --splits 500 --out results/week2/sweep
 python -m src.visualization.plots outputs/week2/runs/* --out results/week2/figs
 python -m src.visualization.grad_cam outputs/week2/runs/*_primal_dual-seed0 --out results/week2/figs
+python -m src.evaluation.summary results/week2/results.json --sweep results/week2/sweep/sweep.json --out results/week2/summary
 ```
+
+`scripts/final_eval.sh` runs all five steps on every finished run (`SPLITS=100` for a quick pass, `--skip-gradcam` without the image cache). `results/week2/summary/summary.md` is the final RQ1/RQ2 table: mean ± sd over training seeds per backbone and method, paired per-seed differences against BCE, and specificity vs n.
 
 The rolling training threshold is the `ceil(target × bank_size)`-th smallest score in the current bank of up to 512 melanoma logits. The training cutoff is detached. The quantile-gap penalty uses the difference between the median and the training quantile, with gradients through current samples weighted by their distance to each cutoff. The CVaR ablation penalizes the mean shortfall below the quantile, scaled by the target quantile level. The deployment threshold is fitted separately using one melanoma per calibration patient with the same NP rule for all models.

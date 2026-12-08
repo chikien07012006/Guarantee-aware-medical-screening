@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **9 Dec** — role C: `src/evaluation/summary.py` (groups `{backbone}_{method}-seed{N}` runs, mean ± sd over seeds, paired Δ vs BCE, sweep by method; 7 tests) and `scripts/final_eval.sh` (evaluate → sweep → plots → Grad-CAM → summary). Role C code is complete; Step 5 waits for the Week-2 runs.
 - **7 Dec** — implemented the validation-only tuning queue, primal-dual training and ablations, per-step dual logs and false-negative Grad-CAM. Verified the Kaggle cache and committed Week-1 split assignments locally. An abbreviated CPU pilot exercised both BCE and primal-dual training. Drafted the English slides and narration using the confirmed Week-1 results. The full optimization sweep and multi-seed runs still need compute.
 - **5 Dec** — calibration-size sweep (role C): `src/evaluation/sweep.py` + `plot_sweep`, 7 tests; Week-1 result: specificity falls with n while k = 1 (59 → 85), jumps at n = 93 (k = 2); image-level calibration violates δ at k = 2 (6–12%).
 - **5 Dec** — Step 2b done (role C): per-patient NP calibration in `evaluate.py` (+ `np_umbrella_image` secondary, patient-weighted FNR as primary violation estimand), manifest and split check count melanoma patients, 9 new tests; Week-1 scores re-evaluated at 500 re-splits into `results/week1_patient/`. Found that `tests/test_isic_data.py` (part A) fails to import `src.data.loaders`, which is not in the repo; not fixed (part A pipeline is unused).
@@ -220,6 +221,7 @@ Tasks:
 - [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
 - [~] Figure commands for score distributions, guaranteed specificity vs n, λ trajectories and false-negative Grad-CAM are in the [README](README.md#week-2-experiments). Re-run on the final models.
 - [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
+- [x] Final summary across methods and seeds: `src/evaluation/summary.py` (table + `summary_methods.png`, `summary_sweep.png`, paired Δ vs BCE); one command for all of Step 5: `scripts/final_eval.sh`. Checked on Week-1 results (`results/week1_patient/summary/`).
 - Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).
 
 ### Step 6 — Report, slides, video (deadline 13 Dec)
