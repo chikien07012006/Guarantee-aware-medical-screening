@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **10 Dec** — Week-2 write-up: [docs/week2_results.md](docs/week2_results.md) (protocol change, RQ1 validity and calibration-size results on the Week-1 models, implemented methods; RQ2 pending the Week-2 runs).
 - **9 Dec** — role C: `src/evaluation/summary.py` (groups `{backbone}_{method}-seed{N}` runs, mean ± sd over seeds, paired Δ vs BCE, sweep by method; 7 tests) and `scripts/final_eval.sh` (evaluate → sweep → plots → Grad-CAM → summary). Role C code is complete; Step 5 waits for the Week-2 runs.
 - **7 Dec** — implemented the validation-only tuning queue, primal-dual training and ablations, per-step dual logs and false-negative Grad-CAM. Verified the Kaggle cache and committed Week-1 split assignments locally. An abbreviated CPU pilot exercised both BCE and primal-dual training. Drafted the English slides and narration using the confirmed Week-1 results. The full optimization sweep and multi-seed runs still need compute.
 - **5 Dec** — calibration-size sweep (role C): `src/evaluation/sweep.py` + `plot_sweep`, 7 tests; Week-1 result: specificity falls with n while k = 1 (59 → 85), jumps at n = 93 (k = 2); image-level calibration violates δ at k = 2 (6–12%).

@@ -14,6 +14,7 @@
 > Violations here are judged by image-level test FNR. Treat the image-level numbers below as a secondary analysis.
 > The re-evaluation with the new protocol (500 re-splits, patient-weighted FNR as primary criterion) is in
 > [`results/week1_patient/`](../results/week1_patient/README.md): per-patient violation 1.6–2.6%, image-level 4.6–7.4%.
+> Week-2 write-up: [week2_results.md](week2_results.md).
 
 Seed 0, split v1, **100 re-splits** (debug scale; the final estimate needs 500). One training seed per configuration.
 alpha = delta = 0.05. Calibration positives per re-split: 102–124 (NP rank k = 2, alpha_eff ≈ 1.7%). Committed copy: [`results/week1/`](../results/week1/) (raw outputs in gitignored `outputs/results/`); regenerate with
