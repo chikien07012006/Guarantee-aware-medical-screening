@@ -189,7 +189,7 @@ python -m src.training.experiments
 python -m src.evaluation.evaluate outputs/week2/runs/* --splits 500 --out results/week2
 python -m src.evaluation.sweep outputs/week2/runs/* --splits 500 --out results/week2/sweep
 python -m src.visualization.plots outputs/week2/runs/* --out results/week2/figs
-python -m src.visualization.grad_cam outputs/week2/runs/*_primal_dual-seed0 --out results/week2/figs
+python -m src.visualization.grad_cam outputs/week2/runs/*_primal_dual-seed0 outputs/week2/runs/*_bce-seed0 --out results/week2/figs
 python -m src.evaluation.summary results/week2/results.json --sweep results/week2/sweep/sweep.json --out results/week2/summary
 ```
 
