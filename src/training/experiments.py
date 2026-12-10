@@ -1,6 +1,8 @@
 """Select settings on validation, then train the paired Week-2 comparisons."""
 
 import argparse
+import csv
+import inspect
 import itertools
 import json
 from pathlib import Path
@@ -8,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from src.training.primal_dual import PrimalDualLoss
 from src.training.train import DEFAULTS, ROOT, train
 
 BACKBONES = ("resnet50", "vit_s16")
@@ -22,6 +25,39 @@ PILOTS = {
     "default": {}, "tau": {"tau": 0.15}, "dual_lr": {"dual_lr": 0.4},
     "margin": {"margin": 0.002}, "beta": {"beta": 0.05},
 }
+DEFAULT_MARGIN = inspect.signature(PrimalDualLoss).parameters["margin"].default
+
+
+def dual_diagnostics(csv_path, target, margin=DEFAULT_MARGIN, drift_tol=0.1):
+    """Summarise the end of a primal-dual run from its per-step dual log.
+
+    Uses the last quarter of steps (and the quarter before it for drift):
+    * ``violation``: mean ``FNR_tau - target + margin`` (<= 0 means inside the budget);
+    * ``feasible``: the surrogate FNR is within one ``target`` of its budget,
+      i.e. ``violation <= target`` (per-batch FNR is noisy, so exact feasibility is too strict);
+    * ``lambda_drift``: relative change of the mean multiplier between the two quarters;
+    * ``converged``: feasible and the multiplier has settled (drift <= ``drift_tol``).
+    """
+    with Path(csv_path).open() as stream:
+        rows = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(stream)]
+    if len(rows) < 8:
+        raise ValueError(f"too few dual steps in {csv_path} to judge convergence")
+    q = len(rows) // 4
+    last, before = rows[-q:], rows[-2 * q:-q]
+    mean = lambda rs, k: sum(r[k] for r in rs) / len(rs)
+    violation = mean(last, "fnr") - target + margin
+    lam_last, lam_before = mean(last, "lambda"), mean(before, "lambda")
+    drift = abs(lam_last - lam_before) / max(lam_last, lam_before, 1e-3)
+    feasible = violation <= target
+    return {"violation": violation, "lambda_end": lam_last, "lambda_drift": drift,
+            "feasible": feasible, "converged": bool(feasible and drift <= drift_tol)}
+
+
+def select_pilot(pilots):
+    """Best validation AUROC among converged pilots; all pilots if none converged."""
+    converged = [p for p in pilots if p["dual"]["converged"]]
+    pool = converged or pilots
+    return max(pool, key=lambda p: p["val_auroc"]), not converged
 
 
 def save_selection(path, chosen):
@@ -81,9 +117,18 @@ def experiment(out, backbones, stage, seeds, epoch_size):
                 trial = {**cfg, "loss": "primal_dual", "primal_dual": settings,
                          "out_root": str(out / "pilot"), "name": f"{backbone}-{name}"}
                 manifest = run(trial, validation_only=True)
-                pilots.append({"name": name, "settings": settings, **manifest["best"]})
-            best = max(pilots, key=lambda t: t["val_auroc"])
-            choice.update(primal_dual=best["settings"], pilot_trials=pilots)
+                run_dir = ROOT / trial["out_root"] / f"{trial['name']}-seed{trial['seed']}"
+                dual = dual_diagnostics(run_dir / "primal_dual.csv", manifest["constraint_target"],
+                                        settings.get("margin", DEFAULT_MARGIN))
+                pilots.append({"name": name, "settings": settings, **manifest["best"], "dual": dual})
+                print(f"[pilot {backbone}-{name}] val_auroc {manifest['best']['val_auroc']:.4f} "
+                      f"violation {dual['violation']:+.4f} lambda {dual['lambda_end']:.3f} "
+                      f"drift {dual['lambda_drift']:.2f} converged {dual['converged']}", flush=True)
+            best, fallback = select_pilot(pilots)
+            if fallback:
+                print(f"[pilot {backbone}] no variant converged; selecting by val AUROC alone", flush=True)
+            choice.update(primal_dual=best["settings"], pilot_choice=best["name"],
+                          pilot_fallback=fallback, pilot_trials=pilots)
             save_selection(selection, chosen)
         if stage == "pilot":
             continue

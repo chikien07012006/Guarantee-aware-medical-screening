@@ -75,7 +75,7 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 - [x] ViT-S/16 BCE trained with the same protocol (19 min; best val AUROC 0.914, test 0.899)
 - [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
 - [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
-- [~] Fix fast overfitting. The validation-only sweep supports lower learning rates, shorter schedules and an optional sampling cap. Full sweep results are pending.
+- [x] Fix fast overfitting (ResNet-50): schedule sweep done 10 Dec; chosen `lr` 1e-4, 3 epochs, full epochs (val AUROC 0.880 at epoch 1; no trial peaks at epoch 0). ViT-S/16 sweep pending.
 - [ ] Re-run the evaluation at 500 re-splits and add a second training seed for the final table
 - [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
 
@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **10 Dec** — ResNet-50 schedule sweep (Step 2) done on MPS: `lr` 1e-4 × 3 epochs selected (val AUROC 0.880, best epoch 1; fast overfitting fixed). Pilot selection changed to require dual convergence (Step 3); ResNet-50 pilot launched. GPU smoke test: primal-dual adds no visible per-step overhead.
 - **10 Dec** — Week-2 write-up: [docs/week2_results.md](docs/week2_results.md) (protocol change, RQ1 validity and calibration-size results on the Week-1 models, implemented methods; RQ2 pending the Week-2 runs).
 - **9 Dec** — role C: `src/evaluation/summary.py` (groups `{backbone}_{method}-seed{N}` runs, mean ± sd over seeds, paired Δ vs BCE, sweep by method; 7 tests) and `scripts/final_eval.sh` (evaluate → sweep → plots → Grad-CAM → summary). Role C code is complete; Step 5 waits for the Week-2 runs.
 - **7 Dec** — implemented the validation-only tuning queue, primal-dual training and ablations, per-step dual logs and false-negative Grad-CAM. Verified the Kaggle cache and committed Week-1 split assignments locally. An abbreviated CPU pilot exercised both BCE and primal-dual training. Drafted the English slides and narration using the confirmed Week-1 results. The full optimization sweep and multi-seed runs still need compute.
@@ -158,7 +159,15 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 ### Step 2 — Fix overfitting (before anything else)
 
 - [x] Add a small sweep: `lr` ∈ {1e-4, 3e-5, 1e-5} × `epochs` ∈ {3, 8}, with an optional `--epoch-size`. Run `python -m src.training.experiments --stage tune`.
-- [~] Select by validation AUROC. The runner prevents calibration and test scoring in tuning mode. Complete the sweep before choosing the final schedule.
+- [x] Select by validation AUROC (ResNet-50, 10 Dec; `outputs/week2/selection.json`, log `outputs/week2/tune_resnet50.log`). ViT-S/16 still to tune.
+
+  | ResNet-50 BCE, best val AUROC (epoch) | 3 epochs | 8 epochs |
+  | --- | --- | --- |
+  | lr 1e-4 | **0.880 (1)** | 0.875 (3) |
+  | lr 3e-5 | 0.856 (2) | 0.874 (3) |
+  | lr 1e-5 | 0.813 (2) | 0.846 (6) |
+
+  Every trial peaks after epoch 0; longer training lowers train loss (0.53 → 0.25 at 1e-4) without raising val AUROC. With 60 validation melanomas, gaps < ~0.01 are noise. A 3-epoch ResNet-50 run takes ~8 min.
 - [ ] Re-train the four baselines with the chosen setting; re-run `src.evaluation.evaluate` (100 re-splits).
 - Files: `configs/*.yaml`, `src/training/train.py` (`DEFAULTS`).
 - Done when: val AUROC no longer peaks at epoch 0 and the new baseline table replaces `results/week1/` (keep week 1 for comparison, write to `results/week2/`).
@@ -205,6 +214,7 @@ Tasks:
 - [x] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (split v1 gives 1/85).
 - [x] The toy test trains synthetic scores until the FNR surrogate enters its budget and the multiplier settles.
 - [x] `loss: primal_dual` writes λ, `FNR_τ`, `FPR_τ` and the training cutoff to `primal_dual.csv`.
+- [~] Pilot selection (10 Dec): `src/training/experiments.py` now keeps the best val AUROC **among variants whose dual converged**, judged on the last quarter of `primal_dual.csv`: surrogate FNR within one target of its budget (`FNR_τ − target + ξ ≤ target`) and the multiplier settled (mean λ changes ≤ 10% between the last two quarters). If none converge it falls back to best val AUROC and records `pilot_fallback: true`; diagnostics are stored per trial in `selection.json`. Tests: `tests/test_experiments.py`. ResNet-50 pilot launched 10 Dec.
 - [~] A single-seed ResNet-50 CPU pilot ran 12 optimizer steps per model and selected checkpoints on 384 validation images containing four melanomas. With all melanoma images and 512 randomly sampled benign images per evaluation split, mean NP specificity over 500 re-splits was 0.54% for primal-dual and 0.56% for BCE. Both reached their best validation AUROC at epoch 0 and the multiplier was still increasing. Complete `python -m src.training.experiments --stage pilot` to tune τ, η, ξ and β and assess convergence over full runs.
 - Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE.
 
