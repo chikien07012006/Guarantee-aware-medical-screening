@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **10 Dec** — ResNet-50 primal-dual pilot: all 5 variants converged (λ ≈ 3–13, FNR_τ within 0.008 of budget); default selected; val AUROC 0.863 vs BCE 0.880. ResNet-50 final stage (14 runs, seeds 0/1) launched.
 - **10 Dec** — ResNet-50 schedule sweep (Step 2) done on MPS: `lr` 1e-4 × 3 epochs selected (val AUROC 0.880, best epoch 1; fast overfitting fixed). Pilot selection changed to require dual convergence (Step 3); ResNet-50 pilot launched. GPU smoke test: primal-dual adds no visible per-step overhead.
 - **10 Dec** — Week-2 write-up: [docs/week2_results.md](docs/week2_results.md) (protocol change, RQ1 validity and calibration-size results on the Week-1 models, implemented methods; RQ2 pending the Week-2 runs).
 - **9 Dec** — role C: `src/evaluation/summary.py` (groups `{backbone}_{method}-seed{N}` runs, mean ± sd over seeds, paired Δ vs BCE, sweep by method; 7 tests) and `scripts/final_eval.sh` (evaluate → sweep → plots → Grad-CAM → summary). Role C code is complete; Step 5 waits for the Week-2 runs.
@@ -214,7 +215,18 @@ Tasks:
 - [x] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (split v1 gives 1/85).
 - [x] The toy test trains synthetic scores until the FNR surrogate enters its budget and the multiplier settles.
 - [x] `loss: primal_dual` writes λ, `FNR_τ`, `FPR_τ` and the training cutoff to `primal_dual.csv`.
-- [~] Pilot selection (10 Dec): `src/training/experiments.py` now keeps the best val AUROC **among variants whose dual converged**, judged on the last quarter of `primal_dual.csv`: surrogate FNR within one target of its budget (`FNR_τ − target + ξ ≤ target`) and the multiplier settled (mean λ changes ≤ 10% between the last two quarters). If none converge it falls back to best val AUROC and records `pilot_fallback: true`; diagnostics are stored per trial in `selection.json`. Tests: `tests/test_experiments.py`. ResNet-50 pilot launched 10 Dec.
+- [~] Pilot selection (10 Dec): `src/training/experiments.py` now keeps the best val AUROC **among variants whose dual converged**, judged on the last quarter of `primal_dual.csv`: surrogate FNR within one target of its budget (`FNR_τ − target + ξ ≤ target`) and the multiplier settled (mean λ changes ≤ 10% between the last two quarters). If none converge it falls back to best val AUROC and records `pilot_fallback: true`; diagnostics are stored per trial in `selection.json`. Tests: `tests/test_experiments.py`.
+- [x] ResNet-50 pilot (10 Dec, 3 epochs, lr 1e-4; log `outputs/week2/pilot_resnet50.log`): **all 5 variants converged**, λ settles at a positive value (constraint active), surrogate FNR ends within 0.008 of the 1.2% budget. Selected: default settings (no fallback).
+
+  | Variant | Best val AUROC (epoch) | Violation (last ¼) | λ end | λ drift |
+  | --- | --- | --- | --- | --- |
+  | **default** | **0.863 (0)** | +0.002 | 4.0 | 2% |
+  | margin ξ = 0.002 | 0.863 (1) | +0.006 | 4.4 | 5% |
+  | β = 0.05 | 0.857 (1) | +0.008 | 4.4 | 6% |
+  | dual lr 0.4 | 0.851 (0) | +0.005 | 13.0 | 5% |
+  | τ = 0.15 | 0.840 (0) | +0.000 | 3.2 | 1% |
+
+  Val AUROC is **0.017 below BCE (0.880)** for the best variant, so the "not worse than BCE" criterion is not met (borderline: 60 validation melanomas). The constraint trades global ranking for the lower tail of melanoma scores; the deciding metric is NP specificity in Step 5. 3 of 5 variants peak at epoch 0 — a lower lr for constrained runs is a possible follow-up if the final results are weak.
 - [~] A single-seed ResNet-50 CPU pilot ran 12 optimizer steps per model and selected checkpoints on 384 validation images containing four melanomas. With all melanoma images and 512 randomly sampled benign images per evaluation split, mean NP specificity over 500 re-splits was 0.54% for primal-dual and 0.56% for BCE. Both reached their best validation AUROC at epoch 0 and the multiplier was still increasing. Complete `python -m src.training.experiments --stage pilot` to tune τ, η, ξ and β and assess convergence over full runs.
 - Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE.
 
