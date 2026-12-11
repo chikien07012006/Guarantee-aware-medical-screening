@@ -1,0 +1,145 @@
+{
+  "config": {
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "sampler": "balanced",
+    "epochs": 8,
+    "batch_size": 32,
+    "lr": 1e-05,
+    "weight_decay": 0.0001,
+    "warmup_steps": 100,
+    "seed": 0,
+    "pretrained": true,
+    "focal_gamma": 2.0,
+    "csv": "data/isic2020/train-metadata.csv",
+    "cache": "data/cache/isic224_u8.npy",
+    "split_dir": "data/splits/v1",
+    "out_root": "outputs/week2/pilot",
+    "alpha": 0.05,
+    "delta": 0.05,
+    "max_train_steps": null,
+    "max_eval_images": null,
+    "epoch_size": null,
+    "constraint_target": "alpha_eff",
+    "primal_dual": {
+      "beta": 0.05
+    },
+    "name": "vit_s16-beta"
+  },
+  "seed": 0,
+  "device": "mps",
+  "git": {
+    "commit": "dc2ffeb0d2efcd9031e3719b5a412d1475dbe6f0",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "timm": "1.0.31",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "split_meta": {
+    "seed": 0,
+    "counts": {
+      "train": {
+        "patients": 1028,
+        "images": 16470,
+        "positives": 299
+      },
+      "val": {
+        "patients": 206,
+        "images": 3075,
+        "positives": 60
+      },
+      "cal": {
+        "patients": 410,
+        "images": 7097,
+        "positives": 117
+      },
+      "test": {
+        "patients": 412,
+        "images": 6484,
+        "positives": 108
+      }
+    },
+    "alpha": 0.05,
+    "delta": 0.05,
+    "csv": "data/isic2020/train-metadata.csv"
+  },
+  "n_cal_pos": 85,
+  "n_cal_pos_patients": 85,
+  "n_cal_pos_images": 117,
+  "min_positives": 59,
+  "alpha": 0.05,
+  "delta": 0.05,
+  "alpha_eff": 0.011764705882352941,
+  "scored_calibration_positives": null,
+  "validation_only": true,
+  "best": {
+    "val_auroc": 0.8795356550580431,
+    "epoch": 5
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.7095283591097895,
+      "val_auroc": 0.8527418463239359,
+      "epoch_seconds": 136.9971640110016,
+      "lr": 9.619397662556434e-06
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.6224828926041897,
+      "val_auroc": 0.8593200663349917,
+      "epoch_seconds": 137.02365899085999,
+      "lr": 8.535533905932739e-06
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5358712579547663,
+      "val_auroc": 0.8088446655610835,
+      "epoch_seconds": 137.1586618423462,
+      "lr": 6.913417161825449e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5047503444819135,
+      "val_auroc": 0.8703648424543947,
+      "epoch_seconds": 137.05516481399536,
+      "lr": 5e-06
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4390463106885031,
+      "val_auroc": 0.8757213930348259,
+      "epoch_seconds": 137.06294894218445,
+      "lr": 3.0865828381745515e-06
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.38144555747335057,
+      "val_auroc": 0.8795356550580431,
+      "epoch_seconds": 137.09961199760437,
+      "lr": 1.4644660940672628e-06
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3496732033702186,
+      "val_auroc": 0.8789828634604754,
+      "epoch_seconds": 137.05112504959106,
+      "lr": 3.8060233744356634e-07
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.36381934265740185,
+      "val_auroc": 0.8775069098949696,
+      "epoch_seconds": 137.06746220588684,
+      "lr": 0.0
+    }
+  ],
+  "train_seconds": 1103.8478469848633,
+  "note": "Scores are fp32 logits (flag when logit > t), saved after selection on validation AUROC.",
+  "constraint_target": 0.011764705882352941
+}

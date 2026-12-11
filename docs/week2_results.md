@@ -1,20 +1,20 @@
 # Week-2 results
 
-Status on **10 Dec 2026**. Week 2 changed the calibration protocol, answered RQ1 on the Week-1 models, and
-implemented the proposed method and its ablations. **The Week-2 training runs (tuning, primal-dual pilots and the
-main comparison) have not been run yet, so RQ2 has no results.** Section 4 lists what is pending and how to
-produce it.
+Status on **11 Dec 2026**. Week 2 changed the calibration protocol, answered RQ1 on the Week-1 models, and
+implemented and **ran** the proposed method, its ablations and the baselines on both backbones (28 runs, 2 seeds).
+RQ2 has an **exploratory** answer (100 re-splits, §5). The final 500-split evaluation is pending.
 
 | Part | Status | Where |
 | --- | --- | --- |
 | Per-patient NP calibration (protocol change) | Done | [`results/week1_patient/`](../results/week1_patient/README.md) |
 | RQ1: guarantee validity, 500 re-splits | Done on the 4 Week-1 models (1 training seed each) | §2 |
 | RQ1: cost vs calibration size | Done on the 4 Week-1 models | §3 |
-| Proposed method (primal-dual + quantile gap), CVaR and no-regulariser ablations, nominal-level baseline | Implemented and unit-tested; only a short CPU smoke run | §4 |
-| Overfitting fix (validation-only schedule sweep) | Implemented; not run | §4 |
-| RQ2: specificity at the guaranteed threshold, proposed vs baselines | **Pending** | §5 |
+| Overfitting fix (validation-only schedule sweep) | Done on both backbones | §4 |
+| Primal-dual pilots | Done: ResNet 5/5 converged, ViT 2/5 | §4 |
+| Main comparison: 7 methods × 2 backbones × 2 seeds | Done (28 runs) | §4 |
+| RQ2: specificity at the guaranteed threshold | **Exploratory** (100 re-splits); 500-split run pending | §5 |
 
-All numbers below use α = δ = 0.05, split v1 (seed 0) and 500 patient-level calibration/test re-splits (seed 0).
+§2–3 use α = δ = 0.05, split v1 (seed 0) and 500 patient-level calibration/test re-splits (seed 0).
 They come from the Week-1 checkpoints with **one training seed per model**, so they show resampling variability
 only, not training variability.
 
@@ -102,11 +102,21 @@ calibration patients. It must not be chosen by looking at test results.
 Data: [`sweep.md`](../results/week1_patient/sweep/sweep.md);
 figure: [`calibration_size_sweep.png`](../results/week1_patient/sweep/calibration_size_sweep.png).
 
-## 4. Implemented in Week 2, not yet run at scale
+## 4. Week-2 training: what was run
 
-**Overfitting fix.** Week-1 models peaked on validation at epoch 0–3. `src/training/experiments.py --stage tune`
-sweeps learning rate {1e-4, 3e-5, 1e-5} × epochs {3, 8} per backbone with BCE, optionally capping samples per
-epoch (`--epoch-size`), selects by validation AUROC, and never scores calibration or test images while tuning.
+All runs: MPS on an M4 Pro, fp32, split v1, model selection on validation AUROC; calibration and test are scored
+once after training. Manifests record `dirty: false`. Run directories: `outputs/week2/` (not committed).
+
+**Overfitting fix** (`src/training/experiments.py --stage tune`; BCE; seed 0; validation only). Learning rate
+{1e-4, 3e-5, 1e-5} × epochs {3, 8}, chosen by best validation AUROC:
+
+| Backbone | Selected | Val AUROC (best epoch) | Runner-up | Run time |
+| --- | --- | --- | --- | --- |
+| ResNet-50 | lr 1e-4, 3 epochs | 0.880 (1) | 0.875 (lr 1e-4, 8 epochs) | ~8 min |
+| ViT-S/16 | lr 1e-5, 8 epochs | 0.922 (4) | 0.919 (lr 3e-5, 3 epochs) | ~19 min |
+
+No ResNet trial peaks at epoch 0 (Week 1: epochs 0–3). Longer ResNet training lowers train loss without raising
+validation AUROC. The ViT choice wins by 0.003, which is within noise for 60 validation melanomas.
 
 **Proposed method** (`src/training/primal_dual.py`, `loss: primal_dual`):
 
@@ -115,63 +125,92 @@ L = FPR_τ(θ, t) + λ · (FNR_τ(θ, t) − α_eff + ξ) + β · R(θ)
 ```
 
 - Smooth rates: sigmoid surrogates with temperature τ (default 0.25).
-- Training threshold `t`: the ⌈α_eff · m⌉-th lowest score in a rolling bank of the last m ≤ 512 melanoma logits
-  (a batch holds only ~16 melanomas); detached.
+- Training threshold `t`: the ⌈α_eff · m⌉-th lowest score in a rolling bank of the last m ≤ 512 melanoma logits; detached.
 - Dual ascent: λ ← max(0, λ + η · (FNR_τ − α_eff + ξ)).
 - `α_eff` = 1/85 from the per-patient calibration count, known before training.
 - R: quantile gap (bank median minus training cutoff; default), CVaR of the lower tail, or none.
-- Logs λ, FNR_τ, FPR_τ and `t` per step to `primal_dual.csv` (for the Lagrange-multiplier figure).
 - The deployment threshold is fitted afterwards with the same per-patient NP rule as every baseline.
 
-**Planned comparison** (`--stage final`, seeds 0 and 1, ResNet-50 and ViT-S/16):
+**Pilots** (`--stage pilot`; five settings: default, τ = 0.15, η = 0.4, ξ = 0.002, β = 0.05; validation only).
+Selection keeps the best validation AUROC among variants whose dual converged: the mean surrogate FNR over the last
+quarter of steps is within one target of its budget, and mean λ changes by ≤ 10% between the last two quarters.
+
+| Backbone | Converged | Selected | Val AUROC (vs BCE) | Final λ | Notes |
+| --- | --- | --- | --- | --- | --- |
+| ResNet-50 | 5 / 5 | default | 0.863 (−0.017) | 4.0 | surrogate FNR within 0.008 of budget in every variant |
+| ViT-S/16 | 2 / 5 | default | 0.889 (−0.033) | 3.8 | η = 0.4 diverged (λ 34); ξ and β drifted 11–12% |
+
+λ settles at a positive value, so the constraint stays active. The constrained models rank slightly worse
+overall (lower validation AUROC); the question is whether they do better at the guaranteed threshold.
+
+**Main comparison** (`--stage final`, seeds 0 and 1, both backbones; 28 runs):
 
 | Group | Runs |
 | --- | --- |
-| Baselines | BCE, weighted BCE, focal |
+| Baselines | BCE (balanced sampler), weighted BCE (natural sampling), focal |
 | Proposed | primal-dual at `α_eff` + quantile gap |
-| Ablations | `α_eff` + CVaR; `α_eff` without regulariser; nominal-level Lagrangian (target α, no regulariser) |
+| Ablations | `α_eff` + CVaR; `α_eff` without regulariser; nominal-level Lagrangian (target α = 5%, no regulariser) |
 
-Pilots (`--stage pilot`) try five primal-dual settings (default, τ = 0.15, η = 0.4, ξ = 0.002, β = 0.05) and
-select on validation AUROC. A toy unit test confirms the FNR surrogate reaches its budget and λ settles.
-The only real-data run so far is a 12-step CPU smoke test on a small validation subsample; it shows the code runs
-end to end but supports no conclusion (λ was still rising, both models peaked at epoch 0).
+## 5. RQ2 (exploratory, 100 re-splits): does the proposed method raise guaranteed specificity?
 
-**Final-evaluation tooling** (`scripts/final_eval.sh`): re-split evaluation, calibration-size sweep, figures,
-Grad-CAM on false negatives, and a summary of mean ± sd over seeds with paired per-seed differences against BCE.
-Already checked on the Week-1 runs ([`summary.md`](../results/week1_patient/summary/summary.md)).
+**Exploratory, not the final estimate.** 100 patient-level re-splits per run, mean ± sd over 2 training seeds.
+Source: `outputs/week2/eval100/summary/summary.md`. The 500-split run will replace these numbers (`results/week2/`).
 
-## 5. Pending: RQ2
+| Backbone | Method | Test AUROC | NP specificity | Δ vs BCE (seed 0 / seed 1) | NP violation (worst seed) | Naive-rank violation |
+| --- | --- | --- | --- | --- | --- | --- |
+| ResNet-50 | BCE | 0.870 | 0.386 ± 0.093 | — | 4.0% (7.0%) | 35.0% |
+| ResNet-50 | weighted BCE | 0.835 | 0.266 ± 0.032 | −0.121 (−0.21 / −0.03) | 2.0% (3.0%) | 40.0% |
+| ResNet-50 | focal | 0.865 | 0.371 ± 0.006 | −0.015 (−0.09 / +0.06) | 1.5% (3.0%) | 31.5% |
+| ResNet-50 | **proposed: α_eff + quantile gap** | 0.848 | 0.339 ± 0.042 | **−0.048 (−0.14 / +0.05)** | 4.0% (6.0%) | 31.0% |
+| ResNet-50 | α_eff + CVaR | 0.858 | 0.305 ± 0.097 | −0.081 (−0.08 / −0.08) | 2.5% (3.0%) | 35.0% |
+| ResNet-50 | α_eff, no regulariser | 0.853 | 0.289 ± 0.001 | −0.097 (−0.16 / −0.03) | 2.0% (2.0%) | 31.5% |
+| ResNet-50 | nominal (α) | 0.843 | 0.265 ± 0.009 | −0.121 (−0.19 / −0.05) | 1.5% (2.0%) | 36.5% |
+| ViT-S/16 | BCE | 0.914 | 0.229 ± 0.093 | — | 2.5% (3.0%) | 36.0% |
+| ViT-S/16 | weighted BCE | 0.910 | 0.381 ± 0.007 | +0.152 (+0.22 / +0.08) | 4.0% (5.0%) | 33.5% |
+| ViT-S/16 | focal | 0.915 | 0.337 ± 0.020 | +0.108 (+0.19 / +0.03) | 3.0% (3.0%) | 38.5% |
+| ViT-S/16 | **proposed: α_eff + quantile gap** | 0.888 | 0.269 ± 0.092 | **+0.040 (+0.04 / +0.04)** | 3.5% (4.0%) | 35.0% |
+| ViT-S/16 | α_eff + CVaR | 0.894 | 0.181 ± 0.062 | −0.048 (−0.03 / −0.07) | 3.0% (3.0%) | 38.5% |
+| ViT-S/16 | α_eff, no regulariser | 0.888 | 0.379 ± 0.154 | +0.150 (+0.11 / +0.19) | 4.5% (5.0%) | 33.0% |
+| ViT-S/16 | nominal (α) | 0.905 | 0.337 ± 0.014 | +0.108 (+0.16 / +0.05) | 2.5% (5.0%) | 36.5% |
 
-Will the primal-dual model trained at `α_eff` have higher specificity at the guaranteed threshold than the
-baselines, with violations still ≤ 5%? No result yet. To produce it:
+NP specificity is the mean over re-splits at the per-patient NP threshold. NP violation is the share of re-splits
+with patient-weighted test FNR > 5% (target ≤ 5%).
+
+**Reading (exploratory):**
+
+1. **The guarantee holds for every method on both backbones.** Mean violations are 1.5–4.5%; single seeds reach up
+   to 7% (ResNet BCE), within the noise of 100 re-splits. The naive "95% of calibration melanomas" threshold fails
+   31–40% of the time.
+2. **No consistent gain from the proposed method.** It is below BCE on ResNet-50 (−0.048; seeds disagree) and above
+   BCE on ViT-S/16 (+0.040, both seeds). On ViT three simpler options gain about three times as much.
+3. **The quantile-gap regulariser does not replicate.** It is the best constrained variant on ResNet (quantile gap >
+   CVaR > none > nominal at every calibration size n = 59–85) but not on ViT (none > nominal > quantile gap > CVaR).
+4. **Seed variance is as large as the effects.** The sd over 2 seeds reaches 0.09–0.15 for several methods, so most
+   differences are not established. A third seed was not run (deadline).
+5. **Better AUROC does not mean a cheaper guarantee.** ViT BCE has the highest test AUROC (0.914) and the lowest
+   baseline NP specificity (0.229). This repeats the Week-1 finding (§2).
+6. **False negatives (Grad-CAM, seed 0, split v1).** ResNet BCE misses 5 test melanomas and the proposed model 4;
+   only 1 is shared, so the constraint changes *which* lesions fall below the threshold. Missed lesions include
+   hair-occluded, low-contrast and regular-looking brown lesions. The heatmaps are mostly flat: a missed melanoma has
+   little evidence for melanoma, so the maps say little about where the model looks. ViT BCE seed 0 has no test
+   false negatives at its (very low) threshold.
+
+Reproduce:
 
 ```bash
-python -m src.training.experiments --stage all          # tune -> pilot -> final; ResNet-50 first, then ViT
-scripts/final_eval.sh                                   # -> results/week2/summary/summary.md
+python -m src.training.experiments --stage all      # tune -> pilot -> final (both backbones)
+SPLITS=100 OUT=outputs/week2/eval100 scripts/final_eval.sh   # this exploratory pass
+scripts/final_eval.sh                               # final: 500 re-splits -> results/week2/
 ```
-
-Compute estimate on the M4 Pro (MPS), from Week-1 epoch times (~2.7 min ResNet-50, ~2.3 min ViT):
-about **7.5 h** for both backbones if tuning selects 3-epoch schedules, **15–16 h** if it selects 8 epochs.
-`--backbones resnet50` alone gives a complete RQ2 comparison in about half that time.
-
-When the runs finish, fill this section from `results/week2/summary/summary.md`:
-
-| Backbone | Method | Seeds | NP specificity (mean ± sd over seeds) | Δ vs BCE (paired) | NP violation | Naive-rank violation |
-| --- | --- | --- | --- | --- | --- | --- |
-| ResNet-50 | BCE | | | — | | |
-| ResNet-50 | weighted BCE | | | | | |
-| ResNet-50 | focal | | | | | |
-| ResNet-50 | **primal-dual + quantile gap** | | | | | |
-| ResNet-50 | primal-dual + CVaR | | | | | |
-| ResNet-50 | `α_eff`, no regulariser | | | | | |
-| ResNet-50 | nominal (α) | | | | | |
-| ViT-S/16 | (same 7 rows) | | | | | |
-
-If the proposed method does not beat the baselines, report that as the result (plan.md, risks).
 
 ## 6. Caveats
 
-- One training seed per Week-1 model; differences between models in §2–3 are not statistically established.
+- One training seed per Week-1 model in §2–3; two seeds per Week-2 configuration in §5. Differences between methods
+  are mostly within seed variance.
+- Each backbone's schedule was tuned on BCE only. Weighted BCE (natural sampling) may be under-trained on ResNet's
+  3-epoch schedule (val AUROC 0.82–0.83 vs 0.86 in Week 1).
+- The primal-dual settings were chosen on validation AUROC among converged variants. Constrained models score 0.02–0.03
+  lower validation AUROC than BCE.
 - Re-splits reuse one pool of calibration ∪ test patients, so they are not independent datasets; Wilson
   intervals reflect resampling noise only.
 - Images are a 224 px third-party resize without age/sex/site metadata; AUROCs (0.86–0.90) are below top

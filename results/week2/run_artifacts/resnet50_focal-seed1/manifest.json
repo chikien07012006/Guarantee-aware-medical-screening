@@ -1,0 +1,110 @@
+{
+  "config": {
+    "backbone": "resnet50",
+    "loss": "focal",
+    "sampler": "balanced",
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup_steps": 100,
+    "seed": 1,
+    "pretrained": true,
+    "focal_gamma": 2.0,
+    "csv": "data/isic2020/train-metadata.csv",
+    "cache": "data/cache/isic224_u8.npy",
+    "split_dir": "data/splits/v1",
+    "out_root": "outputs/week2/runs",
+    "alpha": 0.05,
+    "delta": 0.05,
+    "max_train_steps": null,
+    "max_eval_images": null,
+    "epoch_size": null,
+    "constraint_target": "alpha_eff",
+    "primal_dual": {},
+    "name": "resnet50_focal"
+  },
+  "seed": 1,
+  "device": "mps",
+  "git": {
+    "commit": "ca5be39e5a23f0df659757d0ad518a813fd3faa9",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "timm": "1.0.31",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "split_meta": {
+    "seed": 0,
+    "counts": {
+      "train": {
+        "patients": 1028,
+        "images": 16470,
+        "positives": 299
+      },
+      "val": {
+        "patients": 206,
+        "images": 3075,
+        "positives": 60
+      },
+      "cal": {
+        "patients": 410,
+        "images": 7097,
+        "positives": 117
+      },
+      "test": {
+        "patients": 412,
+        "images": 6484,
+        "positives": 108
+      }
+    },
+    "alpha": 0.05,
+    "delta": 0.05,
+    "csv": "data/isic2020/train-metadata.csv"
+  },
+  "n_cal_pos": 85,
+  "n_cal_pos_patients": 85,
+  "n_cal_pos_images": 117,
+  "min_positives": 59,
+  "alpha": 0.05,
+  "delta": 0.05,
+  "alpha_eff": 0.011764705882352941,
+  "scored_calibration_positives": {
+    "images": 117,
+    "patients": 85
+  },
+  "validation_only": false,
+  "best": {
+    "val_auroc": 0.8522001105583196,
+    "epoch": 1
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.13458173693038147,
+      "val_auroc": 0.8416141514648977,
+      "epoch_seconds": 164.66931200027466,
+      "lr": 7.500000000000001e-05
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.104176172732959,
+      "val_auroc": 0.8522001105583196,
+      "epoch_seconds": 161.87185406684875,
+      "lr": 2.500000000000001e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.10088347671154872,
+      "val_auroc": 0.8490326147042565,
+      "epoch_seconds": 162.65607404708862,
+      "lr": 0.0
+    }
+  ],
+  "train_seconds": 535.5702760219574,
+  "note": "Scores are fp32 logits (flag when logit > t), saved after selection on validation AUROC."
+}

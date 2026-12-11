@@ -1,0 +1,248 @@
+{
+  "resnet50": {
+    "training": {
+      "lr": 0.0001,
+      "epochs": 3
+    },
+    "epoch_size": null,
+    "tuning_trials": [
+      {
+        "epochs": 3,
+        "lr": 0.0001,
+        "val_auroc": 0.8802266445550028,
+        "epoch": 1
+      },
+      {
+        "epochs": 3,
+        "lr": 3e-05,
+        "val_auroc": 0.8561746821448314,
+        "epoch": 2
+      },
+      {
+        "epochs": 3,
+        "lr": 1e-05,
+        "val_auroc": 0.8131785516860144,
+        "epoch": 2
+      },
+      {
+        "epochs": 8,
+        "lr": 0.0001,
+        "val_auroc": 0.87489773355445,
+        "epoch": 3
+      },
+      {
+        "epochs": 8,
+        "lr": 3e-05,
+        "val_auroc": 0.8737092316196794,
+        "epoch": 3
+      },
+      {
+        "epochs": 8,
+        "lr": 1e-05,
+        "val_auroc": 0.8463239358761747,
+        "epoch": 6
+      }
+    ],
+    "primal_dual": {},
+    "pilot_choice": "default",
+    "pilot_fallback": false,
+    "pilot_trials": [
+      {
+        "name": "default",
+        "settings": {},
+        "val_auroc": 0.8631011608623549,
+        "epoch": 0,
+        "dual": {
+          "violation": 0.0021886949882267016,
+          "lambda_end": 3.993056595412312,
+          "lambda_drift": 0.02173180421399531,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "tau",
+        "settings": {
+          "tau": 0.15
+        },
+        "val_auroc": 0.8397512437810946,
+        "epoch": 0,
+        "dual": {
+          "violation": 0.00026919682233566937,
+          "lambda_end": 3.161296476344006,
+          "lambda_drift": 0.007506304722504957,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "dual_lr",
+        "settings": {
+          "dual_lr": 0.4
+        },
+        "val_auroc": 0.8509452736318408,
+        "epoch": 0,
+        "dual": {
+          "violation": 0.005008973255632203,
+          "lambda_end": 13.011909917613785,
+          "lambda_drift": 0.049825585608651905,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "margin",
+        "settings": {
+          "margin": 0.002
+        },
+        "val_auroc": 0.8629795467108899,
+        "epoch": 1,
+        "dual": {
+          "violation": 0.005478090145482645,
+          "lambda_end": 4.36275706042998,
+          "lambda_drift": 0.04615577428102905,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "beta",
+        "settings": {
+          "beta": 0.05
+        },
+        "val_auroc": 0.8567164179104477,
+        "epoch": 1,
+        "dual": {
+          "violation": 0.007570454099008039,
+          "lambda_end": 4.434072786209814,
+          "lambda_drift": 0.06049876888375057,
+          "feasible": true,
+          "converged": true
+        }
+      }
+    ]
+  },
+  "vit_s16": {
+    "training": {
+      "lr": 1e-05,
+      "epochs": 8
+    },
+    "epoch_size": null,
+    "tuning_trials": [
+      {
+        "epochs": 3,
+        "lr": 0.0001,
+        "val_auroc": 0.9144610281923715,
+        "epoch": 2
+      },
+      {
+        "epochs": 3,
+        "lr": 3e-05,
+        "val_auroc": 0.91893864013267,
+        "epoch": 0
+      },
+      {
+        "epochs": 3,
+        "lr": 1e-05,
+        "val_auroc": 0.9170867882808181,
+        "epoch": 2
+      },
+      {
+        "epochs": 8,
+        "lr": 0.0001,
+        "val_auroc": 0.9140961857379768,
+        "epoch": 0
+      },
+      {
+        "epochs": 8,
+        "lr": 3e-05,
+        "val_auroc": 0.9114593698175788,
+        "epoch": 1
+      },
+      {
+        "epochs": 8,
+        "lr": 1e-05,
+        "val_auroc": 0.9221669430624655,
+        "epoch": 4
+      }
+    ],
+    "primal_dual": {},
+    "pilot_choice": "default",
+    "pilot_fallback": false,
+    "pilot_trials": [
+      {
+        "name": "default",
+        "settings": {},
+        "val_auroc": 0.8889441680486456,
+        "epoch": 7,
+        "dual": {
+          "violation": 0.0076119157866495375,
+          "lambda_end": 3.8434427823102366,
+          "lambda_drift": 0.07372563701024341,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "tau",
+        "settings": {
+          "tau": 0.15
+        },
+        "val_auroc": 0.8757600884466556,
+        "epoch": 1,
+        "dual": {
+          "violation": 0.0015463955917628357,
+          "lambda_end": 3.9592031946263275,
+          "lambda_drift": 0.01629686139743138,
+          "feasible": true,
+          "converged": true
+        }
+      },
+      {
+        "name": "dual_lr",
+        "settings": {
+          "dual_lr": 0.4
+        },
+        "val_auroc": 0.893991155334439,
+        "epoch": 5,
+        "dual": {
+          "violation": 0.21740586100916826,
+          "lambda_end": 34.090837366812984,
+          "lambda_drift": 0.8497611450413763,
+          "feasible": false,
+          "converged": false
+        }
+      },
+      {
+        "name": "margin",
+        "settings": {
+          "margin": 0.002
+        },
+        "val_auroc": 0.8841791044776119,
+        "epoch": 7,
+        "dual": {
+          "violation": 0.0096242656084466,
+          "lambda_end": 4.414157092469381,
+          "lambda_drift": 0.10752421428374163,
+          "feasible": true,
+          "converged": false
+        }
+      },
+      {
+        "name": "beta",
+        "settings": {
+          "beta": 0.05
+        },
+        "val_auroc": 0.8795356550580431,
+        "epoch": 5,
+        "dual": {
+          "violation": 0.008469632785614679,
+          "lambda_end": 4.049402239628018,
+          "lambda_drift": 0.11570312749700348,
+          "feasible": true,
+          "converged": false
+        }
+      }
+    ]
+  }
+}

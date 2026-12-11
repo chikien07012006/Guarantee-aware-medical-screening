@@ -55,7 +55,7 @@ Adapt the labels to the actual team members. The split is designed for a three-p
 
 ## Status (live tracker)
 
-The schedule above was not followed; this section records what actually exists and is updated as work lands. The proposal ([Proposal.pdf](Proposal.pdf)) puts analysis, slides, video and code at **4–13 Dec 2026**. Next steps for whoever picks this up are in [Handoff: next steps](#handoff-next-steps).
+The schedule above was not followed; this section records what actually exists and is updated as work lands. The proposal ([Proposal.pdf](Proposal.pdf)) puts analysis, slides, video and code at **4–13 Dec 2026**. Next steps for whoever picks this up are in [Handoff: next steps](#handoff-next-steps). **Final handoff (evaluation and everything before the report): [docs/HANDOFF_final.md](docs/HANDOFF_final.md).**
 
 Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 
@@ -75,19 +75,19 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 - [x] ViT-S/16 BCE trained with the same protocol (19 min; best val AUROC 0.914, test 0.899)
 - [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
 - [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
-- [x] Fix fast overfitting (ResNet-50): schedule sweep done 10 Dec; chosen `lr` 1e-4, 3 epochs, full epochs (val AUROC 0.880 at epoch 1; no trial peaks at epoch 0). ViT-S/16 sweep pending.
-- [ ] Re-run the evaluation at 500 re-splits and add a second training seed for the final table
+- [x] Fix fast overfitting: schedule sweeps done 10–11 Dec. ResNet-50: `lr` 1e-4, 3 epochs (val AUROC 0.880, best epoch 1). ViT-S/16: `lr` 1e-5, 8 epochs (0.922, best epoch 4). No ResNet trial peaks at epoch 0.
+- [~] Second training seed: done (seeds 0 and 1 for all 28 Week-2 runs). The 500-split evaluation is pending (Step 5).
 - [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
 
 ### Week-2 items
 
 Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6).
 
-- [~] Nominal-level Lagrangian is implemented. Its multi-seed results are pending. Partial AUC and conformal risk training remain optional (step 4).
+- [x] Nominal-level Lagrangian trained on both backbones with 2 seeds (step 4). Partial AUC and conformal risk training were not done (optional).
 - [x] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model (step 3)
 - [x] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations) (step 3)
-- [ ] 500 re-splits for the final estimate; calibration-size sweep (step 5)
-- [~] Grad-CAM and dual trajectory plots are implemented. Final results narrative, slides and video depend on the main runs (steps 5–6).
+- [~] 500 re-splits for the final estimate; calibration-size sweep (step 5). Exploratory 100-split pass done on all 28 runs (`outputs/week2/eval100/`); 500-split run pending.
+- [~] Grad-CAM and dual-trajectory plots generated on the exploratory pass (proposed and BCE, seed 0). Final figures come from the 500-split run. Narrative, slides and video remain (steps 5–6).
 
 ### Decisions adopted (override the original plan)
 
@@ -104,6 +104,10 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **11 Dec** — final handoff prepared: Week-2 bundle committed in [`results/week2/`](results/week2/README.md) (28 runs' scores, manifests and dual logs; tuning and pilot records; training logs; exploratory pass; paths made repo-relative). The 28 checkpoints (2.4 GB) are staged with checksums for the GitHub Release `week2-models`. To-do list for the evaluation owner: [docs/HANDOFF_final.md](docs/HANDOFF_final.md). Verified: `final_eval.sh` runs from the committed bundle alone.
+- **11 Dec** — exploratory evaluation (100 re-splits, `outputs/week2/eval100/`) of all 28 final runs. RQ1 holds on both backbones: NP violation 1.5–4.5% (mean over seeds), naive rank 31–40%. RQ2: **no consistent gain**. The proposed method is −0.048 vs BCE in NP specificity on ResNet-50 (seeds disagree) and +0.040 on ViT-S/16 (both seeds), where weighted BCE (+0.152), `α_eff` without a regulariser (+0.150) and focal (+0.108) gain more. The quantile-gap ablation ranks first among constrained variants on ResNet but not on ViT. Write-up: [docs/week2_results.md](docs/week2_results.md) §5. Decided: no third seed; go to the 500-split evaluation.
+- **11 Dec** — ViT-S/16 tune → pilot → final done (25 runs, 00:20–07:32, all `dirty: false`). Tuning picked `lr` 1e-5 × 8 epochs (val AUROC 0.922 vs 0.919 for 3 epochs at 3e-5). Pilot: 2 of 5 variants converged (default, τ); default selected. Dual lr 0.4 diverged (λ 34).
+- **10 Dec** — ResNet-50 final stage done: 14 runs, seeds 0/1, all `dirty: false`. `final_eval.sh` now also draws Grad-CAM for BCE seed 0. BCE and proposed (seed 0) miss mostly different test melanomas on split v1 (BCE 5, proposed 4, only 1 shared).
 - **10 Dec** — ResNet-50 primal-dual pilot: all 5 variants converged (λ ≈ 3–13, FNR_τ within 0.008 of budget); default selected; val AUROC 0.863 vs BCE 0.880. ResNet-50 final stage (14 runs, seeds 0/1) launched.
 - **10 Dec** — ResNet-50 schedule sweep (Step 2) done on MPS: `lr` 1e-4 × 3 epochs selected (val AUROC 0.880, best epoch 1; fast overfitting fixed). Pilot selection changed to require dual convergence (Step 3); ResNet-50 pilot launched. GPU smoke test: primal-dual adds no visible per-step overhead.
 - **10 Dec** — Week-2 write-up: [docs/week2_results.md](docs/week2_results.md) (protocol change, RQ1 validity and calibration-size results on the Week-1 models, implemented methods; RQ2 pending the Week-2 runs).
@@ -160,7 +164,7 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
 ### Step 2 — Fix overfitting (before anything else)
 
 - [x] Add a small sweep: `lr` ∈ {1e-4, 3e-5, 1e-5} × `epochs` ∈ {3, 8}, with an optional `--epoch-size`. Run `python -m src.training.experiments --stage tune`.
-- [x] Select by validation AUROC (ResNet-50, 10 Dec; `outputs/week2/selection.json`, log `outputs/week2/tune_resnet50.log`). ViT-S/16 still to tune.
+- [x] Select by validation AUROC (ResNet-50 10 Dec, ViT-S/16 11 Dec; `outputs/week2/selection.json`, logs `outputs/week2/tune_resnet50.log`, `outputs/week2/vit_s16_all.log`).
 
   | ResNet-50 BCE, best val AUROC (epoch) | 3 epochs | 8 epochs |
   | --- | --- | --- |
@@ -169,7 +173,15 @@ Needs Python 3.12 and a Kaggle token in `~/.kaggle/access_token` (or run with `-
   | lr 1e-5 | 0.813 (2) | 0.846 (6) |
 
   Every trial peaks after epoch 0; longer training lowers train loss (0.53 → 0.25 at 1e-4) without raising val AUROC. With 60 validation melanomas, gaps < ~0.01 are noise. A 3-epoch ResNet-50 run takes ~8 min.
-- [ ] Re-train the four baselines with the chosen setting; re-run `src.evaluation.evaluate` (100 re-splits).
+
+  | ViT-S/16 BCE, best val AUROC (epoch) | 3 epochs | 8 epochs |
+  | --- | --- | --- |
+  | lr 1e-4 | 0.915 (2) | 0.914 (0) |
+  | lr 3e-5 | 0.919 (0) | 0.912 (1) |
+  | lr 1e-5 | 0.917 (2) | **0.922 (4)** |
+
+  The ViT winner leads by 0.003, which is within noise, but it more than doubled the remaining ViT compute (8-epoch runs, ~19 min each). The rule takes the highest AUROC with no preference for shorter schedules.
+- [x] Re-train the baselines with the chosen setting: done inside the Step 4 final stage (BCE, weighted BCE, focal; both backbones, seeds 0/1). Exploratory 100-split evaluation done. Caveat: weighted BCE uses natural sampling and may be under-trained on ResNet-50's 3-epoch schedule (val AUROC 0.82–0.83).
 - Files: `configs/*.yaml`, `src/training/train.py` (`DEFAULTS`).
 - Done when: val AUROC no longer peaks at epoch 0 and the new baseline table replaces `results/week1/` (keep week 1 for comparison, write to `results/week2/`).
 - Why first: the primal-dual constraint is evaluated on training data; if training melanomas are memorised, the constraint looks satisfied and λ collapses to 0.
@@ -215,7 +227,7 @@ Tasks:
 - [x] `α_eff` from `src.calibration.np_umbrella.alpha_eff(n, α, δ)` with **n = calibration melanoma patients** (split v1 gives 1/85).
 - [x] The toy test trains synthetic scores until the FNR surrogate enters its budget and the multiplier settles.
 - [x] `loss: primal_dual` writes λ, `FNR_τ`, `FPR_τ` and the training cutoff to `primal_dual.csv`.
-- [~] Pilot selection (10 Dec): `src/training/experiments.py` now keeps the best val AUROC **among variants whose dual converged**, judged on the last quarter of `primal_dual.csv`: surrogate FNR within one target of its budget (`FNR_τ − target + ξ ≤ target`) and the multiplier settled (mean λ changes ≤ 10% between the last two quarters). If none converge it falls back to best val AUROC and records `pilot_fallback: true`; diagnostics are stored per trial in `selection.json`. Tests: `tests/test_experiments.py`.
+- [x] Pilot selection (10 Dec): `src/training/experiments.py` now keeps the best val AUROC **among variants whose dual converged**, judged on the last quarter of `primal_dual.csv`: surrogate FNR within one target of its budget (`FNR_τ − target + ξ ≤ target`) and the multiplier settled (mean λ changes ≤ 10% between the last two quarters). If none converge it falls back to best val AUROC and records `pilot_fallback: true`; diagnostics are stored per trial in `selection.json`. Tests: `tests/test_experiments.py`.
 - [x] ResNet-50 pilot (10 Dec, 3 epochs, lr 1e-4; log `outputs/week2/pilot_resnet50.log`): **all 5 variants converged**, λ settles at a positive value (constraint active), surrogate FNR ends within 0.008 of the 1.2% budget. Selected: default settings (no fallback).
 
   | Variant | Best val AUROC (epoch) | Violation (last ¼) | λ end | λ drift |
@@ -227,20 +239,31 @@ Tasks:
   | τ = 0.15 | 0.840 (0) | +0.000 | 3.2 | 1% |
 
   Val AUROC is **0.017 below BCE (0.880)** for the best variant, so the "not worse than BCE" criterion is not met (borderline: 60 validation melanomas). The constraint trades global ranking for the lower tail of melanoma scores; the deciding metric is NP specificity in Step 5. 3 of 5 variants peak at epoch 0 — a lower lr for constrained runs is a possible follow-up if the final results are weak.
-- [~] A single-seed ResNet-50 CPU pilot ran 12 optimizer steps per model and selected checkpoints on 384 validation images containing four melanomas. With all melanoma images and 512 randomly sampled benign images per evaluation split, mean NP specificity over 500 re-splits was 0.54% for primal-dual and 0.56% for BCE. Both reached their best validation AUROC at epoch 0 and the multiplier was still increasing. Complete `python -m src.training.experiments --stage pilot` to tune τ, η, ξ and β and assess convergence over full runs.
-- Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE.
+- [x] ViT-S/16 pilot (11 Dec, 8 epochs, lr 1e-5): **2 of 5 variants converged**. Default selected (no fallback).
+
+  | Variant | Best val AUROC (epoch) | Violation (last ¼) | λ end | λ drift | Converged |
+  | --- | --- | --- | --- | --- | --- |
+  | dual lr 0.4 | 0.894 (5) | +0.217 | 34.1 | 85% | no (diverged) |
+  | **default** | **0.889 (7)** | +0.008 | 3.8 | 7% | yes |
+  | margin ξ = 0.002 | 0.884 (7) | +0.010 | 4.4 | 11% | no (drift) |
+  | β = 0.05 | 0.880 (5) | +0.009 | 4.0 | 12% | no (drift) |
+  | τ = 0.15 | 0.876 (1) | +0.002 | 4.0 | 2% | yes |
+
+  The selected variant is 0.033 below ViT BCE (0.922) on val AUROC.
+- [x] (Superseded) The 7 Dec 12-step CPU pilot was a smoke test only; the full pilots above replace it.
+- Done when: the toy test passes and a pilot run shows λ converging, with val AUROC not worse than BCE. **Status:** λ converges (both backbones). The AUROC condition is not met: −0.017 (ResNet) and −0.033 (ViT). Report this; the deciding metric is NP specificity (Step 5).
 
 ### Step 4 — Main experiments
 
-- [ ] Proposed method vs BCE / weighted BCE / focal, ResNet-50 and ViT-S/16, **≥ 2 training seeds** (`--seed 1`).
-- [~] Nominal-level Lagrangian and `α_eff` without a regularizer provide the matched target comparison. The queue also includes the quantile-gap and CVaR ablations. Run `python -m src.training.experiments --stage final` after selection.
+- [x] Proposed method vs BCE / weighted BCE / focal, ResNet-50 and ViT-S/16, **2 training seeds** (seeds 0, 1): 28 runs in `outputs/week2/runs/`, all with `scores.npz` and `dirty: false` (ResNet 10 Dec 20:51–22:55; ViT 11 Dec, ~19 min per run). A third seed was considered (seed spread ±0.09 in NP specificity) and not run, because of the deadline.
+- [x] Nominal-level Lagrangian and `α_eff` without a regularizer provide the matched target comparison. The queue also includes the quantile-gap and CVaR ablations. Done for both backbones.
 - [ ] Optional if time: partial-AUC and conformal-risk-training baselines.
 - The default queue has 12 schedule trials, 10 constrained pilots and 28 final runs. The Week-1 eight-epoch runs took about 20 minutes each on an M4 Pro; use the selected epoch budgets and target hardware to estimate the total.
 - Done when: every configuration has ≥ 2 seeds with `scores.npz` and a clean (`dirty: false`) manifest.
 
 ### Step 5 — Final evaluation and figures
 
-- [ ] `--splits 500` for every run (the final estimate; label 100-split results as exploratory).
+- [~] `--splits 500` for every run (the final estimate). The 100-split exploratory pass is done (`outputs/week2/eval100/`, not committed). Next: `scripts/final_eval.sh` → `results/week2/`.
 - [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
 - [~] Figure commands for score distributions, guaranteed specificity vs n, λ trajectories and false-negative Grad-CAM are in the [README](README.md#week-2-experiments). Re-run on the final models.
 - [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
