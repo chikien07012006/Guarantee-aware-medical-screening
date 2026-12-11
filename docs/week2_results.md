@@ -14,7 +14,7 @@ gives **no consistent gain** in guaranteed specificity.
 | Primal-dual pilots | Done: ResNet 5/5 converged, ViT 2/5 | §4 |
 | Main comparison: 7 methods × 2 backbones × 2 seeds | Done (28 runs) | §4 |
 | RQ2: specificity at the guaranteed threshold | **Done, 500 re-splits** (checked: §5.6) | §5 |
-| Grad-CAM on false negatives | Exploratory figures only; final figures need the `week2-models` weights | §5.5 |
+| Grad-CAM on false negatives | Done on the final runs (ResNet BCE vs proposed; ViT proposed) | §5.5 |
 
 §2–3 use α = δ = 0.05, split v1 (seed 0) and 500 patient-level calibration/test re-splits (seed 0).
 They come from the Week-1 checkpoints with **one training seed per model**, so they show resampling variability
@@ -233,15 +233,40 @@ Same sawtooth as in Week 1 (§3), now on all 28 runs ([`summary_sweep.png`](../r
    highest validation AUROC (0.921) and the lowest baseline NP specificity (0.223). What sets the cost is the lower
    tail of the melanoma scores, which AUROC does not measure.
 
-### 5.5 Failure cases (Grad-CAM, exploratory)
+### 5.5 Failure cases (Grad-CAM, final runs)
 
-From the exploratory pass (seed 0, split v1, NP threshold); the final figures need the `week2-models` weights and the
-image cache (`docs/HANDOFF_final.md`, tasks 0–2c) and have not been regenerated yet. ResNet BCE misses 5 test
-melanomas and the proposed model 4; only 1 is shared, so the constraint changes *which* lesions fall below the
-threshold rather than removing a common failure mode. Missed lesions include hair-occluded, low-contrast and
-regular-looking brown lesions. The heatmaps on misses are mostly flat: the model finds little evidence for melanoma
-anywhere in these images, so the maps do not show *where* it looks wrongly. ViT BCE seed 0 has no test false
-negatives at its (very low) threshold; seed 1 is the ViT comparison.
+Test melanomas below each run's per-patient NP threshold on split v1 (seed-0 calibration draw), with Grad-CAM for
+the logit. Figures: [`resnet50_bce-seed0_gradcam.png`](../results/week2/figs/resnet50_bce-seed0_gradcam.png),
+[`resnet50_primal_dual-seed0_gradcam.png`](../results/week2/figs/resnet50_primal_dual-seed0_gradcam.png),
+[`vit_s16_primal_dual-seed0_gradcam.png`](../results/week2/figs/vit_s16_primal_dual-seed0_gradcam.png)
+(at most 4 misses per figure, one per patient).
+
+| Run | NP threshold (logit) | Test melanomas missed (of 108) |
+| --- | --- | --- |
+| ResNet-50 BCE, seed 0 / 1 | −2.68 / −4.54 | 5 / 0 |
+| ResNet-50 proposed, seed 0 / 1 | −0.06 / −0.44 | 4 / 3 |
+| ViT-S/16 BCE, seed 0 / 1 | −9.95 / −7.42 | 0 / 0 |
+| ViT-S/16 proposed, seed 0 / 1 | −7.53 / −31.18 | 1 / 0 |
+
+- **The constraint changes which melanomas are missed, not how many.** ResNet BCE and the proposed model share 1 of
+  their 5 and 4 seed-0 misses and none at seed 1. The proposed model's threshold sits much higher on the logit scale
+  (−0.06 vs −2.68), but the misses are comparable in number.
+- **Visible failure modes.** BCE misses are mostly regular-looking, light-brown lesions with low contrast to the skin;
+  the proposed model also misses a dark, well-demarcated lesion, a small dark lesion, a lesion covered by dense hair
+  and a faint lesion on pale skin.
+- **One lesion separates constrained from baseline training.** The hair-occluded melanoma (test row 18887) falls
+  below the NP threshold in 12 of the 28 runs: **11 of the 16 constrained runs** (proposed, CVaR, no regulariser,
+  nominal; both backbones) but only **1 of the 12 baseline runs** (ResNet focal, seed 1). One plausible reading (not
+  tested): the constraint raises most melanoma scores and the threshold with them, while this occluded lesion stays
+  low. A single lesion is anecdotal, but it suggests the constraint reshapes the lower tail rather than lifting it
+  uniformly.
+- **The heatmaps carry little information.** On misses, Grad-CAM is mostly flat or concentrated on an image corner or
+  border, not on the lesion: the model finds little evidence for melanoma anywhere in these images. Read them as
+  "low evidence", not as the model attending to the corner.
+- **ViT thresholds are very low.** Both ViT BCE runs miss no test melanoma because their thresholds (−10 and −7) sit
+  far down the logit scale; ViT proposed seed 1 has a threshold of −31 because one calibration melanoma scores −31.
+  With k = 1 a single calibration outlier sets the threshold, which is the instability in §5.2. No ViT
+  BCE-vs-proposed Grad-CAM pair exists for this reason.
 
 ### 5.6 Checks (11 Dec)
 
@@ -286,7 +311,7 @@ RUNS=results/week2/run_artifacts scripts/final_eval.sh --skip-gradcam   # -> res
 | Score distributions with the four thresholds (proposed, ResNet seed 0) | [`results/week2/figs/resnet50_primal_dual-seed0_scores.png`](../results/week2/figs/resnet50_primal_dual-seed0_scores.png) |
 | λ trajectory and surrogate rates during training | [`results/week2/figs/resnet50_primal_dual-seed0_dual.png`](../results/week2/figs/resnet50_primal_dual-seed0_dual.png) |
 | Per-patient vs image-level calibration (Week-1 models) | [`results/week1_patient/sweep/calibration_size_sweep.png`](../results/week1_patient/sweep/calibration_size_sweep.png) |
-| Grad-CAM pair, ResNet BCE vs proposed (seed 0) | pending: `results/week2/figs/*_gradcam*.png` after HANDOFF tasks 0–2c |
+| Grad-CAM pair, ResNet BCE vs proposed (seed 0) | [`resnet50_bce-seed0_gradcam.png`](../results/week2/figs/resnet50_bce-seed0_gradcam.png), [`resnet50_primal_dual-seed0_gradcam.png`](../results/week2/figs/resnet50_primal_dual-seed0_gradcam.png) |
 
 ## Reproduce §2–3 (CPU only, from the committed scores)
 

@@ -34,7 +34,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 ## Task 0: setup (about 30 min, mostly the download)
 
-- [ ] Clone and set up. You need Python 3.12 and a Kaggle token in `~/.kaggle/access_token`. The data and cache are
+- [x] Clone and set up. You need Python 3.12 and a Kaggle token in `~/.kaggle/access_token`. The data and cache are
       only needed for Grad-CAM (task 2c).
 
   ```bash
@@ -49,7 +49,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 ## Task 1: get the Week-2 weights (only for Grad-CAM)
 
-- [ ] Download the 28 checkpoints from the release `week2-models` and verify them against the committed checksums.
+- [x] (4 checkpoints needed for Grad-CAM, checksums OK) Download the 28 checkpoints from the release `week2-models` and verify them against the committed checksums.
       This puts each one at `results/week2/run_artifacts/<run>/best.pt`. `*.pt` is git-ignored, so they are never
       committed.
 
@@ -83,7 +83,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 - [x] **2b. Check the run count.** The header of `summary/summary.md` must say **28 runs** and **500** re-splits.
 
-- [ ] **2c. Grad-CAM for ViT.** The script draws `*_primal_dual-seed0` and `*_bce-seed0`. ViT BCE seed 0 has **no**
+- [x] **2c. Grad-CAM for ViT.** (Done 11 Dec: ViT BCE seed 1 also has no test false negatives, so only ViT proposed seed 0 has a figure.) The script draws `*_primal_dual-seed0` and `*_bce-seed0`. ViT BCE seed 0 has **no**
       test false negatives at its NP threshold, so no figure is produced for it (this is expected). Draw seed 1 instead
       for a ViT comparison:
 
@@ -135,7 +135,7 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
       numbers the ranking differs between ResNet and ViT.
 - [x] **AUROC vs guaranteed specificity.** Exploratory: ViT BCE had the best AUROC and the worst NP specificity among
       baselines. Does this hold at 500 splits?
-- [ ] **Failure cases (Grad-CAM).**
+- [x] **Failure cases (Grad-CAM).**
   - Which test melanomas does each model miss, and how many are shared? Exploratory, ResNet seed 0: BCE 5, proposed 4,
     1 shared.
   - Describe the visible failure modes: hair occlusion, low contrast, regular-looking lesions.
