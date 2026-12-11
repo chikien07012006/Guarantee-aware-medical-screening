@@ -18,8 +18,12 @@ manifests and logs are relative to the repository root.
 | `selection/tune/<trial>/manifest.json` | 12 schedule trials (BCE, validation only) |
 | `selection/pilot/<trial>/` | 10 primal-dual pilots (validation only): manifest + `primal_dual.csv` |
 | `training_logs/*.log` | Console logs of the tuning, pilot and final stages |
-| `exploratory_100/` | The exploratory 100-re-split evaluation (`summary.md`, `results.md`). Superseded by the 500-split run |
+| `exploratory_100/` | The exploratory 100-re-split evaluation (`summary.md`, `results.md`). Superseded by the 500-split run above |
 | `weights_SHA256SUMS` | Checksums of the 28 checkpoints |
+| `results.md` / `results.json` | **Final evaluation (500 re-splits)**: every run × threshold method, violations with Wilson CIs |
+| `sweep/` | Calibration-size sweep (`sweep.md`, `sweep.json`, figure): specificity and violations vs n |
+| `figs/` | Per run: test score distributions with thresholds, ROC, training curves; λ trajectories for constrained runs |
+| `summary/` | `summary.md`: mean ± sd over seeds, paired Δ vs BCE, RQ1 sweep table; `summary_methods.png`, `summary_sweep.png` |
 
 Run names: `{resnet50,vit_s16}_{bce,wbce,focal,primal_dual,alpha_eff_none,alpha_eff_cvar,nominal}-seed{0,1}`.
 

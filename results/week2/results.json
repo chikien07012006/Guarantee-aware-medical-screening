@@ -1,0 +1,6218 @@
+[
+  {
+    "run": "resnet50_alpha_eff_cvar-seed0",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.858955223880597,
+    "best_epoch": 2,
+    "test_auroc": 0.8605578209953995,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -2.2149176597595215,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.5487766624843162,
+        "specificity": 0.4512233375156838,
+        "biopsies_per_1000": 539.1019184496956
+      },
+      "np_umbrella_image": {
+        "t": -2.0938141345977783,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5219573400250941,
+        "specificity": 0.4780426599749059,
+        "biopsies_per_1000": 512.7554114320054
+      },
+      "naive_rank": {
+        "t": -1.6651654243469238,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.46329987452948557,
+        "specificity": 0.5367001254705144,
+        "biopsies_per_1000": 455.1320569020865
+      },
+      "youden": {
+        "t": 0.5335020422935486,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.23837209302325582,
+        "fnr": 0.21296296296296297,
+        "sensitivity": 0.787037037037037,
+        "fpr": 0.2487452948557089,
+        "specificity": 0.751254705144291,
+        "biopsies_per_1000": 244.36000076056507
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.1511627906976744,
+        "fnr": 0.1388888888888889,
+        "sensitivity": 0.8611111111111112,
+        "fpr": 0.29814930991217065,
+        "specificity": 0.7018506900878294,
+        "biopsies_per_1000": 292.8930400036786
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.032,
+          "ci_test_pfnr": [
+            0.01979134135128301,
+            0.05134530159364255
+          ],
+          "violation_rate_test_fnr": 0.01,
+          "ci_test_fnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.011347058823529411,
+          "mean_test_fnr": 0.008814853330775922,
+          "mean_pool_pfnr": 0.011494152046783624,
+          "mean_specificity": 0.37530749621000437,
+          "sd_specificity": 0.051760295520984594,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.11,
+          "ci_test_pfnr": [
+            0.08549101658817662,
+            0.140456185865928
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.018,
+          "ci_pool_pfnr": [
+            0.009498085051756854,
+            0.03385204721203399
+          ],
+          "mean_test_pfnr": 0.022541176470588235,
+          "mean_test_fnr": 0.017952335944071043,
+          "mean_pool_pfnr": 0.022412280701754383,
+          "mean_specificity": 0.44568202771542986,
+          "sd_specificity": 0.05247001236940979,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.408,
+          "ci_test_pfnr": [
+            0.3657816336552564,
+            0.4516212961544298
+          ],
+          "violation_rate_test_fnr": 0.29,
+          "ci_test_fnr": [
+            0.2519467539894188,
+            0.3312555857935606
+          ],
+          "violation_rate_pool_pfnr": 0.31,
+          "ci_pool_pfnr": [
+            0.27103822626974466,
+            0.3518591287719986
+          ],
+          "mean_test_pfnr": 0.046294117647058826,
+          "mean_test_fnr": 0.038656072879524196,
+          "mean_pool_pfnr": 0.04631286549707602,
+          "mean_specificity": 0.5376253356024454,
+          "sd_specificity": 0.050666590174913234,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.998,
+          "ci_test_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_test_fnr": 0.998,
+          "ci_test_fnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.1774337254901961,
+          "mean_test_fnr": 0.15804267608858452,
+          "mean_pool_pfnr": 0.16144834307992204,
+          "mean_specificity": 0.718818647362406,
+          "sd_specificity": 0.038563457111343,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.1509235294117647,
+          "mean_test_fnr": 0.137963624544269,
+          "mean_pool_pfnr": 0.15058479532163743,
+          "mean_specificity": 0.694859393794629,
+          "sd_specificity": 0.013624488627795514,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_alpha_eff_cvar-seed1",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8472028745163074,
+    "best_epoch": 1,
+    "test_auroc": 0.855184662391375,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -1.5122350454330444,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.6835006273525721,
+        "specificity": 0.3164993726474279,
+        "biopsies_per_1000": 671.4507460999638
+      },
+      "np_umbrella_image": {
+        "t": -1.1710125207901,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.5721455457967378,
+        "specificity": 0.4278544542032622,
+        "biopsies_per_1000": 562.0588163773906
+      },
+      "naive_rank": {
+        "t": -0.29183652997016907,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.08139534883720931,
+        "fnr": 0.08333333333333333,
+        "sensitivity": 0.9166666666666666,
+        "fpr": 0.4016624843161857,
+        "specificity": 0.5983375156838143,
+        "biopsies_per_1000": 394.5813127035354
+      },
+      "youden": {
+        "t": 1.3519389629364014,
+        "valid": false,
+        "cal_fnr": 0.23931623931623933,
+        "test_patient_fnr": 0.2655038759689922,
+        "fnr": 0.25,
+        "sensitivity": 0.75,
+        "fpr": 0.2104767879548306,
+        "specificity": 0.7895232120451694,
+        "biopsies_per_1000": 206.76615448970892
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.10256410256410256,
+        "test_patient_fnr": 0.11627906976744186,
+        "fnr": 0.1111111111111111,
+        "sensitivity": 0.8888888888888888,
+        "fpr": 0.36213927227101633,
+        "specificity": 0.6378607277289836,
+        "biopsies_per_1000": 355.75488130904466
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.022,
+          "ci_test_pfnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_test_fnr": 0.02,
+          "ci_test_fnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.011347058823529411,
+          "mean_test_fnr": 0.008996290280528865,
+          "mean_pool_pfnr": 0.011476608187134502,
+          "mean_specificity": 0.24248668224881467,
+          "sd_specificity": 0.10193247459720263,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.036,
+          "ci_test_pfnr": [
+            0.022890872735181415,
+            0.05618477326149691
+          ],
+          "violation_rate_test_fnr": 0.044,
+          "ci_test_fnr": [
+            0.029233737680341678,
+            0.06571991441984218
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.02054705882352941,
+          "mean_test_fnr": 0.017225741541835014,
+          "mean_pool_pfnr": 0.020663742690058478,
+          "mean_specificity": 0.36979496291513475,
+          "sd_specificity": 0.08207492728808422,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.348,
+          "ci_test_pfnr": [
+            0.3075495849826609,
+            0.3907682990507337
+          ],
+          "violation_rate_test_fnr": 0.338,
+          "ci_test_fnr": [
+            0.2979123151908617,
+            0.38055806121315106
+          ],
+          "violation_rate_pool_pfnr": 0.284,
+          "ci_pool_pfnr": [
+            0.24623711212056168,
+            0.32505672308478845
+          ],
+          "mean_test_pfnr": 0.04489607843137256,
+          "mean_test_fnr": 0.04323372984602381,
+          "mean_pool_pfnr": 0.04556140350877193,
+          "mean_specificity": 0.5325458880378481,
+          "sd_specificity": 0.04749335323412498,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.994,
+          "ci_test_pfnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_test_fnr": 0.992,
+          "ci_test_fnr": [
+            0.9796126401630988,
+            0.9968847352024922
+          ],
+          "violation_rate_pool_pfnr": 0.998,
+          "ci_pool_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "mean_test_pfnr": 0.23170901960784313,
+          "mean_test_fnr": 0.21252820853217394,
+          "mean_pool_pfnr": 0.2095551656920078,
+          "mean_specificity": 0.7316141375812868,
+          "sd_specificity": 0.0729848715464334,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.996,
+          "ci_test_pfnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "violation_rate_test_fnr": 0.994,
+          "ci_test_fnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.11185686274509805,
+          "mean_test_fnr": 0.1067363893674339,
+          "mean_pool_pfnr": 0.11159844054580897,
+          "mean_specificity": 0.6278614993650711,
+          "sd_specificity": 0.015418780534175046,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_alpha_eff_none-seed0",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8637423991155334,
+    "best_epoch": 1,
+    "test_auroc": 0.8561155258143965,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -3.776806116104126,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7460790464240903,
+        "specificity": 0.2539209535759097,
+        "biopsies_per_1000": 732.9259291412409
+      },
+      "np_umbrella_image": {
+        "t": -3.2228305339813232,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.5679109159347553,
+        "specificity": 0.4320890840652447,
+        "biopsies_per_1000": 557.8988415851237
+      },
+      "naive_rank": {
+        "t": -1.8333230018615723,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.41248431618569636,
+        "specificity": 0.5875156838143036,
+        "biopsies_per_1000": 405.2123593948841
+      },
+      "youden": {
+        "t": 0.5119546055793762,
+        "valid": false,
+        "cal_fnr": 0.1452991452991453,
+        "test_patient_fnr": 0.23449612403100772,
+        "fnr": 0.23148148148148148,
+        "sensitivity": 0.7685185185185185,
+        "fpr": 0.24952948557089083,
+        "specificity": 0.7504705144291092,
+        "biopsies_per_1000": 245.13036646283672
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.1282051282051282,
+        "test_patient_fnr": 0.18410852713178294,
+        "fnr": 0.17592592592592593,
+        "sensitivity": 0.8240740740740741,
+        "fpr": 0.2882685069008783,
+        "specificity": 0.7117314930991216,
+        "biopsies_per_1000": 283.1864321550559
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.018,
+          "ci_test_pfnr": [
+            0.009498085051756854,
+            0.03385204721203399
+          ],
+          "violation_rate_test_fnr": 0.01,
+          "ci_test_fnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.010523529411764706,
+          "mean_test_fnr": 0.008138146886209945,
+          "mean_pool_pfnr": 0.011078947368421051,
+          "mean_specificity": 0.291449059527712,
+          "sd_specificity": 0.07461443181977985,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.05,
+          "ci_test_pfnr": [
+            0.03409350665098192,
+            0.07276865002683111
+          ],
+          "violation_rate_test_fnr": 0.042,
+          "ci_test_fnr": [
+            0.027632099334746148,
+            0.06335205123956134
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.021823529411764707,
+          "mean_test_fnr": 0.01732470542102521,
+          "mean_pool_pfnr": 0.022058479532163743,
+          "mean_specificity": 0.40697456029679724,
+          "sd_specificity": 0.09441950054793208,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.354,
+          "ci_test_pfnr": [
+            0.31334158354314207,
+            0.39688480506788165
+          ],
+          "violation_rate_test_fnr": 0.302,
+          "ci_test_fnr": [
+            0.26339087332996447,
+            0.34362847560827325
+          ],
+          "violation_rate_pool_pfnr": 0.34,
+          "ci_pool_pfnr": [
+            0.29983814768649814,
+            0.382601730243391
+          ],
+          "mean_test_pfnr": 0.046015686274509804,
+          "mean_test_fnr": 0.03950528259902124,
+          "mean_pool_pfnr": 0.04623391812865496,
+          "mean_specificity": 0.5602329330328475,
+          "sd_specificity": 0.057954400194857335,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.956,
+          "ci_test_pfnr": [
+            0.9342800855801577,
+            0.9707662623196583
+          ],
+          "violation_rate_test_fnr": 0.95,
+          "ci_test_fnr": [
+            0.9272313499731688,
+            0.965906493349018
+          ],
+          "violation_rate_pool_pfnr": 0.964,
+          "ci_pool_pfnr": [
+            0.943815226738503,
+            0.9771091272648186
+          ],
+          "mean_test_pfnr": 0.17003019607843137,
+          "mean_test_fnr": 0.16186588303746016,
+          "mean_pool_pfnr": 0.1520027290448343,
+          "mean_specificity": 0.7033634413811646,
+          "sd_specificity": 0.05916154260167044,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.16003725490196075,
+          "mean_test_fnr": 0.15078802015708806,
+          "mean_pool_pfnr": 0.1603313840155945,
+          "mean_specificity": 0.7074193842863438,
+          "sd_specificity": 0.013774776992994626,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_alpha_eff_none-seed1",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8373079049198452,
+    "best_epoch": 1,
+    "test_auroc": 0.8490578093777592,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -2.35984206199646,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.53732747804266,
+        "specificity": 0.46267252195734,
+        "biopsies_per_1000": 527.8545791965297
+      },
+      "np_umbrella_image": {
+        "t": -2.35984206199646,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.53732747804266,
+        "specificity": 0.46267252195734,
+        "biopsies_per_1000": 527.8545791965297
+      },
+      "naive_rank": {
+        "t": -1.336046814918518,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.4402446675031368,
+        "specificity": 0.5597553324968632,
+        "biopsies_per_1000": 432.48330525530025
+      },
+      "youden": {
+        "t": 0.619313657283783,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.23255813953488372,
+        "fnr": 0.21296296296296297,
+        "sensitivity": 0.787037037037037,
+        "fpr": 0.28968005018820575,
+        "specificity": 0.7103199498117942,
+        "biopsies_per_1000": 284.5730904191448
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.10256410256410256,
+        "test_patient_fnr": 0.1511627906976744,
+        "fnr": 0.1388888888888889,
+        "sensitivity": 0.8611111111111112,
+        "fpr": 0.34112296110414053,
+        "specificity": 0.6588770388958595,
+        "biopsies_per_1000": 335.10908048816464
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.02,
+          "ci_test_pfnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_test_fnr": 0.024,
+          "ci_test_fnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.011241176470588237,
+          "mean_test_fnr": 0.00953104540948267,
+          "mean_pool_pfnr": 0.01143567251461988,
+          "mean_specificity": 0.29515000491499294,
+          "sd_specificity": 0.15611442332374534,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.03,
+          "ci_test_pfnr": [
+            0.018263049234083534,
+            0.04890409218496562
+          ],
+          "violation_rate_test_fnr": 0.044,
+          "ci_test_fnr": [
+            0.029233737680341678,
+            0.06571991441984218
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.018423529411764703,
+          "mean_test_fnr": 0.017130500724185774,
+          "mean_pool_pfnr": 0.01858771929824561,
+          "mean_specificity": 0.45234129615798646,
+          "sd_specificity": 0.04006396744723915,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.38,
+          "ci_test_pfnr": [
+            0.3385215907441222,
+            0.42330831770329463
+          ],
+          "violation_rate_test_fnr": 0.368,
+          "ci_test_fnr": [
+            0.32688381653354137,
+            0.41112908275861715
+          ],
+          "violation_rate_pool_pfnr": 0.372,
+          "ci_pool_pfnr": [
+            0.3307600138567004,
+            0.4151918884872109
+          ],
+          "mean_test_pfnr": 0.04622941176470589,
+          "mean_test_fnr": 0.04424153049677448,
+          "mean_pool_pfnr": 0.04624853801169591,
+          "mean_specificity": 0.5389793463991261,
+          "sd_specificity": 0.02931553661461859,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.992,
+          "ci_test_pfnr": [
+            0.9796126401630988,
+            0.9968847352024922
+          ],
+          "violation_rate_test_fnr": 0.992,
+          "ci_test_fnr": [
+            0.9796126401630988,
+            0.9968847352024922
+          ],
+          "violation_rate_pool_pfnr": 0.994,
+          "ci_pool_pfnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "mean_test_pfnr": 0.21456274509803921,
+          "mean_test_fnr": 0.19379483814448314,
+          "mean_pool_pfnr": 0.19387426900584795,
+          "mean_specificity": 0.7045047276015953,
+          "sd_specificity": 0.0732160370809275,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.1393235294117647,
+          "mean_test_fnr": 0.12060469495031777,
+          "mean_pool_pfnr": 0.1388888888888889,
+          "mean_specificity": 0.6486677537825988,
+          "sd_specificity": 0.015406641140268644,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_bce-seed0",
+    "backbone": "resnet50",
+    "loss": "bce",
+    "val_auroc": 0.8802266445550028,
+    "best_epoch": 1,
+    "test_auroc": 0.8734519494400298,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -2.678165912628174,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.4498117942283563,
+        "specificity": 0.5501882057716436,
+        "biopsies_per_1000": 441.8817668230143
+      },
+      "np_umbrella_image": {
+        "t": -2.678165912628174,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.4498117942283563,
+        "specificity": 0.5501882057716436,
+        "biopsies_per_1000": 441.8817668230143
+      },
+      "naive_rank": {
+        "t": -2.462169885635376,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.4215809284818068,
+        "specificity": 0.5784190715181932,
+        "biopsies_per_1000": 414.14860154123517
+      },
+      "youden": {
+        "t": -0.7234869599342346,
+        "valid": false,
+        "cal_fnr": 0.21367521367521367,
+        "test_patient_fnr": 0.26841085271317827,
+        "fnr": 0.25925925925925924,
+        "sensitivity": 0.7407407407407407,
+        "fpr": 0.2131430363864492,
+        "specificity": 0.7868569636135508,
+        "biopsies_per_1000": 209.38539787743252
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.3247863247863248,
+        "test_patient_fnr": 0.3439922480620155,
+        "fnr": 0.3333333333333333,
+        "sensitivity": 0.6666666666666667,
+        "fpr": 0.1342534504391468,
+        "specificity": 0.8657465495608532,
+        "biopsies_per_1000": 131.88660822890523
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.03,
+          "ci_test_pfnr": [
+            0.018263049234083534,
+            0.04890409218496562
+          ],
+          "violation_rate_test_fnr": 0.024,
+          "ci_test_fnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.012776470588235294,
+          "mean_test_fnr": 0.013742245275720573,
+          "mean_pool_pfnr": 0.012312865497076022,
+          "mean_specificity": 0.4513841316398878,
+          "sd_specificity": 0.03785989601674297,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.062,
+          "ci_test_pfnr": [
+            0.04401893261361028,
+            0.08666023321946106
+          ],
+          "violation_rate_test_fnr": 0.062,
+          "ci_test_fnr": [
+            0.04401893261361028,
+            0.08666023321946106
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.017905882352941178,
+          "mean_test_fnr": 0.018462033407733943,
+          "mean_pool_pfnr": 0.017289473684210525,
+          "mean_specificity": 0.4671031857255799,
+          "sd_specificity": 0.03937743416840023,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.364,
+          "ci_test_pfnr": [
+            0.323010706915662,
+            0.4070631893247437
+          ],
+          "violation_rate_test_fnr": 0.334,
+          "ci_test_fnr": [
+            0.2940631065718404,
+            0.37646826678041956
+          ],
+          "violation_rate_pool_pfnr": 0.318,
+          "ci_pool_pfnr": [
+            0.2786995689688668,
+            0.360075792176382
+          ],
+          "mean_test_pfnr": 0.048841176470588235,
+          "mean_test_fnr": 0.04403487571567335,
+          "mean_pool_pfnr": 0.04764619883040935,
+          "mean_specificity": 0.5564047080906399,
+          "sd_specificity": 0.03185078992552557,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.998,
+          "ci_test_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_test_fnr": 0.994,
+          "ci_test_fnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_pool_pfnr": 0.998,
+          "ci_pool_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "mean_test_pfnr": 0.2004478431372549,
+          "mean_test_fnr": 0.18283936946161414,
+          "mean_pool_pfnr": 0.17906374269005848,
+          "mean_specificity": 0.7229962201574602,
+          "sd_specificity": 0.06957370604721407,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.35564117647058824,
+          "mean_test_fnr": 0.33049193192511156,
+          "mean_pool_pfnr": 0.3538011695906432,
+          "mean_specificity": 0.8689142508235286,
+          "sd_specificity": 0.006634704352763135,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_bce-seed1",
+    "backbone": "resnet50",
+    "loss": "bce",
+    "val_auroc": 0.8579325594250967,
+    "best_epoch": 1,
+    "test_auroc": 0.866744214415168,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -4.539028644561768,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.689930991217064,
+        "specificity": 0.310069008782936,
+        "biopsies_per_1000": 677.7677448585914
+      },
+      "np_umbrella_image": {
+        "t": -4.2947235107421875,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6599749058971142,
+        "specificity": 0.34002509410288584,
+        "biopsies_per_1000": 648.3397750318145
+      },
+      "naive_rank": {
+        "t": -3.7275426387786865,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.5859473023839398,
+        "specificity": 0.41405269761606023,
+        "biopsies_per_1000": 575.6172527373715
+      },
+      "youden": {
+        "t": -0.7552576661109924,
+        "valid": false,
+        "cal_fnr": 0.1794871794871795,
+        "test_patient_fnr": 0.2616279069767442,
+        "fnr": 0.24074074074074073,
+        "sensitivity": 0.7592592592592593,
+        "fpr": 0.21235884567126725,
+        "specificity": 0.7876411543287327,
+        "biopsies_per_1000": 208.61503217516088
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.2905982905982906,
+        "test_patient_fnr": 0.39244186046511625,
+        "fnr": 0.37962962962962965,
+        "sensitivity": 0.6203703703703703,
+        "fpr": 0.12578419071518193,
+        "specificity": 0.874215809284818,
+        "biopsies_per_1000": 123.5666586443715
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.026,
+          "ci_test_pfnr": [
+            0.0152562373229252,
+            0.04397190104437119
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.01098235294117647,
+          "mean_test_fnr": 0.008490248548879933,
+          "mean_pool_pfnr": 0.011301169590643272,
+          "mean_specificity": 0.32921546495889675,
+          "sd_specificity": 0.04107291907105021,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.114,
+          "ci_test_pfnr": [
+            0.08903649378821105,
+            0.14484971171764635
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.01,
+          "ci_pool_pfnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "mean_test_pfnr": 0.022705882352941173,
+          "mean_test_fnr": 0.017679743155526863,
+          "mean_pool_pfnr": 0.022769005847953213,
+          "mean_specificity": 0.38455507209255607,
+          "sd_specificity": 0.04634748716237871,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.37,
+          "ci_test_pfnr": [
+            0.328821530528825,
+            0.4131608702892099
+          ],
+          "violation_rate_test_fnr": 0.294,
+          "ci_test_fnr": [
+            0.2557578175953935,
+            0.3353835252393387
+          ],
+          "violation_rate_pool_pfnr": 0.354,
+          "ci_pool_pfnr": [
+            0.31334158354314207,
+            0.39688480506788165
+          ],
+          "mean_test_pfnr": 0.04705882352941177,
+          "mean_test_fnr": 0.038171585578638235,
+          "mean_pool_pfnr": 0.04675730994152047,
+          "mean_specificity": 0.4767468611161171,
+          "sd_specificity": 0.0571849175953626,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.2610078431372549,
+          "mean_test_fnr": 0.23455737972953347,
+          "mean_pool_pfnr": 0.24225828460038987,
+          "mean_specificity": 0.7830348351874348,
+          "sd_specificity": 0.043386683607571114,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.3624627450980392,
+          "mean_test_fnr": 0.33650114829308886,
+          "mean_pool_pfnr": 0.3591617933723196,
+          "mean_specificity": 0.8741761662299409,
+          "sd_specificity": 0.006549623688957091,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_focal-seed0",
+    "backbone": "resnet50",
+    "loss": "focal",
+    "val_auroc": 0.8766224433388613,
+    "best_epoch": 0,
+    "test_auroc": 0.862730319717459,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -0.832719087600708,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.5611668757841907,
+        "specificity": 0.43883312421580933,
+        "biopsies_per_1000": 551.2736965455875
+      },
+      "np_umbrella_image": {
+        "t": -0.832719087600708,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.5611668757841907,
+        "specificity": 0.43883312421580933,
+        "biopsies_per_1000": 551.2736965455875
+      },
+      "naive_rank": {
+        "t": -0.5557148456573486,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.05813953488372093,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.45200752823086576,
+        "specificity": 0.5479924717691342,
+        "biopsies_per_1000": 444.0387907893749
+      },
+      "youden": {
+        "t": -0.009714450687170029,
+        "valid": false,
+        "cal_fnr": 0.19658119658119658,
+        "test_patient_fnr": 0.2441860465116279,
+        "fnr": 0.23148148148148148,
+        "sensitivity": 0.7685185185185185,
+        "fpr": 0.2245922208281054,
+        "specificity": 0.7754077791718946,
+        "biopsies_per_1000": 220.6327371305985
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.20512820512820512,
+        "test_patient_fnr": 0.2441860465116279,
+        "fnr": 0.23148148148148148,
+        "sensitivity": 0.7685185185185185,
+        "fpr": 0.22035759096612295,
+        "specificity": 0.779642409033877,
+        "biopsies_per_1000": 216.4727623383316
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.036,
+          "ci_test_pfnr": [
+            0.022890872735181415,
+            0.05618477326149691
+          ],
+          "violation_rate_test_fnr": 0.012,
+          "ci_test_fnr": [
+            0.0055109199671753584,
+            0.025930707718986326
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.011005882352941176,
+          "mean_test_fnr": 0.009507629369429683,
+          "mean_pool_pfnr": 0.011353801169590642,
+          "mean_specificity": 0.36228982050895403,
+          "sd_specificity": 0.049619006006599714,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.096,
+          "ci_test_pfnr": [
+            0.07317313790557156,
+            0.12498755386739835
+          ],
+          "violation_rate_test_fnr": 0.046,
+          "ci_test_fnr": [
+            0.030844883399787512,
+            0.06807827022627275
+          ],
+          "violation_rate_pool_pfnr": 0.01,
+          "ci_pool_pfnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "mean_test_pfnr": 0.01954705882352941,
+          "mean_test_fnr": 0.017354051934454048,
+          "mean_pool_pfnr": 0.01968713450292398,
+          "mean_specificity": 0.40705725297642115,
+          "sd_specificity": 0.046777287322351244,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.37,
+          "ci_test_pfnr": [
+            0.328821530528825,
+            0.4131608702892099
+          ],
+          "violation_rate_test_fnr": 0.32,
+          "ci_test_fnr": [
+            0.2806170567195024,
+            0.3621278059516228
+          ],
+          "violation_rate_pool_pfnr": 0.404,
+          "ci_pool_pfnr": [
+            0.3618784697205358,
+            0.44758545703739777
+          ],
+          "mean_test_pfnr": 0.04711176470588235,
+          "mean_test_fnr": 0.041404331318295184,
+          "mean_pool_pfnr": 0.04675730994152046,
+          "mean_specificity": 0.50019438443151,
+          "sd_specificity": 0.05598977890813503,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.21884274509803922,
+          "mean_test_fnr": 0.2046159918151817,
+          "mean_pool_pfnr": 0.19831656920077972,
+          "mean_specificity": 0.737758467802023,
+          "sd_specificity": 0.0573286137036378,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.23759607843137254,
+          "mean_test_fnr": 0.22013175700371165,
+          "mean_pool_pfnr": 0.2348927875243665,
+          "mean_specificity": 0.7745368070618877,
+          "sd_specificity": 0.01032081445230248,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_focal-seed1",
+    "backbone": "resnet50",
+    "loss": "focal",
+    "val_auroc": 0.8522001105583196,
+    "best_epoch": 1,
+    "test_auroc": 0.8680439379153306,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -1.556546926498413,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6165307402760352,
+        "specificity": 0.38346925972396484,
+        "biopsies_per_1000": 605.6615151259656
+      },
+      "np_umbrella_image": {
+        "t": -1.556546926498413,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6165307402760352,
+        "specificity": 0.38346925972396484,
+        "biopsies_per_1000": 605.6615151259656
+      },
+      "naive_rank": {
+        "t": -1.1468701362609863,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.47741530740276034,
+        "specificity": 0.5225846925972397,
+        "biopsies_per_1000": 468.9986395429761
+      },
+      "youden": {
+        "t": -0.43953919410705566,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.17248062015503873,
+        "fnr": 0.17592592592592593,
+        "sensitivity": 0.8240740740740741,
+        "fpr": 0.25329360100376414,
+        "specificity": 0.7467063989962359,
+        "biopsies_per_1000": 248.82812183374065
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.3333333333333333,
+        "test_patient_fnr": 0.4273255813953488,
+        "fnr": 0.4074074074074074,
+        "sensitivity": 0.5925925925925926,
+        "fpr": 0.1259410288582183,
+        "specificity": 0.8740589711417817,
+        "biopsies_per_1000": 123.72073178482583
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.022,
+          "ci_test_pfnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.012005882352941179,
+          "mean_test_fnr": 0.010791050545961649,
+          "mean_pool_pfnr": 0.011792397660818712,
+          "mean_specificity": 0.38263367775079415,
+          "sd_specificity": 0.05704194075282755,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.05,
+          "ci_test_pfnr": [
+            0.03409350665098192,
+            0.07276865002683111
+          ],
+          "violation_rate_test_fnr": 0.042,
+          "ci_test_fnr": [
+            0.027632099334746148,
+            0.06335205123956134
+          ],
+          "violation_rate_pool_pfnr": 0.022,
+          "ci_pool_pfnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "mean_test_pfnr": 0.018794117647058822,
+          "mean_test_fnr": 0.01749633433813368,
+          "mean_pool_pfnr": 0.018807017543859644,
+          "mean_specificity": 0.42953537475570286,
+          "sd_specificity": 0.062301702959862953,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.33,
+          "ci_test_pfnr": [
+            0.2902171971743252,
+            0.372375173126182
+          ],
+          "violation_rate_test_fnr": 0.284,
+          "ci_test_fnr": [
+            0.24623711212056168,
+            0.32505672308478845
+          ],
+          "violation_rate_pool_pfnr": 0.318,
+          "ci_pool_pfnr": [
+            0.2786995689688668,
+            0.360075792176382
+          ],
+          "mean_test_pfnr": 0.04732352941176471,
+          "mean_test_fnr": 0.03938460830619485,
+          "mean_pool_pfnr": 0.046994152046783616,
+          "mean_specificity": 0.5289196344050038,
+          "sd_specificity": 0.03117346887868174,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.19180588235294116,
+          "mean_test_fnr": 0.17671829237824108,
+          "mean_pool_pfnr": 0.17519493177387915,
+          "mean_specificity": 0.7385732960836359,
+          "sd_specificity": 0.045219629767803714,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.4007156862745098,
+          "mean_test_fnr": 0.37102353828236223,
+          "mean_pool_pfnr": 0.3986354775828459,
+          "mean_specificity": 0.87330025551801,
+          "sd_specificity": 0.006695975031477497,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_nominal-seed0",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8393642896627971,
+    "best_epoch": 1,
+    "test_auroc": 0.8387921720340165,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": 1.9443180561065674,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5367001254705144,
+        "specificity": 0.4632998745294856,
+        "biopsies_per_1000": 527.2382866347123
+      },
+      "np_umbrella_image": {
+        "t": 1.9443180561065674,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5367001254705144,
+        "specificity": 0.4632998745294856,
+        "biopsies_per_1000": 527.2382866347123
+      },
+      "naive_rank": {
+        "t": 2.9253947734832764,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.10755813953488372,
+        "fnr": 0.10185185185185185,
+        "sensitivity": 0.8981481481481481,
+        "fpr": 0.4294228356336261,
+        "specificity": 0.570577164366374,
+        "biopsies_per_1000": 421.8522585639516
+      },
+      "youden": {
+        "t": 4.220418930053711,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.22674418604651161,
+        "fnr": 0.21296296296296297,
+        "sensitivity": 0.787037037037037,
+        "fpr": 0.28999372647427857,
+        "specificity": 0.7100062735257214,
+        "biopsies_per_1000": 284.8812367000535
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.0,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 1.0,
+        "specificity": 0.0,
+        "biopsies_per_1000": 982.3703435367988
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.022,
+          "ci_test_pfnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_test_fnr": 0.012,
+          "ci_test_fnr": [
+            0.0055109199671753584,
+            0.025930707718986326
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.012029411764705882,
+          "mean_test_fnr": 0.010023093648599065,
+          "mean_pool_pfnr": 0.011783625730994151,
+          "mean_specificity": 0.25719122875758293,
+          "sd_specificity": 0.0864600575674526,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.072,
+          "ci_test_pfnr": [
+            0.05245772605354006,
+            0.09806894740891321
+          ],
+          "violation_rate_test_fnr": 0.058,
+          "ci_test_fnr": [
+            0.040683464783922846,
+            0.08205669799739573
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.02048823529411765,
+          "mean_test_fnr": 0.01838986767928364,
+          "mean_pool_pfnr": 0.019973684210526307,
+          "mean_specificity": 0.3381686527898651,
+          "sd_specificity": 0.10149819239240722,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.398,
+          "ci_test_pfnr": [
+            0.35602922648461244,
+            0.44152619569569185
+          ],
+          "violation_rate_test_fnr": 0.362,
+          "ci_test_fnr": [
+            0.32107531661676714,
+            0.4050290780977621
+          ],
+          "violation_rate_pool_pfnr": 0.338,
+          "ci_pool_pfnr": [
+            0.2979123151908617,
+            0.38055806121315106
+          ],
+          "mean_test_pfnr": 0.047964705882352944,
+          "mean_test_fnr": 0.043461718718152645,
+          "mean_pool_pfnr": 0.04712085769980507,
+          "mean_specificity": 0.5052582875202474,
+          "sd_specificity": 0.044098885667638504,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.24854705882352943,
+          "mean_test_fnr": 0.22594951941985567,
+          "mean_pool_pfnr": 0.225219298245614,
+          "mean_specificity": 0.737551882214861,
+          "sd_specificity": 0.0856482221108824,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.0,
+          "ci_test_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_test_fnr": 0.0,
+          "ci_test_fnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.0,
+          "mean_test_fnr": 0.0,
+          "mean_pool_pfnr": 0.0,
+          "mean_specificity": 0.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_nominal-seed1",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8469817578772803,
+    "best_epoch": 1,
+    "test_auroc": 0.8476636925507691,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": 2.1628687381744385,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.040697674418604654,
+        "fnr": 0.037037037037037035,
+        "sensitivity": 0.962962962962963,
+        "fpr": 0.5156838143036386,
+        "specificity": 0.48431618569636137,
+        "biopsies_per_1000": 506.5924858138323
+      },
+      "np_umbrella_image": {
+        "t": 2.1628687381744385,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.040697674418604654,
+        "fnr": 0.037037037037037035,
+        "sensitivity": 0.962962962962963,
+        "fpr": 0.5156838143036386,
+        "specificity": 0.48431618569636137,
+        "biopsies_per_1000": 506.5924858138323
+      },
+      "naive_rank": {
+        "t": 3.2015292644500732,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.061046511627906974,
+        "fnr": 0.06481481481481481,
+        "sensitivity": 0.9351851851851852,
+        "fpr": 0.4198557089084065,
+        "specificity": 0.5801442910915935,
+        "biopsies_per_1000": 412.45379699623754
+      },
+      "youden": {
+        "t": 4.988446235656738,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.22674418604651161,
+        "fnr": 0.21296296296296297,
+        "sensitivity": 0.787037037037037,
+        "fpr": 0.2636449184441656,
+        "specificity": 0.7363550815558344,
+        "biopsies_per_1000": 258.9969491037263
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.0,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 1.0,
+        "specificity": 0.0,
+        "biopsies_per_1000": 982.3703435367988
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.026,
+          "ci_test_pfnr": [
+            0.0152562373229252,
+            0.04397190104437119
+          ],
+          "violation_rate_test_fnr": 0.014,
+          "ci_test_fnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.01148235294117647,
+          "mean_test_fnr": 0.009445292597544605,
+          "mean_pool_pfnr": 0.011511695906432749,
+          "mean_specificity": 0.27772510693961,
+          "sd_specificity": 0.11963962731055999,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.068,
+          "ci_test_pfnr": [
+            0.04906621332682857,
+            0.09352145708387197
+          ],
+          "violation_rate_test_fnr": 0.048,
+          "ci_test_fnr": [
+            0.03246497509125218,
+            0.07042768006068446
+          ],
+          "violation_rate_pool_pfnr": 0.014,
+          "ci_pool_pfnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "mean_test_pfnr": 0.020399999999999998,
+          "mean_test_fnr": 0.01822525550798605,
+          "mean_pool_pfnr": 0.02013742690058479,
+          "mean_specificity": 0.41799093161732387,
+          "sd_specificity": 0.05573448325461279,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.378,
+          "ci_test_pfnr": [
+            0.33658005483068504,
+            0.4212803520908554
+          ],
+          "violation_rate_test_fnr": 0.366,
+          "ci_test_fnr": [
+            0.3249468744510326,
+            0.40909652331524954
+          ],
+          "violation_rate_pool_pfnr": 0.402,
+          "ci_pool_pfnr": [
+            0.35992798652483676,
+            0.4455664387072203
+          ],
+          "mean_test_pfnr": 0.04664705882352942,
+          "mean_test_fnr": 0.04385720174027436,
+          "mean_pool_pfnr": 0.04639473684210526,
+          "mean_specificity": 0.5282987653111797,
+          "sd_specificity": 0.04923143194118646,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.998,
+          "ci_test_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.22972352941176474,
+          "mean_test_fnr": 0.20345226437999708,
+          "mean_pool_pfnr": 0.20765497076023393,
+          "mean_specificity": 0.7414986667057307,
+          "sd_specificity": 0.045482776252556346,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.0,
+          "ci_test_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_test_fnr": 0.0,
+          "ci_test_fnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.0,
+          "mean_test_fnr": 0.0,
+          "mean_pool_pfnr": 0.0,
+          "mean_specificity": 0.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_primal_dual-seed0",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8631011608623549,
+    "best_epoch": 0,
+    "test_auroc": 0.8434479413541521,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -0.06288786232471466,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.046511627906976744,
+        "fnr": 0.037037037037037035,
+        "sensitivity": 0.962962962962963,
+        "fpr": 0.4802383939774153,
+        "specificity": 0.5197616060225847,
+        "biopsies_per_1000": 471.771956071154
+      },
+      "np_umbrella_image": {
+        "t": -0.06288786232471466,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.046511627906976744,
+        "fnr": 0.037037037037037035,
+        "sensitivity": 0.962962962962963,
+        "fpr": 0.4802383939774153,
+        "specificity": 0.5197616060225847,
+        "biopsies_per_1000": 471.771956071154
+      },
+      "naive_rank": {
+        "t": 0.22993864119052887,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.09011627906976744,
+        "fnr": 0.08333333333333333,
+        "sensitivity": 0.9166666666666666,
+        "fpr": 0.4203262233375157,
+        "specificity": 0.5796737766624843,
+        "biopsies_per_1000": 412.91601641760053
+      },
+      "youden": {
+        "t": 1.3667716979980469,
+        "valid": false,
+        "cal_fnr": 0.20512820512820512,
+        "test_patient_fnr": 0.3624031007751938,
+        "fnr": 0.3425925925925926,
+        "sensitivity": 0.6574074074074074,
+        "fpr": 0.196831869510665,
+        "specificity": 0.803168130489335,
+        "biopsies_per_1000": 193.36179127018235
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.02564102564102564,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.4640840652446675,
+        "specificity": 0.5359159347553325,
+        "biopsies_per_1000": 455.9024226043582
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.042,
+          "ci_test_pfnr": [
+            0.027632099334746148,
+            0.06335205123956134
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.011511764705882353,
+          "mean_test_fnr": 0.009231956922145216,
+          "mean_pool_pfnr": 0.011505847953216375,
+          "mean_specificity": 0.3001070026932947,
+          "sd_specificity": 0.09022205330083877,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.098,
+          "ci_test_pfnr": [
+            0.07492354740061163,
+            0.1272066458982347
+          ],
+          "violation_rate_test_fnr": 0.048,
+          "ci_test_fnr": [
+            0.03246497509125218,
+            0.07042768006068446
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.02105882352941177,
+          "mean_test_fnr": 0.017651669889597328,
+          "mean_pool_pfnr": 0.021035087719298247,
+          "mean_specificity": 0.41742668701793567,
+          "sd_specificity": 0.08885720761467072,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.394,
+          "ci_test_pfnr": [
+            0.3521334205007971,
+            0.4374829986277544
+          ],
+          "violation_rate_test_fnr": 0.388,
+          "ci_test_fnr": [
+            0.34629528411824795,
+            0.4314126304326744
+          ],
+          "violation_rate_pool_pfnr": 0.31,
+          "ci_pool_pfnr": [
+            0.27103822626974466,
+            0.3518591287719986
+          ],
+          "mean_test_pfnr": 0.04691176470588235,
+          "mean_test_fnr": 0.043654235700339016,
+          "mean_pool_pfnr": 0.04661111111111112,
+          "mean_specificity": 0.5324151400603455,
+          "sd_specificity": 0.02838019604697091,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.2252019607843137,
+          "mean_test_fnr": 0.21016854368725746,
+          "mean_pool_pfnr": 0.21055555555555555,
+          "mean_specificity": 0.7471937120025349,
+          "sd_specificity": 0.0362366164589678,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.118,
+          "ci_test_pfnr": [
+            0.09259259259259259,
+            0.14923261596501758
+          ],
+          "violation_rate_test_fnr": 0.118,
+          "ci_test_fnr": [
+            0.09259259259259259,
+            0.14923261596501758
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.03565294117647059,
+          "mean_test_fnr": 0.03584614612888741,
+          "mean_pool_pfnr": 0.03508771929824561,
+          "mean_specificity": 0.5246901398320777,
+          "sd_specificity": 0.016588604593596137,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_primal_dual-seed1",
+    "backbone": "resnet50",
+    "loss": "primal_dual",
+    "val_auroc": 0.8462244333886125,
+    "best_epoch": 0,
+    "test_auroc": 0.852942457827966,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -0.43786779046058655,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5114491844416562,
+        "specificity": 0.4885508155583438,
+        "biopsies_per_1000": 502.4325110215654
+      },
+      "np_umbrella_image": {
+        "t": -0.43786779046058655,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5114491844416562,
+        "specificity": 0.4885508155583438,
+        "biopsies_per_1000": 502.4325110215654
+      },
+      "naive_rank": {
+        "t": 0.18691205978393555,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05128205128205128,
+        "test_patient_fnr": 0.07267441860465117,
+        "fnr": 0.06481481481481481,
+        "sensitivity": 0.9351851851851852,
+        "fpr": 0.4198557089084065,
+        "specificity": 0.5801442910915935,
+        "biopsies_per_1000": 412.45379699623754
+      },
+      "youden": {
+        "t": 1.014407753944397,
+        "valid": false,
+        "cal_fnr": 0.1452991452991453,
+        "test_patient_fnr": 0.23837209302325582,
+        "fnr": 0.2222222222222222,
+        "sensitivity": 0.7777777777777778,
+        "fpr": 0.27587829360100374,
+        "specificity": 0.7241217063989962,
+        "biopsies_per_1000": 271.01465405916395
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.05813953488372093,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.44698870765370136,
+        "specificity": 0.5530112923462986,
+        "biopsies_per_1000": 439.10845029483636
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.022,
+          "ci_test_pfnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_test_fnr": 0.022,
+          "ci_test_fnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.012105882352941176,
+          "mean_test_fnr": 0.009674176077339558,
+          "mean_pool_pfnr": 0.011839181286549707,
+          "mean_specificity": 0.36474751534471117,
+          "sd_specificity": 0.05359893992716401,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.06,
+          "ci_test_pfnr": [
+            0.042348086000950205,
+            0.08436157830624476
+          ],
+          "violation_rate_test_fnr": 0.054,
+          "ci_test_fnr": [
+            0.03737409848513375,
+            0.07742706124443205
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.020947058823529412,
+          "mean_test_fnr": 0.017812092782886597,
+          "mean_pool_pfnr": 0.020769005847953218,
+          "mean_specificity": 0.42681590136620245,
+          "sd_specificity": 0.05482275004362067,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.36,
+          "ci_test_pfnr": [
+            0.31914070629947555,
+            0.4029941868891773
+          ],
+          "violation_rate_test_fnr": 0.318,
+          "ci_test_fnr": [
+            0.2786995689688668,
+            0.360075792176382
+          ],
+          "violation_rate_pool_pfnr": 0.344,
+          "ci_pool_pfnr": [
+            0.3036922516120669,
+            0.3866866293695749
+          ],
+          "mean_test_pfnr": 0.04577058823529411,
+          "mean_test_fnr": 0.04098567574664624,
+          "mean_pool_pfnr": 0.04611208576998049,
+          "mean_specificity": 0.5260591924156349,
+          "sd_specificity": 0.0420312855220937,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.994,
+          "ci_test_pfnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_test_fnr": 0.994,
+          "ci_test_fnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.18735960784313727,
+          "mean_test_fnr": 0.1748711759103119,
+          "mean_pool_pfnr": 0.16674424951267056,
+          "mean_specificity": 0.6887064743788571,
+          "sd_specificity": 0.06783329500721871,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.338,
+          "ci_test_pfnr": [
+            0.2979123151908617,
+            0.38055806121315106
+          ],
+          "violation_rate_test_fnr": 0.224,
+          "ci_test_fnr": [
+            0.18963838082995066,
+            0.262570408599108
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.04568823529411765,
+          "mean_test_fnr": 0.0401893374204827,
+          "mean_pool_pfnr": 0.04532163742690058,
+          "mean_specificity": 0.5456584582820203,
+          "sd_specificity": 0.017620353469738687,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_wbce-seed0",
+    "backbone": "resnet50",
+    "loss": "wbce",
+    "val_auroc": 0.8216196793808734,
+    "best_epoch": 2,
+    "test_auroc": 0.836229030159394,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -0.9074161648750305,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.02564102564102564,
+        "test_patient_fnr": 0.0377906976744186,
+        "fnr": 0.037037037037037035,
+        "sensitivity": 0.962962962962963,
+        "fpr": 0.5617942283563363,
+        "specificity": 0.4382057716436637,
+        "biopsies_per_1000": 551.889989107405
+      },
+      "np_umbrella_image": {
+        "t": -1.1214858293533325,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6168444165621079,
+        "specificity": 0.38315558343789213,
+        "biopsies_per_1000": 605.9696614068741
+      },
+      "naive_rank": {
+        "t": -0.5042157769203186,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05982905982905983,
+        "test_patient_fnr": 0.07267441860465117,
+        "fnr": 0.06481481481481481,
+        "sensitivity": 0.9351851851851852,
+        "fpr": 0.4444792973651192,
+        "specificity": 0.5555207026348807,
+        "biopsies_per_1000": 436.64328004756715
+      },
+      "youden": {
+        "t": -0.04395114630460739,
+        "valid": false,
+        "cal_fnr": 0.15384615384615385,
+        "test_patient_fnr": 0.18992248062015502,
+        "fnr": 0.18518518518518517,
+        "sensitivity": 0.8148148148148149,
+        "fpr": 0.3146173149309912,
+        "specificity": 0.6853826850690088,
+        "biopsies_per_1000": 309.0707197513831
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.17094017094017094,
+        "test_patient_fnr": 0.18992248062015502,
+        "fnr": 0.18518518518518517,
+        "sensitivity": 0.8148148148148149,
+        "fpr": 0.30285445420326224,
+        "specificity": 0.6971455457967377,
+        "biopsies_per_1000": 297.5152342173085
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.02,
+          "ci_test_pfnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_test_fnr": 0.02,
+          "ci_test_fnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.010235294117647058,
+          "mean_test_fnr": 0.011087606818931978,
+          "mean_pool_pfnr": 0.010891812865497074,
+          "mean_specificity": 0.2306248101630181,
+          "sd_specificity": 0.16207132235075747,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.038,
+          "ci_test_pfnr": [
+            0.024459922123289107,
+            0.0585852253992656
+          ],
+          "violation_rate_test_fnr": 0.054,
+          "ci_test_fnr": [
+            0.03737409848513375,
+            0.07742706124443205
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.014152941176470587,
+          "mean_test_fnr": 0.017021796738853644,
+          "mean_pool_pfnr": 0.014175438596491228,
+          "mean_specificity": 0.37141949066551966,
+          "sd_specificity": 0.05360193837193264,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.388,
+          "ci_test_pfnr": [
+            0.34629528411824795,
+            0.4314126304326744
+          ],
+          "violation_rate_test_fnr": 0.364,
+          "ci_test_fnr": [
+            0.323010706915662,
+            0.4070631893247437
+          ],
+          "violation_rate_pool_pfnr": 0.37,
+          "ci_pool_pfnr": [
+            0.328821530528825,
+            0.4131608702892099
+          ],
+          "mean_test_pfnr": 0.046892156862745095,
+          "mean_test_fnr": 0.04494153331077355,
+          "mean_pool_pfnr": 0.04664522417153996,
+          "mean_specificity": 0.49560783967467603,
+          "sd_specificity": 0.04896833547924656,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.996,
+          "ci_test_pfnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "violation_rate_test_fnr": 0.998,
+          "ci_test_fnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.1487090196078431,
+          "mean_test_fnr": 0.1404676491690539,
+          "mean_pool_pfnr": 0.13581384015594541,
+          "mean_specificity": 0.6412621617527813,
+          "sd_specificity": 0.03981565859602916,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.1824047058823529,
+          "mean_test_fnr": 0.17776491164686054,
+          "mean_pool_pfnr": 0.18245614035087718,
+          "mean_specificity": 0.6901623914976176,
+          "sd_specificity": 0.01294390749072315,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "resnet50_wbce-seed1",
+    "backbone": "resnet50",
+    "loss": "wbce",
+    "val_auroc": 0.8333112216694306,
+    "best_epoch": 1,
+    "test_auroc": 0.8328090873181839,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -1.0682141780853271,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.02564102564102564,
+        "test_patient_fnr": 0.05813953488372093,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.5749686323713927,
+        "specificity": 0.42503136762860727,
+        "biopsies_per_1000": 564.8321329055684
+      },
+      "np_umbrella_image": {
+        "t": -1.415082573890686,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.6311166875784191,
+        "specificity": 0.3688833124215809,
+        "biopsies_per_1000": 619.9903171882182
+      },
+      "naive_rank": {
+        "t": -0.49642306566238403,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.05982905982905983,
+        "test_patient_fnr": 0.09593023255813954,
+        "fnr": 0.08333333333333333,
+        "sensitivity": 0.9166666666666666,
+        "fpr": 0.4571831869510665,
+        "specificity": 0.5428168130489335,
+        "biopsies_per_1000": 449.12320442436777
+      },
+      "youden": {
+        "t": 0.2885391116142273,
+        "valid": false,
+        "cal_fnr": 0.20512820512820512,
+        "test_patient_fnr": 0.3265503875968992,
+        "fnr": 0.3055555555555556,
+        "sensitivity": 0.6944444444444444,
+        "fpr": 0.25031367628607276,
+        "specificity": 0.7496863237139273,
+        "biopsies_per_1000": 245.90073216510837
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.13675213675213677,
+        "test_patient_fnr": 0.1686046511627907,
+        "fnr": 0.1574074074074074,
+        "sensitivity": 0.8425925925925926,
+        "fpr": 0.3372020075282309,
+        "specificity": 0.6627979924717691,
+        "biopsies_per_1000": 331.2572519768064
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.026,
+          "ci_test_pfnr": [
+            0.0152562373229252,
+            0.04397190104437119
+          ],
+          "violation_rate_test_fnr": 0.02,
+          "ci_test_fnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.010666666666666666,
+          "mean_test_fnr": 0.011741732397040483,
+          "mean_pool_pfnr": 0.01112475633528265,
+          "mean_specificity": 0.2827094142697288,
+          "sd_specificity": 0.07537357815235617,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.07,
+          "ci_test_pfnr": [
+            0.05075944317125315,
+            0.09579772876532376
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.01687254901960784,
+          "mean_test_fnr": 0.017234188887859745,
+          "mean_pool_pfnr": 0.01699610136452242,
+          "mean_specificity": 0.33666169890210884,
+          "sd_specificity": 0.06808818941101694,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.392,
+          "ci_test_pfnr": [
+            0.35018663004287004,
+            0.4354602875598051
+          ],
+          "violation_rate_test_fnr": 0.404,
+          "ci_test_fnr": [
+            0.3618784697205358,
+            0.44758545703739777
+          ],
+          "violation_rate_pool_pfnr": 0.332,
+          "ci_pool_pfnr": [
+            0.2921397376306511,
+            0.3744221341957325
+          ],
+          "mean_test_pfnr": 0.04705686274509804,
+          "mean_test_fnr": 0.044617779855509125,
+          "mean_pool_pfnr": 0.04671247563352827,
+          "mean_specificity": 0.4594990482201742,
+          "sd_specificity": 0.054428492219852846,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.18583254901960786,
+          "mean_test_fnr": 0.1709082098630301,
+          "mean_pool_pfnr": 0.16811052631578946,
+          "mean_specificity": 0.6616512078451013,
+          "sd_specificity": 0.05516324697304631,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.16041764705882355,
+          "mean_test_fnr": 0.1472010953936005,
+          "mean_pool_pfnr": 0.1603313840155945,
+          "mean_specificity": 0.6532084866171667,
+          "sd_specificity": 0.013720324280321326,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_alpha_eff_cvar-seed0",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8946821448313985,
+    "best_epoch": 7,
+    "test_auroc": 0.8919515892931827,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -16.627246856689453,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.8154015056461732,
+        "specificity": 0.1845984943538268,
+        "biopsies_per_1000": 801.0262572220543
+      },
+      "np_umbrella_image": {
+        "t": -15.01013469696045,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.7122020075282308,
+        "specificity": 0.2877979924717692,
+        "biopsies_per_1000": 699.6461308031058
+      },
+      "naive_rank": {
+        "t": -13.301942825317383,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6003764115432874,
+        "specificity": 0.39962358845671264,
+        "biopsies_per_1000": 589.7919816591697
+      },
+      "youden": {
+        "t": -8.422680854797363,
+        "valid": false,
+        "cal_fnr": 0.07692307692307693,
+        "test_patient_fnr": 0.09302325581395349,
+        "fnr": 0.08333333333333333,
+        "sensitivity": 0.9166666666666666,
+        "fpr": 0.2765056461731493,
+        "specificity": 0.7234943538268507,
+        "biopsies_per_1000": 271.63094662098126
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 1.0,
+        "test_patient_fnr": 1.0,
+        "fnr": 1.0,
+        "sensitivity": 0.0,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "biopsies_per_1000": 0.0
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.03,
+          "ci_test_pfnr": [
+            0.018263049234083534,
+            0.04890409218496562
+          ],
+          "violation_rate_test_fnr": 0.022,
+          "ci_test_fnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.012811764705882354,
+          "mean_test_fnr": 0.009807608725528936,
+          "mean_pool_pfnr": 0.012225146198830408,
+          "mean_specificity": 0.14246113531227866,
+          "sd_specificity": 0.15271838957070785,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.116,
+          "ci_test_pfnr": [
+            0.09081324505614743,
+            0.14704246197558635
+          ],
+          "violation_rate_test_fnr": 0.078,
+          "ci_test_fnr": [
+            0.057581071819524224,
+            0.10485410622055823
+          ],
+          "violation_rate_pool_pfnr": 0.02,
+          "ci_pool_pfnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "mean_test_pfnr": 0.02506470588235294,
+          "mean_test_fnr": 0.01940367618202995,
+          "mean_pool_pfnr": 0.024078947368421047,
+          "mean_specificity": 0.3463093559563587,
+          "sd_specificity": 0.14024328076706163,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.398,
+          "ci_test_pfnr": [
+            0.35602922648461244,
+            0.44152619569569185
+          ],
+          "violation_rate_test_fnr": 0.29,
+          "ci_test_fnr": [
+            0.2519467539894188,
+            0.3312555857935606
+          ],
+          "violation_rate_pool_pfnr": 0.314,
+          "ci_pool_pfnr": [
+            0.2748671671994545,
+            0.35596919089404155
+          ],
+          "mean_test_pfnr": 0.04644117647058823,
+          "mean_test_fnr": 0.0378847969953422,
+          "mean_pool_pfnr": 0.04634210526315789,
+          "mean_specificity": 0.5672435261901639,
+          "sd_specificity": 0.10893391735244108,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.986,
+          "ci_test_pfnr": [
+            0.9713865738597492,
+            0.9932022969282127
+          ],
+          "violation_rate_test_fnr": 0.968,
+          "ci_test_fnr": [
+            0.9486546984063574,
+            0.980208658648717
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.14092745098039214,
+          "mean_test_fnr": 0.1255441762577658,
+          "mean_pool_pfnr": 0.12536452241715398,
+          "mean_specificity": 0.7444888563943641,
+          "sd_specificity": 0.03383119557405263,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 1.0,
+          "mean_test_fnr": 1.0,
+          "mean_pool_pfnr": 1.0,
+          "mean_specificity": 1.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_alpha_eff_cvar-seed1",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8911940298507462,
+    "best_epoch": 6,
+    "test_auroc": 0.895423811515405,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -23.018630981445312,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.7311794228356336,
+        "specificity": 0.26882057716436636,
+        "biopsies_per_1000": 718.2889807980798
+      },
+      "np_umbrella_image": {
+        "t": -18.7947998046875,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.539366373902133,
+        "specificity": 0.46063362609786696,
+        "biopsies_per_1000": 529.857530022436
+      },
+      "naive_rank": {
+        "t": -16.882835388183594,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.4640840652446675,
+        "specificity": 0.5359159347553325,
+        "biopsies_per_1000": 455.9024226043582
+      },
+      "youden": {
+        "t": -9.709312438964844,
+        "valid": false,
+        "cal_fnr": 0.1794871794871795,
+        "test_patient_fnr": 0.18604651162790697,
+        "fnr": 0.14814814814814814,
+        "sensitivity": 0.8518518518518519,
+        "fpr": 0.19761606022584693,
+        "specificity": 0.802383939774153,
+        "biopsies_per_1000": 194.13215697245397
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 1.0,
+        "test_patient_fnr": 1.0,
+        "fnr": 1.0,
+        "sensitivity": 0.0,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "biopsies_per_1000": 0.0
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.034,
+          "ci_test_pfnr": [
+            0.02133433944461342,
+            0.053771805026188516
+          ],
+          "violation_rate_test_fnr": 0.02,
+          "ci_test_fnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.012464705882352942,
+          "mean_test_fnr": 0.009568275551922351,
+          "mean_pool_pfnr": 0.012038011695906433,
+          "mean_specificity": 0.22255886341575196,
+          "sd_specificity": 0.17298844145077402,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.116,
+          "ci_test_pfnr": [
+            0.09081324505614743,
+            0.14704246197558635
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.02,
+          "ci_pool_pfnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "mean_test_pfnr": 0.02291176470588235,
+          "mean_test_fnr": 0.01781312784741551,
+          "mean_pool_pfnr": 0.02290643274853801,
+          "mean_specificity": 0.4398968299368778,
+          "sd_specificity": 0.12108607314480622,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.38,
+          "ci_test_pfnr": [
+            0.3385215907441222,
+            0.42330831770329463
+          ],
+          "violation_rate_test_fnr": 0.278,
+          "ci_test_fnr": [
+            0.24053595389789068,
+            0.31884937672983044
+          ],
+          "violation_rate_pool_pfnr": 0.292,
+          "ci_pool_pfnr": [
+            0.25385182596325645,
+            0.33332001534559935
+          ],
+          "mean_test_pfnr": 0.04516470588235293,
+          "mean_test_fnr": 0.03682062302852756,
+          "mean_pool_pfnr": 0.04583040935672514,
+          "mean_specificity": 0.5904112213762207,
+          "sd_specificity": 0.055461272937585814,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 0.998,
+          "ci_test_fnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_pool_pfnr": 0.996,
+          "ci_pool_pfnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "mean_test_pfnr": 0.180578431372549,
+          "mean_test_fnr": 0.15751926798244525,
+          "mean_pool_pfnr": 0.1664756335282651,
+          "mean_specificity": 0.7787697984964806,
+          "sd_specificity": 0.031657608649951326,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 1.0,
+          "mean_test_fnr": 1.0,
+          "mean_pool_pfnr": 1.0,
+          "mean_specificity": 1.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_alpha_eff_none-seed0",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8817302377003869,
+    "best_epoch": 5,
+    "test_auroc": 0.8845918142106975,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -35.74950408935547,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.7681932245922208,
+        "specificity": 0.23180677540777916,
+        "biopsies_per_1000": 754.6502419453013
+      },
+      "np_umbrella_image": {
+        "t": -35.73969650268555,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.5227415307402761,
+        "specificity": 0.4772584692597239,
+        "biopsies_per_1000": 513.5257771342772
+      },
+      "naive_rank": {
+        "t": -35.7357177734375,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.03488372093023256,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.47412170639899626,
+        "specificity": 0.5258782936010038,
+        "biopsies_per_1000": 465.76310359343523
+      },
+      "youden": {
+        "t": -32.31981658935547,
+        "valid": false,
+        "cal_fnr": 0.18803418803418803,
+        "test_patient_fnr": 0.25387596899224807,
+        "fnr": 0.23148148148148148,
+        "sensitivity": 0.7685185185185185,
+        "fpr": 0.1897741530740276,
+        "specificity": 0.8102258469259724,
+        "biopsies_per_1000": 186.42849994973753
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 1.0,
+        "test_patient_fnr": 1.0,
+        "fnr": 1.0,
+        "sensitivity": 0.0,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "biopsies_per_1000": 0.0
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.046,
+          "ci_test_pfnr": [
+            0.030844883399787512,
+            0.06807827022627275
+          ],
+          "violation_rate_test_fnr": 0.018,
+          "ci_test_fnr": [
+            0.009498085051756854,
+            0.03385204721203399
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.01191764705882353,
+          "mean_test_fnr": 0.009151865766371422,
+          "mean_pool_pfnr": 0.011757309941520468,
+          "mean_specificity": 0.2693340607424991,
+          "sd_specificity": 0.08530955952225072,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.12,
+          "ci_test_pfnr": [
+            0.09437448030757052,
+            0.15142022977591602
+          ],
+          "violation_rate_test_fnr": 0.058,
+          "ci_test_fnr": [
+            0.040683464783922846,
+            0.08205669799739573
+          ],
+          "violation_rate_pool_pfnr": 0.016,
+          "ci_pool_pfnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "mean_test_pfnr": 0.02328235294117647,
+          "mean_test_fnr": 0.017905630198859768,
+          "mean_pool_pfnr": 0.02322222222222222,
+          "mean_specificity": 0.3820043746975002,
+          "sd_specificity": 0.11178053691503266,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.378,
+          "ci_test_pfnr": [
+            0.33658005483068504,
+            0.4212803520908554
+          ],
+          "violation_rate_test_fnr": 0.282,
+          "ci_test_fnr": [
+            0.24433577544329282,
+            0.32298855823618094
+          ],
+          "violation_rate_pool_pfnr": 0.304,
+          "ci_pool_pfnr": [
+            0.2653013836201453,
+            0.3456874668439688
+          ],
+          "mean_test_pfnr": 0.045941176470588235,
+          "mean_test_fnr": 0.036010854561140365,
+          "mean_pool_pfnr": 0.04613450292397661,
+          "mean_specificity": 0.5490176734816153,
+          "sd_specificity": 0.07062419029710373,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 0.998,
+          "ci_test_fnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.188478431372549,
+          "mean_test_fnr": 0.16229292994918315,
+          "mean_pool_pfnr": 0.17005653021442493,
+          "mean_specificity": 0.7573037686151849,
+          "sd_specificity": 0.04302901535345301,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 1.0,
+          "mean_test_fnr": 1.0,
+          "mean_pool_pfnr": 1.0,
+          "mean_specificity": 1.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_alpha_eff_none-seed1",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8645771144278607,
+    "best_epoch": 2,
+    "test_auroc": 0.8907840164505786,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -29.631242752075195,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.5228983688833124,
+        "specificity": 0.4771016311166876,
+        "biopsies_per_1000": 513.6798502747314
+      },
+      "np_umbrella_image": {
+        "t": -29.62945556640625,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.5174090338770388,
+        "specificity": 0.48259096612296115,
+        "biopsies_per_1000": 508.2872903588298
+      },
+      "naive_rank": {
+        "t": -29.577312469482422,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.4347553324968632,
+        "specificity": 0.5652446675031368,
+        "biopsies_per_1000": 427.0907453393987
+      },
+      "youden": {
+        "t": -27.2666072845459,
+        "valid": false,
+        "cal_fnr": 0.1623931623931624,
+        "test_patient_fnr": 0.1569767441860465,
+        "fnr": 0.1388888888888889,
+        "sensitivity": 0.8611111111111112,
+        "fpr": 0.236198243412798,
+        "specificity": 0.763801756587202,
+        "biopsies_per_1000": 232.0341495242188
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 1.0,
+        "test_patient_fnr": 1.0,
+        "fnr": 1.0,
+        "sensitivity": 0.0,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "biopsies_per_1000": 0.0
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.034,
+          "ci_test_pfnr": [
+            0.02133433944461342,
+            0.053771805026188516
+          ],
+          "violation_rate_test_fnr": 0.022,
+          "ci_test_fnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.011323529411764705,
+          "mean_test_fnr": 0.008774610609952868,
+          "mean_pool_pfnr": 0.01147953216374269,
+          "mean_specificity": 0.4866781657105449,
+          "sd_specificity": 0.037436159777475365,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.114,
+          "ci_test_pfnr": [
+            0.08903649378821105,
+            0.14484971171764635
+          ],
+          "violation_rate_test_fnr": 0.072,
+          "ci_test_fnr": [
+            0.05245772605354006,
+            0.09806894740891321
+          ],
+          "violation_rate_pool_pfnr": 0.026,
+          "ci_pool_pfnr": [
+            0.0152562373229252,
+            0.04397190104437119
+          ],
+          "mean_test_pfnr": 0.022941176470588232,
+          "mean_test_fnr": 0.017804574582090327,
+          "mean_pool_pfnr": 0.022909356725146195,
+          "mean_specificity": 0.5307991502875762,
+          "sd_specificity": 0.04303476115187158,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.332,
+          "ci_test_pfnr": [
+            0.2921397376306511,
+            0.3744221341957325
+          ],
+          "violation_rate_test_fnr": 0.29,
+          "ci_test_fnr": [
+            0.2519467539894188,
+            0.3312555857935606
+          ],
+          "violation_rate_pool_pfnr": 0.324,
+          "ci_pool_pfnr": [
+            0.2844545847826361,
+            0.3662292809402419
+          ],
+          "mean_test_pfnr": 0.04488823529411765,
+          "mean_test_fnr": 0.03646939957612547,
+          "mean_pool_pfnr": 0.0457280701754386,
+          "mean_specificity": 0.5900596349749974,
+          "sd_specificity": 0.03434047177107208,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.996,
+          "ci_test_pfnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "violation_rate_test_fnr": 0.988,
+          "ci_test_fnr": [
+            0.9740692922810136,
+            0.9944890800328247
+          ],
+          "violation_rate_pool_pfnr": 0.988,
+          "ci_pool_pfnr": [
+            0.9740692922810136,
+            0.9944890800328247
+          ],
+          "mean_test_pfnr": 0.2033627450980392,
+          "mean_test_fnr": 0.18052682202482676,
+          "mean_pool_pfnr": 0.18644054580896685,
+          "mean_specificity": 0.7685102131434166,
+          "sd_specificity": 0.04063537921060412,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 1.0,
+          "mean_test_fnr": 1.0,
+          "mean_pool_pfnr": 1.0,
+          "mean_specificity": 1.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_bce-seed0",
+    "backbone": "vit_s16",
+    "loss": "bce",
+    "val_auroc": 0.9221669430624655,
+    "best_epoch": 4,
+    "test_auroc": 0.9114677726660161,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -9.948175430297852,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.9175031367628608,
+        "specificity": 0.08249686323713923,
+        "biopsies_per_1000": 901.3278716578221
+      },
+      "np_umbrella_image": {
+        "t": -9.849557876586914,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.8994667503136763,
+        "specificity": 0.10053324968632371,
+        "biopsies_per_1000": 883.6094605055742
+      },
+      "naive_rank": {
+        "t": -7.562098503112793,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.04941860465116279,
+        "fnr": 0.046296296296296294,
+        "sensitivity": 0.9537037037037037,
+        "fpr": 0.40809284818067754,
+        "specificity": 0.5919071518193224,
+        "biopsies_per_1000": 400.8983114621629
+      },
+      "youden": {
+        "t": -5.085763454437256,
+        "valid": false,
+        "cal_fnr": 0.1623931623931624,
+        "test_patient_fnr": 0.19864341085271317,
+        "fnr": 0.18518518518518517,
+        "sensitivity": 0.8148148148148149,
+        "fpr": 0.16170012547051443,
+        "specificity": 0.8382998745294856,
+        "biopsies_per_1000": 158.84940780841276
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.6581196581196581,
+        "test_patient_fnr": 0.6327519379844961,
+        "fnr": 0.6018518518518519,
+        "sensitivity": 0.39814814814814814,
+        "fpr": 0.025564617314930992,
+        "specificity": 0.974435382685069,
+        "biopsies_per_1000": 25.113921894055554
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.032,
+          "ci_test_pfnr": [
+            0.01979134135128301,
+            0.05134530159364255
+          ],
+          "violation_rate_test_fnr": 0.028,
+          "ci_test_fnr": [
+            0.01675081930862122,
+            0.04644682058455155
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.011447058823529413,
+          "mean_test_fnr": 0.010413146779823045,
+          "mean_pool_pfnr": 0.011473684210526315,
+          "mean_specificity": 0.162803771732838,
+          "sd_specificity": 0.1273127601700654,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.048,
+          "ci_test_pfnr": [
+            0.03246497509125218,
+            0.07042768006068446
+          ],
+          "violation_rate_test_fnr": 0.048,
+          "ci_test_fnr": [
+            0.03246497509125218,
+            0.07042768006068446
+          ],
+          "violation_rate_pool_pfnr": 0.014,
+          "ci_pool_pfnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "mean_test_pfnr": 0.01744705882352941,
+          "mean_test_fnr": 0.017059988429211657,
+          "mean_pool_pfnr": 0.017704678362573095,
+          "mean_specificity": 0.26283045859097937,
+          "sd_specificity": 0.1374714576300365,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.354,
+          "ci_test_pfnr": [
+            0.31334158354314207,
+            0.39688480506788165
+          ],
+          "violation_rate_test_fnr": 0.336,
+          "ci_test_fnr": [
+            0.29598730030060416,
+            0.3785135745775322
+          ],
+          "violation_rate_pool_pfnr": 0.308,
+          "ci_pool_pfnr": [
+            0.26912506489055776,
+            0.3498027886253091
+          ],
+          "mean_test_pfnr": 0.045752941176470587,
+          "mean_test_fnr": 0.04233380736873973,
+          "mean_pool_pfnr": 0.046152046783625736,
+          "mean_specificity": 0.515145535223218,
+          "sd_specificity": 0.10694324825424405,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.19411764705882353,
+          "mean_test_fnr": 0.17565849351928223,
+          "mean_pool_pfnr": 0.17306042884990253,
+          "mean_specificity": 0.8142927106217255,
+          "sd_specificity": 0.03880686182971397,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.6635192156862745,
+          "mean_test_fnr": 0.6318149012761772,
+          "mean_pool_pfnr": 0.6626705653021443,
+          "mean_specificity": 0.9747258232654608,
+          "sd_specificity": 0.0018399497552129026,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_bce-seed1",
+    "backbone": "vit_s16",
+    "loss": "bce",
+    "val_auroc": 0.9203537866224434,
+    "best_epoch": 1,
+    "test_auroc": 0.9160567405548585,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -7.417117118835449,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.8146173149309912,
+        "specificity": 0.1853826850690088,
+        "biopsies_per_1000": 800.2558915197825
+      },
+      "np_umbrella_image": {
+        "t": -6.767644882202148,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6814617314930991,
+        "specificity": 0.3185382685069009,
+        "biopsies_per_1000": 669.4477952740575
+      },
+      "naive_rank": {
+        "t": -5.039369583129883,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.43679422835633624,
+        "specificity": 0.5632057716436638,
+        "biopsies_per_1000": 429.093696165305
+      },
+      "youden": {
+        "t": -1.556699275970459,
+        "valid": false,
+        "cal_fnr": 0.18803418803418803,
+        "test_patient_fnr": 0.1744186046511628,
+        "fnr": 0.16666666666666666,
+        "sensitivity": 0.8333333333333334,
+        "fpr": 0.1665621079046424,
+        "specificity": 0.8334378920953576,
+        "biopsies_per_1000": 163.62567516249692
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.41025641025641024,
+        "test_patient_fnr": 0.38759689922480617,
+        "fnr": 0.35185185185185186,
+        "sensitivity": 0.6481481481481481,
+        "fpr": 0.08579046424090339,
+        "specificity": 0.9142095357590966,
+        "biopsies_per_1000": 84.27800782851773
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.024,
+          "ci_test_pfnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.011141176470588234,
+          "mean_test_fnr": 0.009270690356145238,
+          "mean_pool_pfnr": 0.011362573099415204,
+          "mean_specificity": 0.28396351001780684,
+          "sd_specificity": 0.11971414072625358,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.064,
+          "ci_test_pfnr": [
+            0.045695733565557124,
+            0.08895293379339062
+          ],
+          "violation_rate_test_fnr": 0.054,
+          "ci_test_fnr": [
+            0.03737409848513375,
+            0.07742706124443205
+          ],
+          "violation_rate_pool_pfnr": 0.002,
+          "ci_pool_pfnr": [
+            0.000353127309584542,
+            0.011240992747195207
+          ],
+          "mean_test_pfnr": 0.01901764705882353,
+          "mean_test_fnr": 0.017069266125881073,
+          "mean_pool_pfnr": 0.01928947368421052,
+          "mean_specificity": 0.41045000924977787,
+          "sd_specificity": 0.095301182222988,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.39,
+          "ci_test_pfnr": [
+            0.34824058390510465,
+            0.4334368321716941
+          ],
+          "violation_rate_test_fnr": 0.398,
+          "ci_test_fnr": [
+            0.35602922648461244,
+            0.44152619569569185
+          ],
+          "violation_rate_pool_pfnr": 0.322,
+          "ci_pool_pfnr": [
+            0.28253539670832967,
+            0.3641789674886719
+          ],
+          "mean_test_pfnr": 0.04662941176470588,
+          "mean_test_fnr": 0.04285639512857326,
+          "mean_pool_pfnr": 0.04668713450292397,
+          "mean_specificity": 0.602531042354303,
+          "sd_specificity": 0.05939624757682603,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.186921568627451,
+          "mean_test_fnr": 0.169584965771698,
+          "mean_pool_pfnr": 0.17003411306042887,
+          "mean_specificity": 0.8015919162663274,
+          "sd_specificity": 0.04296707856882137,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.42137921568627457,
+          "mean_test_fnr": 0.38499621937000716,
+          "mean_pool_pfnr": 0.41783625730994156,
+          "mean_specificity": 0.9141521009189746,
+          "sd_specificity": 0.004795962821944962,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_focal-seed0",
+    "backbone": "vit_s16",
+    "loss": "focal",
+    "val_auroc": 0.9172636815920397,
+    "best_epoch": 5,
+    "test_auroc": 0.9103176262837492,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -4.546816825866699,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6930677540777918,
+        "specificity": 0.30693224592220825,
+        "biopsies_per_1000": 680.8492076676779
+      },
+      "np_umbrella_image": {
+        "t": -4.546816825866699,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6930677540777918,
+        "specificity": 0.30693224592220825,
+        "biopsies_per_1000": 680.8492076676779
+      },
+      "naive_rank": {
+        "t": -3.57212495803833,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.01744186046511628,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.46455457967377667,
+        "specificity": 0.5354454203262233,
+        "biopsies_per_1000": 456.3646420257212
+      },
+      "youden": {
+        "t": -1.890252947807312,
+        "valid": false,
+        "cal_fnr": 0.1623931623931624,
+        "test_patient_fnr": 0.22965116279069767,
+        "fnr": 0.2037037037037037,
+        "sensitivity": 0.7962962962962963,
+        "fpr": 0.16765997490589712,
+        "specificity": 0.8323400250941029,
+        "biopsies_per_1000": 164.70418714567722
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.6153846153846154,
+        "test_patient_fnr": 0.623062015503876,
+        "fnr": 0.5833333333333334,
+        "sensitivity": 0.41666666666666663,
+        "fpr": 0.02478042659974906,
+        "specificity": 0.9752195734002509,
+        "biopsies_per_1000": 24.343556191783914
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.04,
+          "ci_test_pfnr": [
+            0.026040593951356387,
+            0.06097405509707471
+          ],
+          "violation_rate_test_fnr": 0.032,
+          "ci_test_fnr": [
+            0.01979134135128301,
+            0.05134530159364255
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.011699999999999999,
+          "mean_test_fnr": 0.012239298686631987,
+          "mean_pool_pfnr": 0.011760233918128651,
+          "mean_specificity": 0.34441383286907823,
+          "sd_specificity": 0.07292345853060592,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.076,
+          "ci_test_pfnr": [
+            0.05586871073410857,
+            0.10259696578009747
+          ],
+          "violation_rate_test_fnr": 0.066,
+          "ci_test_fnr": [
+            0.04737823802541255,
+            0.09123993085941157
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.018017647058823527,
+          "mean_test_fnr": 0.017371053143764727,
+          "mean_pool_pfnr": 0.018105263157894732,
+          "mean_specificity": 0.3987626859098212,
+          "sd_specificity": 0.08467265188298409,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.414,
+          "ci_test_pfnr": [
+            0.37164184827781455,
+            0.4576695861095008
+          ],
+          "violation_rate_test_fnr": 0.35,
+          "ci_test_fnr": [
+            0.3094794545296122,
+            0.3928079310296588
+          ],
+          "violation_rate_pool_pfnr": 0.334,
+          "ci_pool_pfnr": [
+            0.2940631065718404,
+            0.37646826678041956
+          ],
+          "mean_test_pfnr": 0.04696470588235294,
+          "mean_test_fnr": 0.04368546359578674,
+          "mean_pool_pfnr": 0.04657894736842105,
+          "mean_specificity": 0.5616494533866214,
+          "sd_specificity": 0.0656376537629632,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.996,
+          "ci_test_pfnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "violation_rate_test_fnr": 0.996,
+          "ci_test_fnr": [
+            0.9855339859585811,
+            0.9989023924587627
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.19513725490196077,
+          "mean_test_fnr": 0.17355155404028763,
+          "mean_pool_pfnr": 0.17632553606237816,
+          "mean_specificity": 0.8018641928233484,
+          "sd_specificity": 0.04139283022714966,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.6360243137254902,
+          "mean_test_fnr": 0.6017628130412234,
+          "mean_pool_pfnr": 0.6342105263157893,
+          "mean_specificity": 0.974551823378087,
+          "sd_specificity": 0.0020113849211611584,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_focal-seed1",
+    "backbone": "vit_s16",
+    "loss": "focal",
+    "val_auroc": 0.9267551133222774,
+    "best_epoch": 6,
+    "test_auroc": 0.9195928597983177,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -4.807692527770996,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7329046424090339,
+        "specificity": 0.26709535759096614,
+        "biopsies_per_1000": 719.9837853430773
+      },
+      "np_umbrella_image": {
+        "t": -4.802449703216553,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7310225846925973,
+        "specificity": 0.2689774153074027,
+        "biopsies_per_1000": 718.1349076576255
+      },
+      "naive_rank": {
+        "t": -3.762946844100952,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.4659661229611041,
+        "specificity": 0.5340338770388959,
+        "biopsies_per_1000": 457.7513002898101
+      },
+      "youden": {
+        "t": -1.8404580354690552,
+        "valid": false,
+        "cal_fnr": 0.20512820512820512,
+        "test_patient_fnr": 0.18023255813953487,
+        "fnr": 0.16666666666666666,
+        "sensitivity": 0.8333333333333334,
+        "fpr": 0.1507214554579674,
+        "specificity": 0.8492785445420326,
+        "biopsies_per_1000": 148.06428797660976
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.6324786324786325,
+        "test_patient_fnr": 0.6560077519379844,
+        "fnr": 0.6203703703703703,
+        "sensitivity": 0.37962962962962965,
+        "fpr": 0.025564617314930992,
+        "specificity": 0.974435382685069,
+        "biopsies_per_1000": 25.113921894055554
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.024,
+          "ci_test_pfnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_test_fnr": 0.01,
+          "ci_test_fnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.011064705882352944,
+          "mean_test_fnr": 0.009230214609564009,
+          "mean_pool_pfnr": 0.011333333333333332,
+          "mean_specificity": 0.3169051349469925,
+          "sd_specificity": 0.0920151015393966,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.102,
+          "ci_test_pfnr": [
+            0.07843397139617729,
+            0.1316352249544218
+          ],
+          "violation_rate_test_fnr": 0.082,
+          "ci_test_fnr": [
+            0.06101875732494105,
+            0.10935542376689417
+          ],
+          "violation_rate_pool_pfnr": 0.01,
+          "ci_pool_pfnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "mean_test_pfnr": 0.019117647058823527,
+          "mean_test_fnr": 0.01746001445984016,
+          "mean_pool_pfnr": 0.019441520467836256,
+          "mean_specificity": 0.4108264056463087,
+          "sd_specificity": 0.10091591140913887,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.404,
+          "ci_test_pfnr": [
+            0.3618784697205358,
+            0.44758545703739777
+          ],
+          "violation_rate_test_fnr": 0.36,
+          "ci_test_fnr": [
+            0.31914070629947555,
+            0.4029941868891773
+          ],
+          "violation_rate_pool_pfnr": 0.326,
+          "ci_pool_pfnr": [
+            0.2863746168691645,
+            0.36827875037958996
+          ],
+          "mean_test_pfnr": 0.047076470588235296,
+          "mean_test_fnr": 0.04217739472544435,
+          "mean_pool_pfnr": 0.046687134502923965,
+          "mean_specificity": 0.5838436756546703,
+          "sd_specificity": 0.06222322787889585,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.19446470588235296,
+          "mean_test_fnr": 0.1814833561390802,
+          "mean_pool_pfnr": 0.1778888888888889,
+          "mean_specificity": 0.8259611590096132,
+          "sd_specificity": 0.03169770836004795,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.6801074509803923,
+          "mean_test_fnr": 0.6303397746964625,
+          "mean_pool_pfnr": 0.6763157894736842,
+          "mean_specificity": 0.9722531217853588,
+          "sd_specificity": 0.0021458396429103422,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_nominal-seed0",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.9097346600331675,
+    "best_epoch": 4,
+    "test_auroc": 0.921533005715879,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": 3.262260675430298,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7299247176913425,
+        "specificity": 0.2700752823086575,
+        "biopsies_per_1000": 717.056395674445
+      },
+      "np_umbrella_image": {
+        "t": 4.181516170501709,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6728356336260979,
+        "specificity": 0.3271643663739021,
+        "biopsies_per_1000": 660.9737725490695
+      },
+      "naive_rank": {
+        "t": 9.135169982910156,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.029069767441860465,
+        "fnr": 0.027777777777777776,
+        "sensitivity": 0.9722222222222222,
+        "fpr": 0.38488080301129235,
+        "specificity": 0.6151191969887077,
+        "biopsies_per_1000": 378.09548667492226
+      },
+      "youden": {
+        "t": 13.7919921875,
+        "valid": false,
+        "cal_fnr": 0.1794871794871795,
+        "test_patient_fnr": 0.2005813953488372,
+        "fnr": 0.17592592592592593,
+        "sensitivity": 0.8240740740740741,
+        "fpr": 0.13613550815558345,
+        "specificity": 0.8638644918444165,
+        "biopsies_per_1000": 133.73548591435718
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.0,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.9148368883312421,
+        "specificity": 0.0851631116687579,
+        "biopsies_per_1000": 898.7086282700984
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.034,
+          "ci_test_pfnr": [
+            0.02133433944461342,
+            0.053771805026188516
+          ],
+          "violation_rate_test_fnr": 0.026,
+          "ci_test_fnr": [
+            0.0152562373229252,
+            0.04397190104437119
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.012747058823529412,
+          "mean_test_fnr": 0.010457479672784114,
+          "mean_pool_pfnr": 0.012149122807017545,
+          "mean_specificity": 0.32219373112169936,
+          "sd_specificity": 0.08931739622441931,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.084,
+          "ci_test_pfnr": [
+            0.06274379952220428,
+            0.11159988309550732
+          ],
+          "violation_rate_test_fnr": 0.074,
+          "ci_test_fnr": [
+            0.05416087387750307,
+            0.10033530111082659
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.021676470588235297,
+          "mean_test_fnr": 0.019066445766414503,
+          "mean_pool_pfnr": 0.020956140350877193,
+          "mean_specificity": 0.4140737482173996,
+          "sd_specificity": 0.10718257840152913,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.382,
+          "ci_test_pfnr": [
+            0.3404638838756496,
+            0.42533552609764363
+          ],
+          "violation_rate_test_fnr": 0.394,
+          "ci_test_fnr": [
+            0.3521334205007971,
+            0.4374829986277544
+          ],
+          "violation_rate_pool_pfnr": 0.362,
+          "ci_pool_pfnr": [
+            0.32107531661676714,
+            0.4050290780977621
+          ],
+          "mean_test_pfnr": 0.04665294117647059,
+          "mean_test_fnr": 0.045287365361294914,
+          "mean_pool_pfnr": 0.04628070175438596,
+          "mean_specificity": 0.6395717725621136,
+          "sd_specificity": 0.09552745123250629,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.994,
+          "ci_test_pfnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_test_fnr": 0.994,
+          "ci_test_fnr": [
+            0.9825094361891064,
+            0.9979574407023611
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.17917058823529414,
+          "mean_test_fnr": 0.16059233940660106,
+          "mean_pool_pfnr": 0.16035380116959064,
+          "mean_specificity": 0.8290140075803126,
+          "sd_specificity": 0.038921309538134545,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.0,
+          "ci_test_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_test_fnr": 0.0,
+          "ci_test_fnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.0,
+          "mean_test_fnr": 0.0,
+          "mean_pool_pfnr": 0.0,
+          "mean_specificity": 0.09237295514766206,
+          "sd_specificity": 0.007044473254604856,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_nominal-seed1",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8986180210060807,
+    "best_epoch": 6,
+    "test_auroc": 0.8877271248663972,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": 11.717147827148438,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6587202007528231,
+        "specificity": 0.3412797992471769,
+        "biopsies_per_1000": 647.10718990818
+      },
+      "np_umbrella_image": {
+        "t": 11.717147827148438,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6587202007528231,
+        "specificity": 0.3412797992471769,
+        "biopsies_per_1000": 647.10718990818
+      },
+      "naive_rank": {
+        "t": 15.599730491638184,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.46816185696361357,
+        "specificity": 0.5318381430363864,
+        "biopsies_per_1000": 459.9083242561707
+      },
+      "youden": {
+        "t": 18.406116485595703,
+        "valid": false,
+        "cal_fnr": 0.28205128205128205,
+        "test_patient_fnr": 0.3682170542635659,
+        "fnr": 0.35185185185185186,
+        "sensitivity": 0.6481481481481481,
+        "fpr": 0.11543287327478043,
+        "specificity": 0.8845671267252195,
+        "biopsies_per_1000": 113.39783137438582
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.0,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.9785131744040151,
+        "specificity": 0.021486825595984915,
+        "biopsies_per_1000": 961.2623232945558
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.014,
+          "ci_test_pfnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "violation_rate_test_fnr": 0.012,
+          "ci_test_fnr": [
+            0.0055109199671753584,
+            0.025930707718986326
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.011958823529411765,
+          "mean_test_fnr": 0.010846939730675992,
+          "mean_pool_pfnr": 0.011766081871345029,
+          "mean_specificity": 0.3412960846635542,
+          "sd_specificity": 0.09257385326461347,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.05,
+          "ci_test_pfnr": [
+            0.03409350665098192,
+            0.07276865002683111
+          ],
+          "violation_rate_test_fnr": 0.044,
+          "ci_test_fnr": [
+            0.029233737680341678,
+            0.06571991441984218
+          ],
+          "violation_rate_pool_pfnr": 0.01,
+          "ci_pool_pfnr": [
+            0.004278690781520357,
+            0.023193435378764938
+          ],
+          "mean_test_pfnr": 0.018588235294117645,
+          "mean_test_fnr": 0.017618660254482846,
+          "mean_pool_pfnr": 0.0185438596491228,
+          "mean_specificity": 0.4212084227075769,
+          "sd_specificity": 0.08770349556744345,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.368,
+          "ci_test_pfnr": [
+            0.32688381653354137,
+            0.41112908275861715
+          ],
+          "violation_rate_test_fnr": 0.34,
+          "ci_test_fnr": [
+            0.29983814768649814,
+            0.382601730243391
+          ],
+          "violation_rate_pool_pfnr": 0.34,
+          "ci_pool_pfnr": [
+            0.29983814768649814,
+            0.382601730243391
+          ],
+          "mean_test_pfnr": 0.048464705882352944,
+          "mean_test_fnr": 0.044613961489430705,
+          "mean_pool_pfnr": 0.04738888888888888,
+          "mean_specificity": 0.5602967555736474,
+          "sd_specificity": 0.045171206936358003,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 0.988,
+          "ci_test_fnr": [
+            0.9740692922810136,
+            0.9944890800328247
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.18465686274509807,
+          "mean_test_fnr": 0.16781662017514737,
+          "mean_pool_pfnr": 0.16525828460038985,
+          "mean_specificity": 0.7567759921748183,
+          "sd_specificity": 0.05685005503865717,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.0,
+          "ci_test_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_test_fnr": 0.0,
+          "ci_test_fnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "violation_rate_pool_pfnr": 0.0,
+          "ci_pool_pfnr": [
+            0.0,
+            0.007624618530903363
+          ],
+          "mean_test_pfnr": 0.0,
+          "mean_test_fnr": 0.0,
+          "mean_pool_pfnr": 0.0,
+          "mean_specificity": 0.02322725124963484,
+          "sd_specificity": 0.0025718949951287267,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_primal_dual-seed0",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8889441680486456,
+    "best_epoch": 7,
+    "test_auroc": 0.8829667967842372,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -7.532741069793701,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.6196675031367629,
+        "specificity": 0.3803324968632371,
+        "biopsies_per_1000": 608.7429779350522
+      },
+      "np_umbrella_image": {
+        "t": -7.429591178894043,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.590495608531995,
+        "specificity": 0.409504391468005,
+        "biopsies_per_1000": 580.085373810547
+      },
+      "naive_rank": {
+        "t": -6.77421760559082,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.03418803418803419,
+        "test_patient_fnr": 0.023255813953488372,
+        "fnr": 0.018518518518518517,
+        "sensitivity": 0.9814814814814815,
+        "fpr": 0.4474592220828105,
+        "specificity": 0.5525407779171895,
+        "biopsies_per_1000": 439.57066971619935
+      },
+      "youden": {
+        "t": -2.2523016929626465,
+        "valid": false,
+        "cal_fnr": 0.10256410256410256,
+        "test_patient_fnr": 0.1434108527131783,
+        "fnr": 0.12962962962962962,
+        "sensitivity": 0.8703703703703703,
+        "fpr": 0.21471141781681305,
+        "specificity": 0.785288582183187,
+        "biopsies_per_1000": 210.9261292819758
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.46153846153846156,
+        "test_patient_fnr": 0.48255813953488375,
+        "fnr": 0.46296296296296297,
+        "sensitivity": 0.537037037037037,
+        "fpr": 0.08155583437892096,
+        "specificity": 0.918444165621079,
+        "biopsies_per_1000": 80.11803303625085
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.032,
+          "ci_test_pfnr": [
+            0.01979134135128301,
+            0.05134530159364255
+          ],
+          "violation_rate_test_fnr": 0.02,
+          "ci_test_fnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "violation_rate_pool_pfnr": 0.006,
+          "ci_pool_pfnr": [
+            0.002042559297638913,
+            0.017490563810893606
+          ],
+          "mean_test_pfnr": 0.01228235294117647,
+          "mean_test_fnr": 0.009432534706739997,
+          "mean_pool_pfnr": 0.011941520467836256,
+          "mean_specificity": 0.2084887665431798,
+          "sd_specificity": 0.19796044606070887,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.118,
+          "ci_test_pfnr": [
+            0.09259259259259259,
+            0.14923261596501758
+          ],
+          "violation_rate_test_fnr": 0.052,
+          "ci_test_fnr": [
+            0.03573001990962654,
+            0.07510163829406287
+          ],
+          "violation_rate_pool_pfnr": 0.014,
+          "ci_pool_pfnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "mean_test_pfnr": 0.02303529411764706,
+          "mean_test_fnr": 0.017869722281585197,
+          "mean_pool_pfnr": 0.02298830409356725,
+          "mean_specificity": 0.4267893768615399,
+          "sd_specificity": 0.07830720527036662,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.388,
+          "ci_test_pfnr": [
+            0.34629528411824795,
+            0.4314126304326744
+          ],
+          "violation_rate_test_fnr": 0.264,
+          "ci_test_fnr": [
+            0.22726719286500013,
+            0.3043316270815863
+          ],
+          "violation_rate_pool_pfnr": 0.298,
+          "ci_pool_pfnr": [
+            0.25957253815100145,
+            0.3395078077354835
+          ],
+          "mean_test_pfnr": 0.04552941176470588,
+          "mean_test_fnr": 0.03624417444684565,
+          "mean_pool_pfnr": 0.04603508771929825,
+          "mean_specificity": 0.5586836753785287,
+          "sd_specificity": 0.06940808225586372,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.14994509803921569,
+          "mean_test_fnr": 0.13048851592309188,
+          "mean_pool_pfnr": 0.14155555555555555,
+          "mean_specificity": 0.7850974234580355,
+          "sd_specificity": 0.013382435736984125,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.49546862745098036,
+          "mean_test_fnr": 0.4643447163963475,
+          "mean_pool_pfnr": 0.492690058479532,
+          "mean_specificity": 0.9192103712846392,
+          "sd_specificity": 0.0048497252402633076,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_primal_dual-seed1",
+    "backbone": "vit_s16",
+    "loss": "primal_dual",
+    "val_auroc": 0.8878662244333886,
+    "best_epoch": 4,
+    "test_auroc": 0.8934502648821971,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -31.176795959472656,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7718005018820577,
+        "specificity": 0.22819949811794227,
+        "biopsies_per_1000": 758.1939241757508
+      },
+      "np_umbrella_image": {
+        "t": -31.170984268188477,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7489021329987453,
+        "specificity": 0.2510978670012547,
+        "biopsies_per_1000": 735.6992456694189
+      },
+      "naive_rank": {
+        "t": -30.25851821899414,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.39193851944792973,
+        "specificity": 0.6080614805520703,
+        "biopsies_per_1000": 385.0287779953671
+      },
+      "youden": {
+        "t": -27.803180694580078,
+        "valid": false,
+        "cal_fnr": 0.07692307692307693,
+        "test_patient_fnr": 0.12790697674418605,
+        "fnr": 0.10185185185185185,
+        "sensitivity": 0.8981481481481481,
+        "fpr": 0.2625470514429109,
+        "specificity": 0.7374529485570891,
+        "biopsies_per_1000": 257.91843712054595
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 1.0,
+        "test_patient_fnr": 1.0,
+        "fnr": 1.0,
+        "sensitivity": 0.0,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "biopsies_per_1000": 0.0
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.024,
+          "ci_test_pfnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.011223529411764707,
+          "mean_test_fnr": 0.010007319171542019,
+          "mean_pool_pfnr": 0.011406432748538009,
+          "mean_specificity": 0.32401858824900354,
+          "sd_specificity": 0.13630365911298623,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.068,
+          "ci_test_pfnr": [
+            0.04906621332682857,
+            0.09352145708387197
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.02,
+          "ci_pool_pfnr": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "mean_test_pfnr": 0.018323529411764707,
+          "mean_test_fnr": 0.017151087624383728,
+          "mean_pool_pfnr": 0.018573099415204672,
+          "mean_specificity": 0.43452935366632256,
+          "sd_specificity": 0.13893597972969168,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.358,
+          "ci_test_pfnr": [
+            0.3172068787655445,
+            0.400958512897232
+          ],
+          "violation_rate_test_fnr": 0.302,
+          "ci_test_fnr": [
+            0.26339087332996447,
+            0.34362847560827325
+          ],
+          "violation_rate_pool_pfnr": 0.348,
+          "ci_pool_pfnr": [
+            0.3075495849826609,
+            0.3907682990507337
+          ],
+          "mean_test_pfnr": 0.046358823529411765,
+          "mean_test_fnr": 0.03862473583965478,
+          "mean_pool_pfnr": 0.046488304093567245,
+          "mean_specificity": 0.6403387721950308,
+          "sd_specificity": 0.047195501609812715,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.952,
+          "ci_test_pfnr": [
+            0.9295723199393156,
+            0.9675350249087478
+          ],
+          "violation_rate_test_fnr": 0.922,
+          "ci_test_fnr": [
+            0.8951458937794419,
+            0.9424189281804758
+          ],
+          "violation_rate_pool_pfnr": 0.998,
+          "ci_pool_pfnr": [
+            0.9887590072528046,
+            0.9996468726904154
+          ],
+          "mean_test_pfnr": 0.12247058823529412,
+          "mean_test_fnr": 0.10065888778468769,
+          "mean_pool_pfnr": 0.10717251461988303,
+          "mean_specificity": 0.7274019741707516,
+          "sd_specificity": 0.027515307784373652,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 1.0,
+          "mean_test_fnr": 1.0,
+          "mean_pool_pfnr": 1.0,
+          "mean_specificity": 1.0,
+          "sd_specificity": 0.0,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_wbce-seed0",
+    "backbone": "vit_s16",
+    "loss": "wbce",
+    "val_auroc": 0.9011553344389165,
+    "best_epoch": 7,
+    "test_auroc": 0.9134079185835773,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -4.739272117614746,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.008547008547008548,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.7038895859473023,
+        "specificity": 0.29611041405269767,
+        "biopsies_per_1000": 691.4802543590265
+      },
+      "np_umbrella_image": {
+        "t": -4.021513938903809,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.5823400250941029,
+        "specificity": 0.4176599749058971,
+        "biopsies_per_1000": 572.0735705069219
+      },
+      "naive_rank": {
+        "t": -2.9426112174987793,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.4413425345043915,
+        "specificity": 0.5586574654956085,
+        "biopsies_per_1000": 433.56181723848056
+      },
+      "youden": {
+        "t": -1.7533884048461914,
+        "valid": false,
+        "cal_fnr": 0.06837606837606838,
+        "test_patient_fnr": 0.06686046511627906,
+        "fnr": 0.06481481481481481,
+        "sensitivity": 0.9351851851851852,
+        "fpr": 0.28858218318695106,
+        "specificity": 0.7114178168130489,
+        "biopsies_per_1000": 283.4945784359645
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.2905982905982906,
+        "test_patient_fnr": 0.30329457364341084,
+        "fnr": 0.28703703703703703,
+        "sensitivity": 0.712962962962963,
+        "fpr": 0.11402132998745294,
+        "specificity": 0.885978670012547,
+        "biopsies_per_1000": 112.01117311029687
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.024,
+          "ci_test_pfnr": [
+            0.013781177149521824,
+            0.04147745969189818
+          ],
+          "violation_rate_test_fnr": 0.016,
+          "ci_test_fnr": [
+            0.008129155320203278,
+            0.03125147541771118
+          ],
+          "violation_rate_pool_pfnr": 0.008,
+          "ci_pool_pfnr": [
+            0.0031152647975077885,
+            0.020387359836901122
+          ],
+          "mean_test_pfnr": 0.012364705882352939,
+          "mean_test_fnr": 0.01039411980639338,
+          "mean_pool_pfnr": 0.011956140350877192,
+          "mean_specificity": 0.37495493572185273,
+          "sd_specificity": 0.10043592235279546,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.06,
+          "ci_test_pfnr": [
+            0.042348086000950205,
+            0.08436157830624476
+          ],
+          "violation_rate_test_fnr": 0.04,
+          "ci_test_fnr": [
+            0.026040593951356387,
+            0.06097405509707471
+          ],
+          "violation_rate_pool_pfnr": 0.014,
+          "ci_pool_pfnr": [
+            0.006797703071787358,
+            0.02861342614025071
+          ],
+          "mean_test_pfnr": 0.019517647058823532,
+          "mean_test_fnr": 0.01754984629639966,
+          "mean_pool_pfnr": 0.01937134502923976,
+          "mean_specificity": 0.46853906798244543,
+          "sd_specificity": 0.07690648218484372,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.348,
+          "ci_test_pfnr": [
+            0.3075495849826609,
+            0.3907682990507337
+          ],
+          "violation_rate_test_fnr": 0.33,
+          "ci_test_fnr": [
+            0.2902171971743252,
+            0.372375173126182
+          ],
+          "violation_rate_pool_pfnr": 0.348,
+          "ci_pool_pfnr": [
+            0.3075495849826609,
+            0.3907682990507337
+          ],
+          "mean_test_pfnr": 0.045135294117647065,
+          "mean_test_fnr": 0.04151611095596902,
+          "mean_pool_pfnr": 0.045871345029239764,
+          "mean_specificity": 0.6278815476482736,
+          "sd_specificity": 0.05967250824784271,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.968,
+          "ci_test_pfnr": [
+            0.9486546984063574,
+            0.980208658648717
+          ],
+          "violation_rate_test_fnr": 0.968,
+          "ci_test_fnr": [
+            0.9486546984063574,
+            0.980208658648717
+          ],
+          "violation_rate_pool_pfnr": 0.956,
+          "ci_pool_pfnr": [
+            0.9342800855801577,
+            0.9707662623196583
+          ],
+          "mean_test_pfnr": 0.17522941176470588,
+          "mean_test_fnr": 0.15666932638383874,
+          "mean_pool_pfnr": 0.15534990253411302,
+          "mean_specificity": 0.7759999952706186,
+          "sd_specificity": 0.05332586237935064,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.3239274509803921,
+          "mean_test_fnr": 0.29170344314645913,
+          "mean_pool_pfnr": 0.32066276803118915,
+          "mean_specificity": 0.8848853204293428,
+          "sd_specificity": 0.005973948962366947,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  },
+  {
+    "run": "vit_s16_wbce-seed1",
+    "backbone": "vit_s16",
+    "loss": "wbce",
+    "val_auroc": 0.9010945273631841,
+    "best_epoch": 4,
+    "test_auroc": 0.907415394535062,
+    "n_cal_pos_images": 117,
+    "n_cal_pos_patients": 85,
+    "n_test_pos_images": 108,
+    "n_test_pos_patients": 86,
+    "alpha_eff": 0.011764705882352941,
+    "alpha_eff_image": 0.017094017094017096,
+    "thresholds": {
+      "np_umbrella": {
+        "t": -3.188396453857422,
+        "k": 1,
+        "n": 85,
+        "valid": true,
+        "alpha_eff": 0.011764705882352941,
+        "violation_bound": 0.012779281874799339,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6391154328732748,
+        "specificity": 0.36088456712672523,
+        "biopsies_per_1000": 627.8480473513889
+      },
+      "np_umbrella_image": {
+        "t": -3.188396453857422,
+        "k": 2,
+        "n": 117,
+        "valid": true,
+        "alpha_eff": 0.017094017094017096,
+        "violation_bound": 0.01771932305632705,
+        "tied": false,
+        "cal_fnr": 0.017094017094017096,
+        "test_patient_fnr": 0.0,
+        "fnr": 0.0,
+        "sensitivity": 1.0,
+        "fpr": 0.6391154328732748,
+        "specificity": 0.36088456712672523,
+        "biopsies_per_1000": 627.8480473513889
+      },
+      "naive_rank": {
+        "t": -1.9798293113708496,
+        "k": 4,
+        "n": 85,
+        "valid": false,
+        "cal_fnr": 0.042735042735042736,
+        "test_patient_fnr": 0.011627906976744186,
+        "fnr": 0.009259259259259259,
+        "sensitivity": 0.9907407407407407,
+        "fpr": 0.467534504391468,
+        "specificity": 0.532465495608532,
+        "biopsies_per_1000": 459.2920316943534
+      },
+      "youden": {
+        "t": -0.2510038912296295,
+        "valid": false,
+        "cal_fnr": 0.15384615384615385,
+        "test_patient_fnr": 0.15406976744186046,
+        "fnr": 0.12962962962962962,
+        "sensitivity": 0.8703703703703703,
+        "fpr": 0.21377038895859474,
+        "specificity": 0.7862296110414053,
+        "biopsies_per_1000": 210.0016904392498
+      },
+      "logit0": {
+        "t": 0.0,
+        "valid": false,
+        "cal_fnr": 0.2222222222222222,
+        "test_patient_fnr": 0.19767441860465115,
+        "fnr": 0.17592592592592593,
+        "sensitivity": 0.8240740740740741,
+        "fpr": 0.18083437892095358,
+        "specificity": 0.8191656210790464,
+        "biopsies_per_1000": 177.64633094384084
+      }
+    },
+    "resplits": {
+      "n_splits": 500,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "frac_cal": 0.5,
+      "seed": 0,
+      "cal_pos_images_min_med_max": [
+        98,
+        114,
+        125
+      ],
+      "cal_pos_patients_min_med_max": [
+        86,
+        86,
+        86
+      ],
+      "methods": {
+        "np_umbrella": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.03,
+          "ci_test_pfnr": [
+            0.018263049234083534,
+            0.04890409218496562
+          ],
+          "violation_rate_test_fnr": 0.022,
+          "ci_test_fnr": [
+            0.01232788016714588,
+            0.03896125514839773
+          ],
+          "violation_rate_pool_pfnr": 0.004,
+          "ci_pool_pfnr": [
+            0.0010976075412372681,
+            0.014466014041418871
+          ],
+          "mean_test_pfnr": 0.010641176470588236,
+          "mean_test_fnr": 0.011306004193110031,
+          "mean_pool_pfnr": 0.011190058479532161,
+          "mean_specificity": 0.37340143017872823,
+          "sd_specificity": 0.05704459743320618,
+          "valid_fraction": 1.0
+        },
+        "np_umbrella_image": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.066,
+          "ci_test_pfnr": [
+            0.04737823802541255,
+            0.09123993085941157
+          ],
+          "violation_rate_test_fnr": 0.056,
+          "ci_test_fnr": [
+            0.03902536261505807,
+            0.07974529864038413
+          ],
+          "violation_rate_pool_pfnr": 0.012,
+          "ci_pool_pfnr": [
+            0.0055109199671753584,
+            0.025930707718986326
+          ],
+          "mean_test_pfnr": 0.01812352941176471,
+          "mean_test_fnr": 0.017114013101149086,
+          "mean_pool_pfnr": 0.01844152046783625,
+          "mean_specificity": 0.41693701069572187,
+          "sd_specificity": 0.07330113078411558,
+          "valid_fraction": 1.0
+        },
+        "naive_rank": {
+          "n": 500,
+          "violation_rate_test_pfnr": 0.332,
+          "ci_test_pfnr": [
+            0.2921397376306511,
+            0.3744221341957325
+          ],
+          "violation_rate_test_fnr": 0.26,
+          "ci_test_fnr": [
+            0.22348508910670623,
+            0.3001747277881274
+          ],
+          "violation_rate_pool_pfnr": 0.294,
+          "ci_pool_pfnr": [
+            0.2557578175953935,
+            0.3353835252393387
+          ],
+          "mean_test_pfnr": 0.046635294117647066,
+          "mean_test_fnr": 0.04054146633376152,
+          "mean_pool_pfnr": 0.046543859649122804,
+          "mean_specificity": 0.5726103632208657,
+          "sd_specificity": 0.05930203090675781,
+          "valid_fraction": 0.0
+        },
+        "youden": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.18763529411764704,
+          "mean_test_fnr": 0.16352658118459498,
+          "mean_pool_pfnr": 0.1738801169590643,
+          "mean_specificity": 0.790589824306767,
+          "sd_specificity": 0.029899764841820813,
+          "valid_fraction": 0.0
+        },
+        "logit0": {
+          "n": 500,
+          "violation_rate_test_pfnr": 1.0,
+          "ci_test_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_test_fnr": 1.0,
+          "ci_test_fnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "violation_rate_pool_pfnr": 1.0,
+          "ci_pool_pfnr": [
+            0.9923753814690964,
+            0.9999999999999999
+          ],
+          "mean_test_pfnr": 0.23185294117647057,
+          "mean_test_fnr": 0.20207833152189592,
+          "mean_pool_pfnr": 0.22953216374269,
+          "mean_specificity": 0.8182715079644208,
+          "sd_specificity": 0.00904300849285529,
+          "valid_fraction": 0.0
+        }
+      }
+    }
+  }
+]

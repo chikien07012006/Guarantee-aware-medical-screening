@@ -66,7 +66,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 ## Task 2: final evaluation, 500 re-splits (minutes, CPU)
 
-- [ ] **2a. Run it.** This writes everything into `results/week2/`, next to `run_artifacts/`.
+- [x] **2a. Run it.** This writes everything into `results/week2/`, next to `run_artifacts/`.
 
   ```bash
   RUNS=results/week2/run_artifacts scripts/final_eval.sh                 # with Grad-CAM (needs tasks 0–1)
@@ -81,7 +81,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
   The script warns if any run was recorded with uncommitted code. There should be no warning.
 
-- [ ] **2b. Check the run count.** The header of `summary/summary.md` must say **28 runs** and **500** re-splits.
+- [x] **2b. Check the run count.** The header of `summary/summary.md` must say **28 runs** and **500** re-splits.
 
 - [ ] **2c. Grad-CAM for ViT.** The script draws `*_primal_dual-seed0` and `*_bce-seed0`. ViT BCE seed 0 has **no**
       test false negatives at its NP threshold, so no figure is produced for it (this is expected). Draw seed 1 instead
@@ -93,7 +93,7 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 ## Task 3: verify the numbers (the C-column "final metric verification")
 
-- [ ] **3a. Every artifact maps to a commit and config.** All 28 manifests must have `dirty: false`. There should be exactly
+- [x] **3a. Every artifact maps to a commit and config.** All 28 manifests must have `dirty: false`. There should be exactly
       2 commit hashes: `ca5be39` (14 ResNet-50 runs, 10 Dec) and `dc2ffeb` (14 ViT-S/16 runs, 11 Dec).
 
   ```bash
@@ -101,22 +101,22 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
   grep -h '"commit"' results/week2/run_artifacts/*/manifest.json | sort | uniq -c
   ```
 
-- [ ] **3b. Leakage and protocol checks.**
+- [x] **3b. Leakage and protocol checks.**
   - `python -m pytest -q` must pass. It includes the patient-overlap and "training never touches other splits" tests.
   - Confirm `n_cal_pos` = 85 and `alpha_eff` = 0.01176 in every manifest.
 
-- [ ] **3c. Recompute one threshold by hand.** Take `resnet50_primal_dual-seed0` on split v1:
+- [x] **3c. Recompute one threshold by hand.** Take `resnet50_primal_dual-seed0` on split v1:
   1. Use `src.evaluation.evaluate.one_positive_per_patient` with seed 0 to take one melanoma per calibration patient.
   2. The threshold is the lowest of those 85 logits (k = 1).
   3. Check the test specificity and missed melanomas against `results.md`. The exploratory pass gave threshold
      ≈ −0.06, 4 of 108 test melanomas missed, specificity 0.520.
 
-- [ ] **3d. Compare with the exploratory pass.**
+- [x] **3d. Compare with the exploratory pass.**
   - 500-split means should be within about ±0.02 of `results/week2/exploratory_100/summary.md`.
   - The per-seed Δ signs should not flip for the large effects.
   - Note any that do flip; they are the fragile claims.
 
-- [ ] **3e. Check both violation estimates.** For each method, check that the pooled-population FNR violation is
+- [x] **3e. Check both violation estimates.** For each method, check that the pooled-population FNR violation is
       ≤ the test-FNR violation. Pooled is optimistic and test-FNR is noisy (see the docstring in
       `src/evaluation/evaluate.py`). The report must state both and why.
 
@@ -124,16 +124,16 @@ per patient** (one random melanoma per calibration patient: n = 85, k = 1, `α_e
 
 Write the findings straight into `docs/week2_results.md` (task 5). Answer these questions:
 
-- [ ] **Guarantee cost (RQ1).**
+- [x] **Guarantee cost (RQ1).**
   - What is the NP specificity, and unnecessary biopsies per 1,000, for each method?
   - How does it change with n (sweep)? Is there the same k = 1 sawtooth as in Week 1?
   - What would k = 2 (n ≥ 93) buy?
-- [ ] **RQ2 verdict.** Does the proposed method beat BCE on either backbone once the 500-split and per-seed numbers are
+- [x] **RQ2 verdict.** Does the proposed method beat BCE on either backbone once the 500-split and per-seed numbers are
       in? Use the paired Δ table, counting seeds with Δ > 0. Say plainly if there is no gain: `plan.md` → "Risks" asks
       for negative results to be reported.
-- [ ] **Ablation.** Rank quantile gap vs CVaR vs no regulariser vs nominal target on each backbone. On the exploratory
+- [x] **Ablation.** Rank quantile gap vs CVaR vs no regulariser vs nominal target on each backbone. On the exploratory
       numbers the ranking differs between ResNet and ViT.
-- [ ] **AUROC vs guaranteed specificity.** Exploratory: ViT BCE had the best AUROC and the worst NP specificity among
+- [x] **AUROC vs guaranteed specificity.** Exploratory: ViT BCE had the best AUROC and the worst NP specificity among
       baselines. Does this hold at 500 splits?
 - [ ] **Failure cases (Grad-CAM).**
   - Which test melanomas does each model miss, and how many are shared? Exploratory, ResNet seed 0: BCE 5, proposed 4,
@@ -141,7 +141,7 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
   - Describe the visible failure modes: hair occlusion, low contrast, regular-looking lesions.
   - The heatmaps on misses are mostly flat. Describe them as "little evidence for melanoma", not as "attention to the
     corner".
-- [ ] **Limitations** (already listed in `docs/week2_results.md` §6; confirm and extend):
+- [x] **Limitations** (already listed in `docs/week2_results.md` §6; confirm and extend):
   - 2 seeds.
   - 224 px images without metadata.
   - A single dataset.
@@ -153,15 +153,15 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
 
 ## Task 5: update the documents
 
-- [ ] `docs/week2_results.md`:
+- [x] `docs/week2_results.md`:
   - Replace the exploratory table and reading in §5 with the 500-split numbers. Keep the "exploratory" table out, or
     label it clearly.
   - Update the status block.
   - Add the guarantee-cost and failure-case analysis from task 4.
-- [ ] `plan.md`:
+- [x] `plan.md`:
   - Tick Step 5 in "Handoff: next steps" and the Week-2 items.
   - Add a progress-log entry with the date and headline numbers.
-- [ ] `results/week2/README.md`: add the new outputs (`results.md`, `sweep/`, `figs/`, `summary/`).
+- [x] `results/week2/README.md`: add the new outputs (`results.md`, `sweep/`, `figs/`, `summary/`).
 
 ## Task 6: commit and publish
 
@@ -172,7 +172,7 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
   git commit -m "Final 500-split evaluation of the Week-2 runs" && git push origin main
   ```
 
-- [ ] **Report-ready figures.** List in `docs/week2_results.md` which files go into the report and slides:
+- [x] **Report-ready figures.** List in `docs/week2_results.md` which files go into the report and slides:
   - `summary/summary_methods.png`: RQ2 bar chart.
   - `summary/summary_sweep.png`: RQ1 cost vs n.
   - One `figs/*_scores.png` with the thresholds.

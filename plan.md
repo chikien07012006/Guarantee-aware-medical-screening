@@ -76,7 +76,7 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 - [x] Evaluation (100 re-splits, exploratory) and plots (`outputs/results/`); write-up in [docs/week1_results.md](docs/week1_results.md)
 - [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
 - [x] Fix fast overfitting: schedule sweeps done 10–11 Dec. ResNet-50: `lr` 1e-4, 3 epochs (val AUROC 0.880, best epoch 1). ViT-S/16: `lr` 1e-5, 8 epochs (0.922, best epoch 4). No ResNet trial peaks at epoch 0.
-- [~] Second training seed: done (seeds 0 and 1 for all 28 Week-2 runs). The 500-split evaluation is pending (Step 5).
+- [x] Second training seed: done (seeds 0 and 1 for all 28 Week-2 runs); 500-split evaluation done 11 Dec (`results/week2/`).
 - [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
 
 ### Week-2 items
@@ -103,6 +103,8 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - Runs recorded while the repo has uncommitted changes carry `git.dirty: true` in their manifest; commit before the final runs.
 
 ### Progress log
+
+- **11 Dec** — final evaluation (role C): 500 re-splits on all 28 Week-2 runs → `results/week2/` (`results.md`, `sweep/`, `figs/`, `summary/`). Checks passed: manifests clean, NP thresholds recomputed by hand for all 28 runs, 500 vs 100 splits within ±0.01, no Δ sign flips, pooled ≤ test violations. RQ1: NP violation 1.4–4.6% per run, naive 33–41%; about 600–800 unnecessary biopsies per 1,000. RQ2: **no consistent gain**: proposed −0.058 vs BCE on ResNet-50 (seeds disagree), +0.043 on ViT-S/16, where weighted BCE (+0.151) and α_eff without regulariser (+0.155) gain more. Write-up: `docs/week2_results.md` §5. Final Grad-CAM figures still need the weights.
 
 - **11 Dec** — final handoff prepared: Week-2 bundle committed in [`results/week2/`](results/week2/README.md) (28 runs' scores, manifests and dual logs; tuning and pilot records; training logs; exploratory pass; paths made repo-relative). The 28 checkpoints (2.5 GB) are published as the public GitHub Release [`week2-models`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week2-models) (tag at `7d2b0a2`; public download, checksums and loading verified). To-do list for the evaluation owner: [docs/HANDOFF_final.md](docs/HANDOFF_final.md). Verified: `final_eval.sh` runs from the committed bundle alone.
 - **11 Dec** — exploratory evaluation (100 re-splits, `outputs/week2/eval100/`) of all 28 final runs. RQ1 holds on both backbones: NP violation 1.5–4.5% (mean over seeds), naive rank 31–40%. RQ2: **no consistent gain**. The proposed method is −0.048 vs BCE in NP specificity on ResNet-50 (seeds disagree) and +0.040 on ViT-S/16 (both seeds), where weighted BCE (+0.152), `α_eff` without a regulariser (+0.150) and focal (+0.108) gain more. The quantile-gap ablation ranks first among constrained variants on ResNet but not on ViT. Write-up: [docs/week2_results.md](docs/week2_results.md) §5. Decided: no third seed; go to the 500-split evaluation.
@@ -263,10 +265,10 @@ Tasks:
 
 ### Step 5 — Final evaluation and figures
 
-- [~] `--splits 500` for every run (the final estimate). The 100-split exploratory pass is done (`outputs/week2/eval100/`, not committed). Next: `scripts/final_eval.sh` → `results/week2/`.
-- [~] Calibration-size sweep (`src/evaluation/sweep.py`, done on Week-1 scores → `results/week1_patient/sweep/`; re-run on final models): subsample calibration melanoma **patients** (e.g. n ∈ {59, 70, 85}; 85 is the maximum in split v1) to show how the guarantee cost changes with n (RQ1). The image-level secondary analysis can extend the curve to 117, labelled as assuming independence.
-- [~] Figure commands for score distributions, guaranteed specificity vs n, λ trajectories and false-negative Grad-CAM are in the [README](README.md#week-2-experiments). Re-run on the final models.
-- [ ] Report both violation estimates (test FNR and pooled FNR) and say why (see `src/evaluation/evaluate.py`).
+- [x] `--splits 500` for every run: done 11 Dec → `results/week2/` (checks in `docs/week2_results.md` §5.6). The 100-split pass is kept as `results/week2/exploratory_100/`.
+- [x] Calibration-size sweep (`src/evaluation/sweep.py`): subsample calibration melanoma **patients**, n = 59–85, on the Week-1 scores (`results/week1_patient/sweep/`) and on all 28 Week-2 runs (`results/week2/sweep/`, by method in `results/week2/summary/summary_sweep.png`). The image-level secondary analysis extends to n = 98, labelled as assuming independence.
+- [~] Figures regenerated on the final runs (`results/week2/figs/`, `results/week2/summary/*.png`; list in `docs/week2_results.md` §7). Grad-CAM final figures still need the `week2-models` weights (HANDOFF tasks 0–2c). Commands: [README](README.md#week-2-experiments).
+- [x] Report both violation estimates (test FNR and pooled FNR) and say why: `docs/week2_results.md` §5.1.
 - [x] Final summary across methods and seeds: `src/evaluation/summary.py` (table + `summary_methods.png`, `summary_sweep.png`, paired Δ vs BCE); one command for all of Step 5: `scripts/final_eval.sh`. Checked on Week-1 results (`results/week1_patient/summary/`).
 - Done when: one table answers RQ1 (violation rates, cost vs n) and RQ2 (specificity at the guaranteed threshold, proposed vs baselines).
 

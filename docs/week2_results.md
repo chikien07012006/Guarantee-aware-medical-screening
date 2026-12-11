@@ -2,17 +2,19 @@
 
 Status on **11 Dec 2026**. Week 2 changed the calibration protocol, answered RQ1 on the Week-1 models, and
 implemented and **ran** the proposed method, its ablations and the baselines on both backbones (28 runs, 2 seeds).
-RQ2 has an **exploratory** answer (100 re-splits, §5). The final 500-split evaluation is pending.
+**RQ2 has its final answer** (500 re-splits, §5): the guarantee holds for every method, and the proposed method
+gives **no consistent gain** in guaranteed specificity.
 
 | Part | Status | Where |
 | --- | --- | --- |
 | Per-patient NP calibration (protocol change) | Done | [`results/week1_patient/`](../results/week1_patient/README.md) |
-| RQ1: guarantee validity, 500 re-splits | Done on the 4 Week-1 models (1 training seed each) | §2 |
-| RQ1: cost vs calibration size | Done on the 4 Week-1 models | §3 |
+| RQ1: guarantee validity, 500 re-splits | Done on the Week-1 models (§2) and on all 28 Week-2 runs (§5) | §2, §5 |
+| RQ1: cost vs calibration size | Done on the Week-1 models (§3) and the Week-2 runs (§5.3) | §3, §5.3 |
 | Overfitting fix (validation-only schedule sweep) | Done on both backbones | §4 |
 | Primal-dual pilots | Done: ResNet 5/5 converged, ViT 2/5 | §4 |
 | Main comparison: 7 methods × 2 backbones × 2 seeds | Done (28 runs) | §4 |
-| RQ2: specificity at the guaranteed threshold | **Exploratory** (100 re-splits); 500-split run pending | §5 |
+| RQ2: specificity at the guaranteed threshold | **Done, 500 re-splits** (checked: §5.6) | §5 |
+| Grad-CAM on false negatives | Exploratory figures only; final figures need the `week2-models` weights | §5.5 |
 
 §2–3 use α = δ = 0.05, split v1 (seed 0) and 500 patient-level calibration/test re-splits (seed 0).
 They come from the Week-1 checkpoints with **one training seed per model**, so they show resampling variability
@@ -151,62 +153,118 @@ overall (lower validation AUROC); the question is whether they do better at the 
 | Proposed | primal-dual at `α_eff` + quantile gap |
 | Ablations | `α_eff` + CVaR; `α_eff` without regulariser; nominal-level Lagrangian (target α = 5%, no regulariser) |
 
-## 5. RQ2 (exploratory, 100 re-splits): does the proposed method raise guaranteed specificity?
+## 5. RQ2: does the proposed method raise guaranteed specificity? (final, 500 re-splits)
 
-**Exploratory, not the final estimate.** 100 patient-level re-splits per run, mean ± sd over 2 training seeds.
-Source: `outputs/week2/eval100/summary/summary.md`. The 500-split run will replace these numbers (`results/week2/`).
+500 patient-level calibration/test re-splits (seed 0, the same masks for every run, so methods are paired), 2 training
+seeds per configuration, α = δ = 0.05, per-patient NP threshold (n = 85, k = 1). Source:
+[`results/week2/summary/summary.md`](../results/week2/summary/summary.md) (per-run detail:
+[`results/week2/results.md`](../results/week2/results.md)).
 
-| Backbone | Method | Test AUROC | NP specificity | Δ vs BCE (seed 0 / seed 1) | NP violation (worst seed) | Naive-rank violation |
-| --- | --- | --- | --- | --- | --- | --- |
-| ResNet-50 | BCE | 0.870 | 0.386 ± 0.093 | — | 4.0% (7.0%) | 35.0% |
-| ResNet-50 | weighted BCE | 0.835 | 0.266 ± 0.032 | −0.121 (−0.21 / −0.03) | 2.0% (3.0%) | 40.0% |
-| ResNet-50 | focal | 0.865 | 0.371 ± 0.006 | −0.015 (−0.09 / +0.06) | 1.5% (3.0%) | 31.5% |
-| ResNet-50 | **proposed: α_eff + quantile gap** | 0.848 | 0.339 ± 0.042 | **−0.048 (−0.14 / +0.05)** | 4.0% (6.0%) | 31.0% |
-| ResNet-50 | α_eff + CVaR | 0.858 | 0.305 ± 0.097 | −0.081 (−0.08 / −0.08) | 2.5% (3.0%) | 35.0% |
-| ResNet-50 | α_eff, no regulariser | 0.853 | 0.289 ± 0.001 | −0.097 (−0.16 / −0.03) | 2.0% (2.0%) | 31.5% |
-| ResNet-50 | nominal (α) | 0.843 | 0.265 ± 0.009 | −0.121 (−0.19 / −0.05) | 1.5% (2.0%) | 36.5% |
-| ViT-S/16 | BCE | 0.914 | 0.229 ± 0.093 | — | 2.5% (3.0%) | 36.0% |
-| ViT-S/16 | weighted BCE | 0.910 | 0.381 ± 0.007 | +0.152 (+0.22 / +0.08) | 4.0% (5.0%) | 33.5% |
-| ViT-S/16 | focal | 0.915 | 0.337 ± 0.020 | +0.108 (+0.19 / +0.03) | 3.0% (3.0%) | 38.5% |
-| ViT-S/16 | **proposed: α_eff + quantile gap** | 0.888 | 0.269 ± 0.092 | **+0.040 (+0.04 / +0.04)** | 3.5% (4.0%) | 35.0% |
-| ViT-S/16 | α_eff + CVaR | 0.894 | 0.181 ± 0.062 | −0.048 (−0.03 / −0.07) | 3.0% (3.0%) | 38.5% |
-| ViT-S/16 | α_eff, no regulariser | 0.888 | 0.379 ± 0.154 | +0.150 (+0.11 / +0.19) | 4.5% (5.0%) | 33.0% |
-| ViT-S/16 | nominal (α) | 0.905 | 0.337 ± 0.014 | +0.108 (+0.16 / +0.05) | 2.5% (5.0%) | 36.5% |
+| Backbone | Method | Test AUROC | NP specificity | Unnecessary biopsies / 1,000 | Δ vs BCE (seed 0 / seed 1) | NP violation (worst seed) | Naive-rank violation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ResNet-50 | BCE | 0.870 | 0.390 ± 0.086 | 599 | — | 2.8% (3.0%) | 36.7% |
+| ResNet-50 | weighted BCE | 0.835 | 0.257 ± 0.037 | 730 | −0.134 (−0.22 / −0.05) | 2.3% (2.6%) | 39.0% |
+| ResNet-50 | focal | 0.865 | 0.372 ± 0.014 | 616 | −0.018 (−0.09 / +0.05) | 2.9% (3.6%) | 35.0% |
+| ResNet-50 | **proposed: α_eff + quantile gap** | 0.848 | 0.332 ± 0.046 | 656 | **−0.058 (−0.15 / +0.04)** | 3.2% (4.2%) | 37.7% |
+| ResNet-50 | α_eff + CVaR | 0.858 | 0.309 ± 0.094 | 679 | −0.081 (−0.08 / −0.09) | 2.7% (3.2%) | 37.8% |
+| ResNet-50 | α_eff, no regulariser | 0.853 | 0.293 ± 0.003 | 694 | −0.097 (−0.16 / −0.03) | 1.9% (2.0%) | 36.7% |
+| ResNet-50 | nominal (α) | 0.843 | 0.267 ± 0.015 | 720 | −0.123 (−0.19 / −0.05) | 2.4% (2.6%) | 38.8% |
+| ViT-S/16 | BCE | 0.914 | 0.223 ± 0.086 | 763 | — | 2.8% (3.2%) | 37.2% |
+| ViT-S/16 | weighted BCE | 0.910 | 0.374 ± 0.001 | 615 | +0.151 (+0.21 / +0.09) | 2.7% (3.0%) | 34.0% |
+| ViT-S/16 | focal | 0.915 | 0.331 ± 0.019 | 658 | +0.107 (+0.18 / +0.03) | 3.2% (4.0%) | 40.9% |
+| ViT-S/16 | **proposed: α_eff + quantile gap** | 0.888 | 0.266 ± 0.082 | 721 | **+0.043 (+0.05 / +0.04)** | 2.8% (3.2%) | 37.3% |
+| ViT-S/16 | α_eff + CVaR | 0.894 | 0.183 ± 0.057 | 803 | −0.041 (−0.02 / −0.06) | 3.2% (3.4%) | 38.9% |
+| ViT-S/16 | α_eff, no regulariser | 0.888 | 0.378 ± 0.154 | 611 | +0.155 (+0.11 / +0.20) | 4.0% (4.6%) | 35.5% |
+| ViT-S/16 | nominal (α) | 0.905 | 0.332 ± 0.014 | 656 | +0.108 (+0.16 / +0.06) | 2.4% (3.4%) | 37.5% |
 
-NP specificity is the mean over re-splits at the per-patient NP threshold. NP violation is the share of re-splits
-with patient-weighted test FNR > 5% (target ≤ 5%).
+NP specificity: mean over re-splits at the per-patient NP threshold, then mean ± sd over the 2 training seeds.
+Unnecessary biopsies: benign lesions flagged per 1,000 screened at ISIC's 1.8% prevalence, from that specificity.
+NP violation: share of re-splits with patient-weighted test FNR > 5% (target ≤ 5%). Δ: paired, same seed and
+re-splits.
 
-**Reading (exploratory):**
+### 5.1 Guarantee validity (RQ1 on the Week-2 models)
 
-1. **The guarantee holds for every method on both backbones.** Mean violations are 1.5–4.5%; single seeds reach up
-   to 7% (ResNet BCE), within the noise of 100 re-splits. The naive "95% of calibration melanomas" threshold fails
-   31–40% of the time.
-2. **No consistent gain from the proposed method.** It is below BCE on ResNet-50 (−0.048; seeds disagree) and above
-   BCE on ViT-S/16 (+0.040, both seeds). On ViT three simpler options gain about three times as much.
-3. **The quantile-gap regulariser does not replicate.** It is the best constrained variant on ResNet (quantile gap >
-   CVaR > none > nominal at every calibration size n = 59–85) but not on ViT (none > nominal > quantile gap > CVaR).
-4. **Seed variance is as large as the effects.** The sd over 2 seeds reaches 0.09–0.15 for several methods, so most
-   differences are not established. A third seed was not run (deadline).
-5. **Better AUROC does not mean a cheaper guarantee.** ViT BCE has the highest test AUROC (0.914) and the lowest
-   baseline NP specificity (0.229). This repeats the Week-1 finding (§2).
-6. **False negatives (Grad-CAM, seed 0, split v1).** ResNet BCE misses 5 test melanomas and the proposed model 4;
-   only 1 is shared, so the constraint changes *which* lesions fall below the threshold. Missed lesions include
-   hair-occluded, low-contrast and regular-looking brown lesions. The heatmaps are mostly flat: a missed melanoma has
-   little evidence for melanoma, so the maps say little about where the model looks. ViT BCE seed 0 has no test
-   false negatives at its (very low) threshold.
+- **The per-patient NP threshold holds for all 28 runs.** Violations are 1.4–4.6% per run (patient-weighted test
+  FNR) and 0.0–0.8% on the pooled population; the true rate lies between, and both are below δ = 5%.
+- **The usual threshold fails.** "95% of calibration melanomas" (naive rank) violates in 33–41% of re-splits,
+  for every method. The guarantee is a property of the calibration rule, not of the training loss.
+
+### 5.2 Guarantee cost
+
+- At the guaranteed threshold, specificity is **0.18–0.39**, i.e. **about 600–800 unnecessary biopsies per 1,000**
+  screened. The naive (invalid) threshold would give 0.48–0.60. The price of a valid guarantee is 0.13–0.40
+  specificity, largest for ViT BCE (0.34) and ViT CVaR (0.40).
+- The cost is unstable: within one run the sd over re-splits is 0.04–0.20, because with k = 1 the threshold is
+  the single lowest calibration melanoma score. On split v1 alone the seed-averaged values range from 0.13 to 0.50
+  specificity; single-split numbers should not be quoted without the re-split mean.
+
+### 5.3 Cost vs calibration size
+
+Same sawtooth as in Week 1 (§3), now on all 28 runs ([`summary_sweep.png`](../results/week2/summary/summary_sweep.png),
+[`sweep.md`](../results/week2/sweep/sweep.md)):
+
+- While k = 1, more calibration patients lower specificity: n = 59 → 85 costs 0.02–0.08 for every method.
+- What k = 2 would buy: at n = 93 (image-level, the only way to reach it here) specificity rises by 0.05–0.21 over
+  n = 92, but those image-level thresholds violate in **8.7–16.8%** of re-splits, so the gain is not available
+  safely on this dataset. Reaching k = 2 safely needs ≥ 93 independent melanoma patients in calibration.
+- Per-patient violations at n = 59 are 6.1–7.8% on the (noisy, overstating) test estimate vs a 4.8% bound; at
+  n = 85, 1.9–4.0% vs 1.3%.
+
+### 5.4 RQ2 verdict and ablation
+
+1. **No consistent gain from the proposed method.** ResNet-50: −0.058 vs BCE, seeds disagree (−0.15 / +0.04).
+   ViT-S/16: +0.043, both seeds positive but small. On ViT three simpler options gain 2.5–3.5× as much (weighted BCE
+   +0.151, constraint without regulariser +0.155, focal +0.107). This is a negative result for RQ2.
+2. **Nothing beats BCE on ResNet-50.** Every alternative has lower mean NP specificity; only focal and the proposed
+   method win on one of two seeds. On ViT, every alternative except CVaR beats BCE on both seeds — ViT BCE has an
+   unusually low guaranteed specificity (0.223), so the ViT gains say more about BCE's lower tail than about the
+   alternatives.
+3. **The regulariser ranking does not replicate across backbones.** ResNet-50: quantile gap > CVaR > none >
+   nominal. ViT-S/16: none > nominal > quantile gap > CVaR. Each ranking holds at every calibration size
+   n = 59–85, so it is not a sweep artefact; it differs between backbones.
+4. **α vs α_eff.** Training at the effective level instead of the nominal 5% helps on ResNet (+0.026) and on ViT
+   without a regulariser (+0.046) — but on ResNet neither reaches BCE.
+5. **Seed variance is as large as most effects.** The sd over 2 seeds reaches 0.08–0.15 for several methods. Only
+   five differences vs BCE have the same sign and |Δ| > 0.05 on both seeds: gains for ViT weighted BCE, ViT α_eff
+   without regulariser and ViT nominal; losses for ResNet CVaR and ResNet nominal. The proposed method is not among
+   them. Nothing is established with 2 seeds; a third was not run (deadline).
+6. **AUROC predicts guaranteed specificity on ResNet but not on ViT.** Spearman correlation of test AUROC with NP
+   specificity over the 7 methods: ResNet-50 0.89, ViT-S/16 −0.21, both backbones together 0.04. ViT BCE has the
+   highest validation AUROC (0.921) and the lowest baseline NP specificity (0.223). What sets the cost is the lower
+   tail of the melanoma scores, which AUROC does not measure.
+
+### 5.5 Failure cases (Grad-CAM, exploratory)
+
+From the exploratory pass (seed 0, split v1, NP threshold); the final figures need the `week2-models` weights and the
+image cache (`docs/HANDOFF_final.md`, tasks 0–2c) and have not been regenerated yet. ResNet BCE misses 5 test
+melanomas and the proposed model 4; only 1 is shared, so the constraint changes *which* lesions fall below the
+threshold rather than removing a common failure mode. Missed lesions include hair-occluded, low-contrast and
+regular-looking brown lesions. The heatmaps on misses are mostly flat: the model finds little evidence for melanoma
+anywhere in these images, so the maps do not show *where* it looks wrongly. ViT BCE seed 0 has no test false
+negatives at its (very low) threshold; seed 1 is the ViT comparison.
+
+### 5.6 Checks (11 Dec)
+
+- All 28 manifests: `dirty: false`; 14 runs at commit `ca5be39` (ResNet-50), 14 at `dc2ffeb` (ViT-S/16);
+  `n_cal_pos` = 85 and `alpha_eff` = 1/85 in every manifest.
+- NP threshold recomputed independently (one melanoma per calibration patient, seed 0, lowest of 85 logits) for all
+  28 runs: identical thresholds and specificities. Example `resnet50_primal_dual-seed0`: t = −0.063, 4 of 108 test
+  melanomas missed, specificity 0.520.
+- 500 vs 100 re-splits: every method's mean NP specificity within ±0.01; no per-seed Δ changes sign.
+- Pooled-population violation ≤ test-FNR violation for every run and NP method, as expected (pooled is optimistic,
+  test is noisy).
 
 Reproduce:
 
 ```bash
-python -m src.training.experiments --stage all      # tune -> pilot -> final (both backbones)
-SPLITS=100 OUT=outputs/week2/eval100 scripts/final_eval.sh   # this exploratory pass
-scripts/final_eval.sh                               # final: 500 re-splits -> results/week2/
+python -m src.training.experiments --stage all                          # tune -> pilot -> final (both backbones)
+RUNS=results/week2/run_artifacts scripts/final_eval.sh --skip-gradcam   # -> results/week2/ (CPU, minutes)
 ```
 
 ## 6. Caveats
 
 - One training seed per Week-1 model in §2–3; two seeds per Week-2 configuration in §5. Differences between methods
-  are mostly within seed variance.
+  are mostly within seed variance; none is statistically established.
 - Each backbone's schedule was tuned on BCE only. Weighted BCE (natural sampling) may be under-trained on ResNet's
   3-epoch schedule (val AUROC 0.82–0.83 vs 0.86 in Week 1).
 - The primal-dual settings were chosen on validation AUROC among converged variants. Constrained models score 0.02–0.03
@@ -216,6 +274,19 @@ scripts/final_eval.sh                               # final: 500 re-splits -> re
 - Images are a 224 px third-party resize without age/sex/site metadata; AUROCs (0.86–0.90) are below top
   published ISIC 2020 results.
 - The guarantee assumes deployment patients come from the same distribution as the calibration patients.
+- The ViT schedule (lr 1e-5, 8 epochs) won its tuning by 0.003 validation AUROC, within noise.
+- One dataset only (ChestX-ray14 was dropped); partial-AUC and conformal-risk-training baselines were not run.
+
+## 7. Figures for the report and slides
+
+| Figure | File |
+| --- | --- |
+| RQ2: NP specificity and violation rate per method (bars = mean, dots = seeds) | [`results/week2/summary/summary_methods.png`](../results/week2/summary/summary_methods.png) |
+| RQ1: cost and safety vs calibration size, per method | [`results/week2/summary/summary_sweep.png`](../results/week2/summary/summary_sweep.png) |
+| Score distributions with the four thresholds (proposed, ResNet seed 0) | [`results/week2/figs/resnet50_primal_dual-seed0_scores.png`](../results/week2/figs/resnet50_primal_dual-seed0_scores.png) |
+| λ trajectory and surrogate rates during training | [`results/week2/figs/resnet50_primal_dual-seed0_dual.png`](../results/week2/figs/resnet50_primal_dual-seed0_dual.png) |
+| Per-patient vs image-level calibration (Week-1 models) | [`results/week1_patient/sweep/calibration_size_sweep.png`](../results/week1_patient/sweep/calibration_size_sweep.png) |
+| Grad-CAM pair, ResNet BCE vs proposed (seed 0) | pending: `results/week2/figs/*_gradcam*.png` after HANDOFF tasks 0–2c |
 
 ## Reproduce §2–3 (CPU only, from the committed scores)
 
