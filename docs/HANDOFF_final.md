@@ -181,10 +181,10 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
 
 ## Smaller open items (do if time allows)
 
-- [ ] **Dataset manifest tag** (Week-1 A column):
+- [x] (Done 12 Dec: `data-v1` on `947afd2`.) **Dataset manifest tag** (Week-1 A column):
       `git tag -a data-v1 -m "split v1 (seed 0), Kaggle 224 px ISIC 2020" && git push origin data-v1`.
       Ask the owner first; tags are shared.
-- [ ] **Code cleanup** (Week-2 B column): remove dead code and stale comments only. **Do not change** anything under
+- [ ] (Skipped 12 Dec: optional; code stays frozen after the final results.) **Code cleanup** (Week-2 B column): remove dead code and stale comments only. **Do not change** anything under
       `src/training/` or `src/evaluation/` that affects results after task 2.
 
 ## After this: the report (handoff Step 6, due 13 Dec)

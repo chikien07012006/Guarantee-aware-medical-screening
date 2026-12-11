@@ -77,7 +77,7 @@ Legend: `[x]` done and tested · `[~]` in progress · `[ ]` not started.
 - [x] **Week-1 checkpoint reached:** baseline comparison + calibration validation. NP violation 0–4% vs naive rank 38–49%; guaranteed specificity 0.36–0.44.
 - [x] Fix fast overfitting: schedule sweeps done 10–11 Dec. ResNet-50: `lr` 1e-4, 3 epochs (val AUROC 0.880, best epoch 1). ViT-S/16: `lr` 1e-5, 8 epochs (0.922, best epoch 4). No ResNet trial peaks at epoch 0.
 - [x] Second training seed: done (seeds 0 and 1 for all 28 Week-2 runs); 500-split evaluation done 11 Dec (`results/week2/`).
-- [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`). Dataset manifest tag still needs a commit.
+- [x] Data documentation (`docs/DATA.md`); split v1 is frozen (seed 0, `data/splits/v1`) and tagged `data-v1` (12 Dec, on `947afd2`, the commit that added `results/week1/split_v1/`).
 
 ### Week-2 items
 
@@ -104,6 +104,7 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **12 Dec** — validated the 11 Dec final evaluation: `final_eval.sh` (500 re-splits) reproduces the committed `results/week2/` exactly from the committed scores; every number in `docs/week2_results.md` §5 recomputed from raw data and correct. Added the pooled n = 59 / n = 85 violation estimate to §5.3. Tagged split v1 as `data-v1`. Wrote the results narrative and slide plan ([docs/final_report.md](docs/final_report.md)). Code cleanup skipped: optional, and code is frozen after the final results.
 - **11 Dec** — final evaluation (role C): 500 re-splits on all 28 Week-2 runs → `results/week2/` (`results.md`, `sweep/`, `figs/`, `summary/`). Checks passed: manifests clean, NP thresholds recomputed by hand for all 28 runs, 500 vs 100 splits within ±0.01, no Δ sign flips, pooled ≤ test violations. RQ1: NP violation 1.4–4.6% per run, naive 33–41%; about 600–800 unnecessary biopsies per 1,000. RQ2: **no consistent gain**: proposed −0.058 vs BCE on ResNet-50 (seeds disagree), +0.043 on ViT-S/16, where weighted BCE (+0.151) and α_eff without regulariser (+0.155) gain more. Write-up: `docs/week2_results.md` §5. Grad-CAM done on the final runs (§5.5).
 
 - **11 Dec** — final handoff prepared: Week-2 bundle committed in [`results/week2/`](results/week2/README.md) (28 runs' scores, manifests and dual logs; tuning and pilot records; training logs; exploratory pass; paths made repo-relative). The 28 checkpoints (2.5 GB) are published as the public GitHub Release [`week2-models`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week2-models) (tag at `7d2b0a2`; public download, checksums and loading verified). To-do list for the evaluation owner: [docs/HANDOFF_final.md](docs/HANDOFF_final.md). Verified: `final_eval.sh` runs from the committed bundle alone.
@@ -274,7 +275,7 @@ Tasks:
 
 ### Step 6 — Report, slides, video (deadline 13 Dec)
 
-- [ ] Complete the English results narrative with numerical and qualitative evidence from Steps 4–5. Cover the question, dataset, model design, experiments and conclusions. Report negative results and discuss 224 px resolution, the single dataset, the i.i.d. assumption and reuse of a finite pool.
+- [x] Results narrative written (12 Dec): [docs/final_report.md](docs/final_report.md), following the course's Steps 1–5, with a 13-slide plan (5-min and 15-min versions) and the figure for each slide. Original task: complete the English results narrative with numerical and qualitative evidence from Steps 4–5. Cover the question, dataset, model design, experiments and conclusions. Report negative results and discuss 224 px resolution, the single dataset, the i.i.d. assumption and reuse of a finite pool.
 - [ ] Export final slides as PDF and prepare the in-class version for up to five minutes on 15 or 17 Dec. The course brief lists fifteen minutes for the recorded final video in Sections 3.2 and 4, and five minutes in the submission bullet of Section 3.2. A recording of up to five minutes satisfies both limits.
 - [ ] Package the English slides, video and source code as `Final_[studentIDs].zip`. The team uploads it to Google Drive and shares the link with the instructor by 13 Dec.
 

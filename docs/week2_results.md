@@ -208,7 +208,10 @@ Same sawtooth as in Week 1 (§3), now on all 28 runs ([`summary_sweep.png`](../r
   n = 92, but those image-level thresholds violate in **8.7–16.8%** of re-splits, so the gain is not available
   safely on this dataset. Reaching k = 2 safely needs ≥ 93 independent melanoma patients in calibration.
 - Per-patient violations at n = 59 are 6.1–7.8% on the (noisy, overstating) test estimate vs a 4.8% bound; at
-  n = 85, 1.9–4.0% vs 1.3%.
+  n = 85, 1.9–4.0% vs 1.3%. The pooled-population estimate (optimistic) is 1.6–3.6% at n = 59 and 0.0–0.6% at
+  n = 85, both below the bound. The true rate lies between the two estimates, so this is not evidence of a broken
+  guarantee: a finite test set (86 melanoma patients) makes a re-split's FNR exceed 5% by chance even when the
+  population FNR does not.
 
 ### 5.4 RQ2 verdict and ablation
 
