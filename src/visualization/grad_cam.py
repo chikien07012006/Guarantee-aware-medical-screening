@@ -1,4 +1,4 @@
-"""Visualize melanoma logits for false negatives of the patient-calibrated NP threshold."""
+"""Grad-CAM for melanomas at the patient-calibrated NP threshold: false negatives or true positives."""
 
 import argparse
 import json
@@ -33,7 +33,15 @@ def _target_layer(model, backbone):
     return model.blocks[-1].norm1, tokens_to_grid
 
 
-def plot_false_negatives(run_dir, out_dir, *, limit=4, cache=None, metadata=None):
+KINDS = {
+    "fn": ("False negatives", "_gradcam.png"),
+    "tp": ("True positives (highest logit per patient)", "_gradcam_tp.png"),
+}
+
+
+def plot_cases(run_dir, out_dir, *, kind="fn", limit=4, cache=None, metadata=None):
+    if kind not in KINDS:
+        raise ValueError(f"kind must be one of {sorted(KINDS)}")
     run_dir, out_dir = Path(run_dir), Path(out_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text())
     config = manifest["config"]
@@ -47,11 +55,13 @@ def plot_false_negatives(run_dir, out_dir, *, limit=4, cache=None, metadata=None
             raise ValueError(f"{run_dir} has too few independent calibration positives")
         threshold = operating_point["t"]
         scores, labels = saved["test_logit"], saved["test_y"]
-        misses = np.flatnonzero((labels == 1) & (scores <= threshold))
-        if not misses.size:
+        flagged = scores > threshold
+        cases = np.flatnonzero((labels == 1) & (flagged if kind == "tp" else ~flagged))
+        if not cases.size:
             return None
-        # Show the lowest-scoring miss from each patient before lower-priority examples.
-        ordered = misses[np.argsort(scores[misses], kind="stable")]
+        # One image per patient: the lowest-scoring miss, or the most confident hit.
+        order = np.argsort(-scores[cases] if kind == "tp" else scores[cases], kind="stable")
+        ordered = cases[order]
         patients = saved["test_patient"]
         _, first = np.unique(patients[ordered], return_index=True)
         chosen = ordered[np.sort(first)[:limit]]
@@ -82,19 +92,25 @@ def plot_false_negatives(run_dir, out_dir, *, limit=4, cache=None, metadata=None
         overlay.imshow(show_cam_on_image(image.astype(np.float32) / 255, heatmap, use_rgb=True))
         for axis in (original, overlay):
             axis.axis("off")
-    fig.suptitle(f"{run_dir.name}\nFalse negatives at the patient-calibrated NP threshold ({threshold:.2f})")
+    fig.suptitle(f"{run_dir.name}\n{KINDS[kind][0]} at the patient-calibrated NP threshold ({threshold:.2f})")
     fig.tight_layout()
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{run_dir.name}_gradcam.png"
+    path = out_dir / f"{run_dir.name}{KINDS[kind][1]}"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
+
+
+def plot_false_negatives(run_dir, out_dir, **kwargs):
+    return plot_cases(run_dir, out_dir, kind="fn", **kwargs)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, default=Path("outputs/results/figs"))
+    parser.add_argument("--kind", choices=sorted(KINDS), default="fn",
+                        help="fn: missed melanomas (default); tp: correctly flagged melanomas")
     parser.add_argument("--limit", type=int, default=4)
     parser.add_argument("--cache", type=Path, help="override the saved image-cache path")
     parser.add_argument("--metadata", type=Path, help="override the saved metadata path")
@@ -102,8 +118,8 @@ def main():
     if args.limit < 1:
         parser.error("limit must be positive")
     for run in args.runs:
-        path = plot_false_negatives(run, args.out, limit=args.limit, cache=args.cache, metadata=args.metadata)
-        print(path if path else f"{run.name}: no test false negatives at the NP threshold")
+        path = plot_cases(run, args.out, kind=args.kind, limit=args.limit, cache=args.cache, metadata=args.metadata)
+        print(path if path else f"{run.name}: no test {KINDS[args.kind][0].split(' (')[0].lower()} at the NP threshold")
 
 
 if __name__ == "__main__":

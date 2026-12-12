@@ -27,6 +27,7 @@ else
   # Proposed method and the BCE baseline side by side (seed 0): which melanomas each one misses.
   pd=(); for r in "${runs[@]}"; do case "$r" in *_primal_dual-seed0|*_bce-seed0) pd+=("$r");; esac; done
   if [ ${#pd[@]} -gt 0 ]; then echo "==> 4/5 Grad-CAM (false negatives, proposed + BCE)"; "$PY" -m src.visualization.grad_cam "${pd[@]}" --out "$OUT/figs"
+    echo "==> 4/5 Grad-CAM (true positives, proposed + BCE)"; "$PY" -m src.visualization.grad_cam "${pd[@]}" --kind tp --out "$OUT/figs"
   else echo "==> 4/5 Grad-CAM: no *_primal_dual-seed0 or *_bce-seed0 run, skipped"; fi
 fi
 echo "==> 5/5 summary across methods and seeds"
