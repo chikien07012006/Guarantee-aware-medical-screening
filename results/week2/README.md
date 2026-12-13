@@ -24,6 +24,8 @@ manifests and logs are relative to the repository root.
 | `sweep/` | Calibration-size sweep (`sweep.md`, `sweep.json`, figure): specificity and violations vs n |
 | `figs/` | Per run: test score distributions with thresholds, ROC, training curves; λ trajectories for constrained runs |
 | `summary/` | `summary.md`: mean ± sd over seeds, paired Δ vs BCE, RQ1 sweep table; `summary_methods.png`, `summary_sweep.png` |
+| `figs/*_gradcam.png`, `figs/*_gradcam_tp.png` | Grad-CAM on test false negatives and on the most confident true positives (BCE and proposed, seed 0) |
+| `slide_figs/` | The figures used in the final slides, redrawn with large text (`python scripts/slide_figures.py`) |
 
 Run names: `{resnet50,vit_s16}_{bce,wbce,focal,primal_dual,alpha_eff_none,alpha_eff_cvar,nominal}-seed{0,1}`.
 
@@ -35,8 +37,8 @@ Run names: `{resnet50,vit_s16}_{bce,wbce,focal,primal_dual,alpha_eff_none,alpha_
 ## Weights (not in git)
 
 `<run>.pt`, 28 files, ~2.4 GB: a PyTorch `state_dict` for `src.models.factory.create_model(backbone)`, with the
-backbone given in the manifest. Released as the GitHub Release `week2-models`. To fetch them, see
-[docs/HANDOFF_final.md](../../docs/HANDOFF_final.md), task 1.
+backbone given in the manifest. Released as the GitHub Release `week2-models`. `scripts/setup.sh` downloads them, checks them against
+`weights_SHA256SUMS` and puts each at `run_artifacts/<run>/best.pt`. See the README, Level 2.
 
 You only need the weights for Grad-CAM, or to re-score images. All calibration and evaluation runs from
 `scores.npz` alone:

@@ -2,38 +2,109 @@
 
 Deep-learning project for melanoma screening with a finite-sample sensitivity guarantee. The project trains an image classifier and calibrates its deployment threshold with the Neyman–Pearson (NP) umbrella algorithm so that the false-negative rate (FNR) is controlled at the required confidence level.
 
-## Quick start (new member / fresh clone)
+**CSE36501 Deep Learning (UNIST, Fall 2026), final project.** Team: Tran Anh Chuong, Duong Hien Chi Kien, Nguyen Tri Tam
+(student IDs 20262949, 20262948, 20242009).
 
-Prerequisites: Python 3.12 (`python3.12` on PATH), ~10 GB free disk, and a Kaggle API token
-saved to `~/.kaggle/access_token` (Kaggle → Settings → API → *Create New Token*; then `chmod 600 ~/.kaggle/access_token`).
+**Status (13 Dec 2026): finished.** All 28 final models are trained and evaluated on 500 patient-level re-splits.
+The final narrative is [docs/final_report.md](docs/final_report.md) and the detailed results are in
+[docs/week2_results.md](docs/week2_results.md).
+
+**Results in one paragraph.**
+- **RQ1:** the per-patient NP threshold keeps the miss-rate guarantee for every model. Violations are 1.4–4.6% against
+  a 5% target, while the usual "95% sensitivity" threshold fails 33–41% of the time.
+- **Cost of the guarantee:** with 85 calibration melanoma patients it is expensive. Specificity is 0.18–0.39, about
+  600–800 unnecessary biopsies per 1,000 screened.
+- **RQ2:** the proposed guarantee-aware primal-dual loss gives no consistent gain over BCE. It is −0.06 on ResNet-50,
+  where the two seeds disagree, and +0.04 on ViT-S/16, where simpler losses gain more.
+
+## For instructors and TAs: start here
+
+There are three levels, from cheapest to most complete. Every level starts from a clone:
 
 ```bash
 git clone https://github.com/chikien07012006/Guarantee-aware-medical-screening.git
 cd Guarantee-aware-medical-screening
-scripts/setup.sh
-source .venv/bin/activate
 ```
 
-`scripts/setup.sh` is safe to re-run; every step skips work that is already done and verified:
+### Level 1: reproduce every number and figure without images or weights (CPU, about 5 minutes)
 
-| Step | What it does | Size / time |
+All model scores (fp32 logits for validation, calibration and test) are committed in `results/week2/run_artifacts/`.
+Calibration, the 500 re-splits, the sweep and the summary tables run from those scores alone.
+
+```bash
+scripts/setup.sh --skip-data --skip-weights     # Python 3.12 venv + pinned requirements + tests
+source .venv/bin/activate
+RUNS=results/week2/run_artifacts OUT=/tmp/week2_check scripts/final_eval.sh --skip-gradcam
+diff /tmp/week2_check/summary/summary.md results/week2/summary/summary.md && echo "matches the committed results"
+```
+
+### Level 2: download the trained weights (GitHub Releases, public, no login)
+
+| Release tag | Content | Size |
+| --- | --- | --- |
+| [`week2-models`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week2-models) | **The 28 final models** (7 methods × ResNet-50 / ViT-S/16 × seeds 0, 1) reported in the slides and report | ~2.5 GB |
+| [`week1-baselines`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines) | 4 earlier baselines (8-epoch schedule), used in `docs/week1_results.md` | ~370 MB |
+| [`data-v1`](https://github.com/chikien07012006/Guarantee-aware-medical-screening/tree/data-v1) (git tag, no files) | Marks the commit that froze split v1. The patient ids are committed in `results/week1/split_v1/` | — |
+
+`scripts/setup.sh` downloads both releases, checks SHA-256 and puts each checkpoint where the code expects it:
+`results/week2/run_artifacts/<run>/best.pt` and `outputs/runs/<run>/best.pt`. Use `--skip-week2-weights` for the
+small download only. To fetch the weights by hand instead:
+
+```bash
+gh release download week2-models -R chikien07012006/Guarantee-aware-medical-screening -D outputs/handoff_weights_week2
+cd outputs/handoff_weights_week2 && shasum -a 256 -c SHA256SUMS && cd ../..
+for f in outputs/handoff_weights_week2/*.pt; do r=$(basename "$f" .pt); cp "$f" "results/week2/run_artifacts/$r/best.pt"; done
+```
+
+Without `gh`, use `curl -fLO https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/download/week2-models/<run>.pt`
+for each file named in `results/week2/weights_SHA256SUMS`. Each `.pt` file is a PyTorch `state_dict` for
+`src.models.factory.create_model(backbone)`, and the backbone is recorded in that run's `manifest.json`.
+
+### Level 3: full setup with images (Grad-CAM, re-scoring, retraining)
+
+The images are **not** redistributed in this repository or its releases. They come from Kaggle
+([`nischaydnk/isic-2020-jpg-224x224-resized`](https://www.kaggle.com/datasets/nischaydnk/isic-2020-jpg-224x224-resized),
+a 224 px resize of ISIC 2020, CC BY-NC 4.0). Downloading them needs a free Kaggle API token:
+
+1. Create the token: Kaggle → Settings → API → *Create New Token*.
+2. Save it to `~/.kaggle/access_token`.
+3. Run `chmod 600 ~/.kaggle/access_token`.
+
+You also need Python 3.12 (`python3.12` on PATH) and about 15 GB of free disk. Then:
+
+```bash
+scripts/setup.sh                 # everything below; safe to re-run
+source .venv/bin/activate
+RUNS=results/week2/run_artifacts scripts/final_eval.sh       # all final tables + figures incl. Grad-CAM
+```
+
+| Step | What `scripts/setup.sh` does | Size / time |
 | --- | --- | --- |
 | 1 | Creates `.venv` (Python 3.12) and installs the pinned `requirements.txt` | ~2 GB, a few minutes |
 | 2 | Downloads ISIC 2020 (224 px) from Kaggle into `data/isic2020/` and checks 33,126 images / 584 melanomas / 2,056 patients | ~0.5 GB |
-| 3 | Builds split v1 (seed 0) and checks it is identical to `results/week1/split_v1/` | seconds |
+| 3 | Builds split v1 (seed 0) and checks that it is identical to the committed `results/week1/split_v1/` (tag `data-v1`) | seconds |
 | 4 | Builds the image cache `data/cache/isic224_u8.npy` | 5 GB, ~15 s |
-| 5 | Downloads the Week-1 weights from the [`week1-baselines` release](https://github.com/chikien07012006/Guarantee-aware-medical-screening/releases/tag/week1-baselines), verifies SHA-256, and assembles `outputs/runs/<run>/` | ~370 MB |
-| 6 | Runs the test suite | ~10 s |
+| 5 | Downloads the `week1-baselines` weights, verifies SHA-256 and assembles `outputs/runs/<run>/` | ~370 MB |
+| 5b | Downloads the `week2-models` weights, verifies them against `results/week2/weights_SHA256SUMS` and links each to `results/week2/run_artifacts/<run>/best.pt` | ~2.5 GB |
+| 6 | Runs the test suite (113 tests with the data; data-dependent tests skip without it) | ~10 s |
 
-Options: `--skip-data` (no Kaggle token needed), `--skip-weights`, `--skip-tests`; `VENV=~/.venv scripts/setup.sh` to use another environment.
-Then read [plan.md → Handoff: next steps](plan.md#handoff-next-steps). Week-1 results: [docs/week1_results.md](docs/week1_results.md).
+Options: `--skip-data` (no Kaggle token needed), `--skip-weights`, `--skip-week2-weights`, `--skip-tests`.
+Use `VENV=~/.venv scripts/setup.sh` to put the environment somewhere else.
 
-Download only the weights (public, no login needed):
+**Retraining** (needs a GPU or Apple-silicon MPS, about 20 min per run): `python -m src.training.experiments` runs
+the full tune → pilot → final queue. See [Week-2 experiments](#week-2-experiments).
 
-```bash
-gh release download week1-baselines -R chikien07012006/Guarantee-aware-medical-screening -D outputs/handoff_weights
-cd outputs/handoff_weights && shasum -a 256 -c SHA256SUMS
-```
+### Where to find what
+
+| What | Where |
+| --- | --- |
+| Final narrative (course Steps 1–5, slide plan) | [docs/final_report.md](docs/final_report.md) |
+| Detailed results, checks and caveats | [docs/week2_results.md](docs/week2_results.md) |
+| Final tables | [results/week2/summary/summary.md](results/week2/summary/summary.md), [results/week2/results.md](results/week2/results.md) |
+| Figures (report / slides) | `results/week2/summary/*.png`, `results/week2/figs/`, `results/week2/slide_figs/` (redraw: `python scripts/slide_figures.py`) |
+| Data source, audit and split | [docs/DATA.md](docs/DATA.md) |
+| Plan, decisions and progress log | [plan.md](plan.md) |
+| Original proposal / course brief | [Proposal.pdf](Proposal.pdf) / [2026_DL_Project.pdf](2026_DL_Project.pdf) |
 
 ## Objective
 
@@ -59,11 +130,14 @@ The calibration split must have at least 59 independent positives for `alpha = d
 
 ## Repository layout
 
-The training pipeline includes BCE, weighted BCE, focal loss and primal-dual training with nominal or effective FNR targets. Evaluation uses per-patient NP calibration and includes the calibration-size sweep, dual trajectories and Grad-CAM. The four completed Week-1 models are summarized in [results/week1_patient/](results/week1_patient/README.md). See [plan.md](plan.md) for the remaining Week-2 runs and [docs/DATA.md](docs/DATA.md) for the data audit.
+The training pipeline includes BCE, weighted BCE, focal loss and primal-dual training with nominal or effective FNR targets. Evaluation uses per-patient NP calibration and includes the calibration-size sweep, dual trajectories and Grad-CAM. The 28 final Week-2 runs are in [results/week2/](results/week2/README.md); the four earlier Week-1 baselines are in [results/week1_patient/](results/week1_patient/README.md). See [docs/DATA.md](docs/DATA.md) for the data audit.
 
 ```text
 .
-├── scripts/setup.sh      # One-command setup for a fresh clone
+├── scripts/
+│   ├── setup.sh          # One-command setup for a fresh clone (env, data, weights, tests)
+│   ├── final_eval.sh     # Final evaluation: 500 re-splits, sweep, figures, Grad-CAM, summary
+│   └── slide_figures.py  # Large-text figures used in the slides
 ├── data/                 # Local datasets and cache (gitignored)
 ├── notebooks/            # Exploration and visual analysis
 ├── src/
@@ -76,9 +150,11 @@ The training pipeline includes BCE, weighted BCE, focal loss and primal-dual tra
 │   └── reproducibility.py# Run recorder (part A)
 ├── configs/              # Experiment configurations
 ├── tests/                # Unit tests
-├── results/week1/        # Committed Week-1 results, scores, figures, split ids
+├── results/week1/        # Week-1 baselines: scores, figures, split v1 patient ids
+├── results/week1_patient/# Week-1 baselines re-evaluated with per-patient calibration
+├── results/week2/        # Final 28 runs: scores, manifests, tables, figures (weights in release)
 ├── outputs/              # Local runs, checkpoints, figures (gitignored)
-├── docs/                 # Data documentation and Week-1 results write-up
+├── docs/                 # Final report, Week-1/2 results, data documentation, handoff
 ├── plan.md               # Plan, live progress tracker, handoff next steps
 └── requirements.txt
 ```

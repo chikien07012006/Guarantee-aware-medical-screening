@@ -194,28 +194,32 @@ NP specificity is the mean over seeds; Δ is paired against BCE, seed 0 / seed 1
 - Conformal risk control and partial-AUC baselines.
 - Shift-robust calibration (another hospital or dataset).
 
-## Slide plan
+## Slide deck as presented (13 Dec)
 
-**In-class version: up to 5 minutes.** Use slides 1, 2, 4, 6, 7, 8, 11 and 12, about 35 seconds each.
+The final deck has 16 slides (`Final_20262949_20262948_20242009_slides.pdf`). The recorded video runs 13 min 26 s,
+under the 15-minute limit. Each member presents one continuous block, so there are only two handovers.
 
-**Video: up to 15 minutes.** Use all 13 slides, about 1 minute each, with 2 minutes on slides 7–9. The submission
-bullet in the brief mentions a 5-minute video; a recording of up to 5 minutes meets both limits.
+| # | Slide | Presenter | In class (≤ 5 min) | Main figure |
+| --- | --- | --- | --- | --- |
+| 1 | Title | Tam | yes | — |
+| 2 | Problem and research questions | Tam | yes | — |
+| 3 | ISIC 2020 dataset | Tam | video only | `results/week2/slide_figs/slide_dataset_samples.png` |
+| 4 | The NP umbrella threshold | Tam | yes | `results/week2/slide_figs/slide_calibration_sweep.png` |
+| 5 | Models and training | Chuong | video only | — |
+| 6 | Guarantee-aware training (primal-dual) | Chuong | yes | `results/week2/slide_figs/slide_dual.png` |
+| 7 | RQ1: the guarantee holds | Chuong | yes | `results/week2/slide_figs/slide_scores.png` |
+| 8 | RQ1: the price of the guarantee | Chuong | yes | `results/week2/slide_figs/slide_summary_sweep.png` |
+| 9 | RQ2: does the loss help? | Kien | video only | `results/week2/slide_figs/slide_methods.png` |
+| 10 | Why no clear winner | Kien | video only | — |
+| 11 | Which melanomas are missed (Grad-CAM) | Kien | yes | `results/week2/figs/resnet50_{bce,primal_dual}-seed0_gradcam.png` |
+| 12 | Which melanomas are caught (Grad-CAM) | Kien | video only | `results/week2/figs/resnet50_{bce,primal_dual}-seed0_gradcam_tp.png` |
+| 13 | Take-aways | Kien | yes | — |
+| 14 | Limitations and future work | Kien | video only | — |
+| 15 | References | Kien | video only | — |
+| 16 | Thank you / Q&A | Kien | yes | — |
 
-| # | Slide | Content | Figure |
-| --- | --- | --- | --- |
-| 1 | Title | Guarantee-aware melanoma screening; team; course | — |
-| 2 | Problem | Triage, false-negative cost, "95% on paper ≠ 95% on patients"; RQ1, RQ2 | — |
-| 3 | Dataset | ISIC 2020 numbers, prevalence 1.8%, patient-level split table | — |
-| 4 | NP umbrella threshold | Rule, n ≥ 59, k, `α_eff`; per-patient counting (85 patients → k = 1) | `results/week1_patient/sweep/calibration_size_sweep.png` |
-| 5 | Models and baselines | ResNet-50, ViT-S/16; BCE, weighted BCE, focal; training setup and schedule sweep | — |
-| 6 | Proposed loss | Primal-dual equation, memory bank, quantile gap; ablations | `results/week2/figs/resnet50_primal_dual-seed0_dual.png` |
-| 7 | RQ1: validity | Threshold-rule table (ours vs image-level vs naive vs Youden) | `results/week2/figs/resnet50_primal_dual-seed0_scores.png` |
-| 8 | RQ1: cost | 600–800 biopsies/1,000; sawtooth vs n; k = 2 needs 93 patients | `results/week2/summary/summary_sweep.png` |
-| 9 | RQ2: comparison | RQ2 table; no consistent gain | `results/week2/summary/summary_methods.png` |
-| 10 | Ablation and AUROC | Ranking flips between backbones; AUROC ≠ guaranteed specificity | — |
-| 11 | Failure cases | Grad-CAM pair; different lesions missed; hair-occluded lesion | `results/week2/figs/resnet50_bce-seed0_gradcam.png`, `results/week2/figs/resnet50_primal_dual-seed0_gradcam.png` |
-| 12 | Conclusions | Four insights | — |
-| 13 | Limitations and future work | As above; code link | — |
+In-class Q&A: questions on training and the loss go to Chuong, on the guarantee and the dataset to Tam, and on the
+results and Grad-CAM to Kien.
 
 ## Reproducibility
 

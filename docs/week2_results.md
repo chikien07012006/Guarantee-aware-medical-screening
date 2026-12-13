@@ -1,6 +1,6 @@
 # Week-2 results
 
-Status on **11 Dec 2026**. Week 2 changed the calibration protocol, answered RQ1 on the Week-1 models, and
+Status on **11 Dec 2026** (final; unchanged at submission on 13 Dec). Week 2 changed the calibration protocol, answered RQ1 on the Week-1 models, and
 implemented and **ran** the proposed method, its ablations and the baselines on both backbones (28 runs, 2 seeds).
 **RQ2 has its final answer** (500 re-splits, §5): the guarantee holds for every method, and the proposed method
 gives **no consistent gain** in guaranteed specificity.
@@ -314,6 +314,8 @@ RUNS=results/week2/run_artifacts scripts/final_eval.sh --skip-gradcam   # -> res
 | Score distributions with the four thresholds (proposed, ResNet seed 0) | [`results/week2/figs/resnet50_primal_dual-seed0_scores.png`](../results/week2/figs/resnet50_primal_dual-seed0_scores.png) |
 | λ trajectory and surrogate rates during training | [`results/week2/figs/resnet50_primal_dual-seed0_dual.png`](../results/week2/figs/resnet50_primal_dual-seed0_dual.png) |
 | Per-patient vs image-level calibration (Week-1 models) | [`results/week1_patient/sweep/calibration_size_sweep.png`](../results/week1_patient/sweep/calibration_size_sweep.png) |
+| Grad-CAM on caught melanomas (true positives), ResNet BCE vs proposed | [`resnet50_bce-seed0_gradcam_tp.png`](../results/week2/figs/resnet50_bce-seed0_gradcam_tp.png), [`resnet50_primal_dual-seed0_gradcam_tp.png`](../results/week2/figs/resnet50_primal_dual-seed0_gradcam_tp.png) |
+| Slide versions of the figures above (large text) | [`results/week2/slide_figs/`](../results/week2/slide_figs/) |
 | Grad-CAM pair, ResNet BCE vs proposed (seed 0) | [`resnet50_bce-seed0_gradcam.png`](../results/week2/figs/resnet50_bce-seed0_gradcam.png), [`resnet50_primal_dual-seed0_gradcam.png`](../results/week2/figs/resnet50_primal_dual-seed0_gradcam.png) |
 
 ## Reproduce §2–3 (CPU only, from the committed scores)

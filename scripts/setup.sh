@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# One-command setup for a fresh clone: environment, data, split, cache, Week-1 weights, tests.
+# One-command setup for a fresh clone: environment, data, split, cache, model weights, tests.
 #
-#   scripts/setup.sh                 # everything
-#   scripts/setup.sh --skip-data     # no Kaggle download / split / cache (no token needed)
-#   scripts/setup.sh --skip-weights  # no release download (~370 MB)
+#   scripts/setup.sh                       # everything
+#   scripts/setup.sh --skip-data           # no Kaggle download / split / cache (no token needed)
+#   scripts/setup.sh --skip-weights        # no release downloads at all
+#   scripts/setup.sh --skip-week2-weights  # Week-1 weights only (~370 MB instead of ~2.9 GB)
 #   scripts/setup.sh --skip-tests
 #   VENV=~/.venv scripts/setup.sh    # use another virtualenv location (default: .venv in the repo)
 #
@@ -12,6 +13,7 @@ set -euo pipefail
 
 REPO_SLUG="chikien07012006/Guarantee-aware-medical-screening"
 RELEASE_TAG="week1-baselines"
+RELEASE_TAG_WEEK2="week2-models"
 KAGGLE_DATASET="nischaydnk/isic-2020-jpg-224x224-resized"
 RUNS="resnet50_bce-seed0 resnet50_wbce-seed0 resnet50_focal-seed0 vit_s16_bce-seed0"
 
@@ -20,13 +22,14 @@ cd "$ROOT"
 VENV="${VENV:-$ROOT/.venv}"
 PY="$VENV/bin/python"
 
-SKIP_DATA=0; SKIP_WEIGHTS=0; SKIP_TESTS=0
+SKIP_DATA=0; SKIP_WEIGHTS=0; SKIP_WEEK2=0; SKIP_TESTS=0
 for arg in "$@"; do
   case "$arg" in
     --skip-data) SKIP_DATA=1 ;;
     --skip-weights) SKIP_WEIGHTS=1 ;;
+    --skip-week2-weights) SKIP_WEEK2=1 ;;
     --skip-tests) SKIP_TESTS=1 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -93,7 +96,7 @@ fi
 
 # ---------------------------------------------------------------- 5. weights
 if [ "$SKIP_WEIGHTS" = 1 ]; then
-  step "5/6 Week-1 weights: skipped (--skip-weights)"
+  step "5/6 weights: skipped (--skip-weights)"
 else
   step "5/6 Week-1 weights from release '$RELEASE_TAG' -> outputs/runs/<run>/"
   W="outputs/handoff_weights"
@@ -112,6 +115,28 @@ else
     cp "results/week1/run_artifacts/$r/manifest.json" "results/week1/run_artifacts/$r/scores.npz" "outputs/runs/$r/"
   done
   ok "outputs/runs/<run>/{best.pt,manifest.json,scores.npz} in place"
+
+  if [ "$SKIP_WEEK2" = 1 ]; then
+    ok "Week-2 weights skipped (--skip-week2-weights)"
+  else
+    step "5b/6 Week-2 final weights (28 runs, ~2.5 GB) from release '$RELEASE_TAG_WEEK2' -> results/week2/run_artifacts/<run>/best.pt"
+    W2="outputs/handoff_weights_week2"
+    mkdir -p "$W2"
+    BASE2="https://github.com/$REPO_SLUG/releases/download/$RELEASE_TAG_WEEK2"
+    cp results/week2/weights_SHA256SUMS "$W2/SHA256SUMS"   # committed checksums are the reference
+    for f in $(awk '{print $2}' "$W2/SHA256SUMS"); do
+      if [ ! -f "$W2/$f" ]; then
+        curl -fsSL --retry 3 -o "$W2/$f.part" "$BASE2/$f" && mv "$W2/$f.part" "$W2/$f"
+      fi
+    done
+    (cd "$W2" && sha256_check SHA256SUMS >/dev/null) || die "checksum mismatch in $W2 (delete the bad file and re-run)"
+    ok "28 checkpoints verified against results/week2/weights_SHA256SUMS"
+    for f in "$W2"/*.pt; do
+      r="$(basename "$f" .pt)"
+      ln -f "$f" "results/week2/run_artifacts/$r/best.pt" 2>/dev/null || cp "$f" "results/week2/run_artifacts/$r/best.pt"
+    done
+    ok "results/week2/run_artifacts/<run>/best.pt in place (git-ignored)"
+  fi
 fi
 
 # ---------------------------------------------------------------- 6. tests
@@ -125,6 +150,7 @@ fi
 step "Done"
 cat <<EOF
     Activate:   source $VENV/bin/activate
-    Next steps: plan.md -> "Handoff: next steps"
+    Reproduce:  RUNS=results/week2/run_artifacts scripts/final_eval.sh   # all final tables and figures
+    Report:     docs/final_report.md
     Smoke run:  python -m src.training.train --config configs/resnet50_bce.yaml --smoke
 EOF

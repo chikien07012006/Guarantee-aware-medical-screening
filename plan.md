@@ -86,8 +86,8 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 - [x] Nominal-level Lagrangian trained on both backbones with 2 seeds (step 4). Partial AUC and conformal risk training were not done (optional).
 - [x] Differentiable FNR/FPR surrogates, dual update, `alpha_eff`-constrained model (step 3)
 - [x] Positive-score memory bank + soft quantile-gap regulariser (+ CVaR / none ablations) (step 3)
-- [~] 500 re-splits for the final estimate; calibration-size sweep (step 5). Exploratory 100-split pass done on all 28 runs (`outputs/week2/eval100/`); 500-split run pending.
-- [~] Grad-CAM and dual-trajectory plots generated on the exploratory pass (proposed and BCE, seed 0). Final figures come from the 500-split run. Narrative, slides and video remain (steps 5–6).
+- [x] 500 re-splits for the final estimate; calibration-size sweep (step 5): done 11 Dec, `results/week2/`.
+- [x] Grad-CAM (false negatives and true positives) and dual-trajectory plots on the final runs; narrative, slides, video and submission package done (steps 5–6, 13 Dec).
 
 ### Decisions adopted (override the original plan)
 
@@ -104,6 +104,8 @@ Tracked step by step in [Handoff: next steps](#handoff-next-steps) (steps 3–6)
 
 ### Progress log
 
+- **13 Dec** — **project submitted.** Final slides (16 pages, Canva → PDF) and the recorded video (13 min 26 s, three presenters: Tam slides 1–4, Chuong 5–8, Kien 9–16) packaged with the source code as `Final_20262949_20262948_20242009.zip` (slides, video, code; no images or weights, which come from Kaggle and the `week2-models` release). README rewritten for a fresh clone (instructors/TAs): three levels — reproduce from committed scores, download release weights, full setup with images. `scripts/setup.sh` now also downloads and verifies the 28 `week2-models` checkpoints (`--skip-week2-weights` to skip). Re-checked: `final_eval.sh --skip-gradcam` reproduces `results/week2/summary/summary.md` and `results.md` exactly.
+- **12 Dec** — slide figures redrawn with large text on white (`scripts/slide_figures.py` → `results/week2/slide_figs/`); true-positive Grad-CAM added (`grad_cam --kind tp`, `figs/*_gradcam_tp.png`); 113 tests pass.
 - **12 Dec** — validated the 11 Dec final evaluation: `final_eval.sh` (500 re-splits) reproduces the committed `results/week2/` exactly from the committed scores; every number in `docs/week2_results.md` §5 recomputed from raw data and correct. Added the pooled n = 59 / n = 85 violation estimate to §5.3. Tagged split v1 as `data-v1`. Wrote the results narrative and slide plan ([docs/final_report.md](docs/final_report.md)). Code cleanup skipped: optional, and code is frozen after the final results.
 - **11 Dec** — final evaluation (role C): 500 re-splits on all 28 Week-2 runs → `results/week2/` (`results.md`, `sweep/`, `figs/`, `summary/`). Checks passed: manifests clean, NP thresholds recomputed by hand for all 28 runs, 500 vs 100 splits within ±0.01, no Δ sign flips, pooled ≤ test violations. RQ1: NP violation 1.4–4.6% per run, naive 33–41%; about 600–800 unnecessary biopsies per 1,000. RQ2: **no consistent gain**: proposed −0.058 vs BCE on ResNet-50 (seeds disagree), +0.043 on ViT-S/16, where weighted BCE (+0.151) and α_eff without regulariser (+0.155) gain more. Write-up: `docs/week2_results.md` §5. Grad-CAM done on the final runs (§5.5).
 
@@ -276,8 +278,8 @@ Tasks:
 ### Step 6 — Report, slides, video (deadline 13 Dec)
 
 - [x] Results narrative written (12 Dec): [docs/final_report.md](docs/final_report.md), following the course's Steps 1–5, with a 13-slide plan (5-min and 15-min versions) and the figure for each slide. Original task: complete the English results narrative with numerical and qualitative evidence from Steps 4–5. Cover the question, dataset, model design, experiments and conclusions. Report negative results and discuss 224 px resolution, the single dataset, the i.i.d. assumption and reuse of a finite pool.
-- [ ] Export final slides as PDF and prepare the in-class version for up to five minutes on 15 or 17 Dec. The course brief lists fifteen minutes for the recorded final video in Sections 3.2 and 4, and five minutes in the submission bullet of Section 3.2. A recording of up to five minutes satisfies both limits.
-- [ ] Package the English slides, video and source code as `Final_[studentIDs].zip`. The team uploads it to Google Drive and shares the link with the instructor by 13 Dec.
+- [x] Final slides exported as PDF (16 slides, 13 Dec). Recorded video: 13 min 26 s (the brief allows up to 15 min for the final video). In-class version (up to 5 min, 15 or 17 Dec): slides 1, 2, 4, 6, 7, 8, 11, 13, about 35 s each; presenter per slide is in the Canva speaker notes.
+- [x] Packaged as `Final_20262949_20262948_20242009.zip` (slides PDF, video, source code) on 13 Dec. Upload to Google Drive and share the link with the instructor (email subject `Final_20262949_20262948_20242009`).
 
 ### Decisions already made (do not revisit without reason)
 

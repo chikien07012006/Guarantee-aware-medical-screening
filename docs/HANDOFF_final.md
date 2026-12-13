@@ -165,7 +165,7 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
 
 ## Task 6: commit and publish
 
-- [ ] Commit `results/week2/` (everything except `*.pt`, which git ignores) and the updated docs, then push to `main`.
+- [x] (Done 11 Dec, `0220e62`.) Commit `results/week2/` (everything except `*.pt`, which git ignores) and the updated docs, then push to `main`.
 
   ```bash
   git add results/week2 docs plan.md && git status   # check that no .pt or data files are staged
@@ -187,7 +187,10 @@ Write the findings straight into `docs/week2_results.md` (task 5). Answer these 
 - [ ] (Skipped 12 Dec: optional; code stays frozen after the final results.) **Code cleanup** (Week-2 B column): remove dead code and stale comments only. **Do not change** anything under
       `src/training/` or `src/evaluation/` that affects results after task 2.
 
-## After this: the report (handoff Step 6, due 13 Dec)
+## After this: the report (handoff Step 6, due 13 Dec): done 13 Dec
+
+Done: narrative in `docs/final_report.md`, 16-slide deck and 13.5-minute video, submitted as
+`Final_20262949_20262948_20242009.zip`. The notes below are kept for the record.
 
 Based on tasks 2–5: an English results narrative, slides as a PDF (a draft exists from 7 Dec using Week-1 numbers), a
 recorded video of up to 5 minutes, and `Final_[studentIDs].zip` (slides, video, source code) uploaded to Google
